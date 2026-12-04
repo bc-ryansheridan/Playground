@@ -1,12 +1,8 @@
 import commerceLogo from './logos/commerceLogo.svg?raw'
-import commerceMark from './logos/commerceMark.svg?raw'
 import bcLogo from './logos/bcLogo.svg?raw'
-import bcMark from './logos/bcMark.svg?raw'
 import fdxLogo from './logos/fdxLogo.svg?raw'
-import fdxMark from './logos/fdxMark.svg?raw'
 import {
   BRAND_NAME,
-  BRAND_TAG,
   COOKIE,
   COPYRIGHT,
   CTA,
@@ -33,12 +29,6 @@ const LOGO: Record<Site, string> = {
   bc: bcLogo.replace(/#121118/g, '#ffffff'),
   fdx: `<span class="inv">${fdxLogo}</span>`,
 }
-const MARK: Record<'cm' | 'bc' | 'fdx', string> = {
-  cm: commerceMark,
-  bc: bcMark.replace(/#121118/g, '#ffffff'),
-  fdx: `<span class="inv">${fdxMark}</span>`,
-}
-
 const ICON: Record<(typeof SOCIALS)[number], string> = {
   Facebook:
     '<path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.25-1.5 1.55-1.5h1.65V3.44C16.4 3.4 15.4 3.3 14.3 3.3c-2.4 0-4 1.45-4 4.1v2.4H7.6V13h2.7v8h3.2z"/>',
@@ -90,29 +80,24 @@ function f1(site: Site) {
 /* ---------- Prototype 2: black page, inverse-surface card rising from the bottom with a CTA ---------- */
 function f2(site: Site) {
   const cta = CTA[site]
-  const sections = SECTIONS[site]
-  const body = sections
+  // Atlassian-style: one calm card, logo + company links first, one column per brand, a closing column for the statement and CTA.
+  // Each brand's groups are flattened into a single list with a "See all" link.
+  const brandCols = SECTIONS[site]
+    .filter((s) => s.brand)
     .map((s) => {
-      const head = s.brand
-        ? `<div class="f2-brand"><span class="f2-mark">${MARK[s.brand]}</span><span class="f2-bn">${BRAND_NAME[s.brand]}</span><span class="f2-bt">${BRAND_TAG[s.brand]}</span></div>`
-        : ''
-      return `<div class="f2-sec">${head}<div class="f2-cols${s.brand ? ' f2-cols--3' : ''}">${s.groups
-        .map((g) => `<div class="f2-col"><h3>${esc(g.h)}</h3><ul>${links(g)}</ul></div>`)
-        .join('')}</div></div>`
+      const name = BRAND_NAME[s.brand!]
+      const items = s.groups.flatMap((g) => g.links)
+      return `<div class="f2-col"><h3>${esc(name)}</h3><ul>${items.map((l) => `<li><a href="#">${esc(l)}</a></li>`).join('')}</ul><a class="f2-all" href="#">See all ${esc(name)} ${ARROW}</a></div>`
     })
     .join('')
-  const companyRow =
-    site === 'cm'
-      ? `<div class="f2-company"><span>Commerce</span>${['About Commerce', 'Careers', 'Investors', 'Contact'].map((l) => `<a href="#">${l}</a>`).join('')}</div>`
-      : ''
-  return `<footer class="f2"><div class="f2-card">
-<div class="f2-cta">
-<div class="f2-cta-copy"><h2>${esc(STATEMENT_HEAD)}</h2><p>${esc(STATEMENT_BODY)}</p></div>
-<div class="f2-cta-btns"><a class="btn" href="#">${esc(cta.primary)}</a>${cta.ghosts.map((g) => `<a class="ghost" href="#">${esc(g)} ${ARROW}</a>`).join('')}</div>
+  const company = ['About Commerce', 'Careers', 'Investors', 'Contact']
+  return `<footer class="f2"><div class="f2-wrap">
+<div class="f2-card">
+<div class="f2-col f2-first"><a class="f2-logo" href="#" aria-label="Commerce home">${LOGO.cm}</a><ul class="f2-co">${company.map((l) => `<li><a href="#">${l}</a></li>`).join('')}</ul></div>
+${brandCols}
+<div class="f2-col f2-say"><p class="f2-head">${esc(STATEMENT_HEAD)}</p><p class="f2-body">${esc(STATEMENT_BODY)}</p><a class="btn" href="#">${esc(cta.primary)}</a></div>
 </div>
-<div class="f2-links">${body}${companyRow}</div>
-<div class="f2-bar"><a class="f2-logo" href="#" aria-label="Commerce home">${LOGO.cm}</a>${socialRound()}</div>
-<p class="f2-legal"><span>${esc(COPYRIGHT)}</span>${legalLinks()}</p>
+<div class="f2-below"><p class="f2-legal"><span>${esc(COPYRIGHT)}</span>${legalLinks()}</p>${socialRound()}</div>
 </div></footer>`
 }
 
@@ -122,7 +107,7 @@ function f3(site: Site) {
   const body = sections
     .map((s) => {
       const head = s.brand
-        ? `<div class="f3-brand"><span class="f3-mark">${MARK[s.brand]}</span><span>${BRAND_NAME[s.brand]}</span><em>${BRAND_TAG[s.brand]}</em></div>`
+        ? `<div class="f3-brand"><span>${BRAND_NAME[s.brand]}</span></div>`
         : ''
       return `<div class="f3-sec">${head}<div class="f3-cols">${s.groups
         .map((g) => `<div class="f3-col"><h3>${esc(g.h)}</h3><ul>${links(g)}</ul></div>`)
@@ -131,7 +116,7 @@ function f3(site: Site) {
     .join('')
   const company =
     site === 'cm'
-      ? `<div class="f3-sec"><div class="f3-brand"><span class="f3-mark">${MARK.cm}</span><span>Commerce</span></div><div class="f3-cols"><div class="f3-col"><h3>Company</h3><ul>${['About Commerce', 'Careers', 'Investors', 'Contact'].map((l) => `<li><a href="#">${l}</a></li>`).join('')}</ul></div></div></div>`
+      ? `<div class="f3-sec"><div class="f3-brand"><span>Commerce</span></div><div class="f3-cols"><div class="f3-col"><h3>Company</h3><ul>${['About Commerce', 'Careers', 'Investors', 'Contact'].map((l) => `<li><a href="#">${l}</a></li>`).join('')}</ul></div></div></div>`
       : ''
   return `<footer class="f3"><div class="wrap">
 <div class="f3-box">
@@ -220,50 +205,47 @@ const CSS: Record<Variant, string> = {
  .f1-legal{text-align:left}
 }`,
   2: `
-/* Black page, footer is the secondary inverse surface (gray-900) rising from the bottom edge */
+/* Black page, one calm card on the secondary inverse surface (gray-900). Layout from Atlassian (logo and company links first, a column per brand, "See all" links, legal row outside the card); hover from Navigation 12 */
+:root{--ease:cubic-bezier(.165,.84,.44,1);--ease-out:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.24,.64,.32,1)}
 .f2{padding:96px 24px 0}
-.f2-card{width:min(1140px,100%);margin:0 auto;background:var(--g900);border-radius:28px 28px 0 0;border:1px solid var(--line);border-bottom:0;padding:64px 56px 32px;box-shadow:0 -32px 80px rgba(80,131,255,.10)}
-.f2-cta{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;padding-bottom:56px;border-bottom:1px solid var(--line)}
-.f2-cta-copy{max-width:600px}
-.f2-cta h2{font-size:40px;line-height:1.1;font-weight:500;letter-spacing:-.01em;text-wrap:balance}
-.f2-cta p{margin-top:16px;font-size:16px;line-height:1.5;color:var(--g300);max-width:520px}
-.f2-cta-btns{display:flex;flex-direction:column;align-items:flex-start;gap:14px;flex:none}
+.f2-wrap{width:min(1140px,100%);margin:0 auto}
+.f2-card{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;gap:48px;background:var(--g900);border-radius:24px;padding:48px}
+.f2-col{min-width:0}
+.f2-logo{display:inline-block}
+.f2-logo svg{height:28px;width:auto}
+.f2-co{margin-top:40px}
+.f2-co li{margin-bottom:14px}
+.f2-col h3{font-family:'Geist Mono',ui-monospace,monospace;font-weight:400;font-size:12px;line-height:28px;letter-spacing:.39px;text-transform:uppercase;color:var(--g500);margin-bottom:40px}
+.f2-col li{margin-bottom:12px}
+.f2-col ul a{display:inline-block;white-space:nowrap;font-size:14px;line-height:1.4;color:var(--g300);font-weight:400;transition:transform .55s var(--ease-out),font-weight .4s var(--ease),color .3s var(--ease),opacity .35s var(--ease-soft) .1s}
+.f2-col ul a::after{content:"\\2192";display:inline-block;margin-left:.45em;opacity:0;filter:blur(2px);transform:translateX(-30%);transition:opacity .4s var(--ease-soft),filter .4s var(--ease-soft),transform .6s var(--ease-out)}
+.f2-col ul a:hover,.f2-col ul a:focus-visible{font-weight:500;transform:translateX(4px);color:#fff;opacity:1;transition:transform .55s var(--ease-out),font-weight .4s var(--ease),color .3s var(--ease),opacity .15s var(--ease)}
+.f2-col ul a:hover::after,.f2-col ul a:focus-visible::after{opacity:.45;filter:blur(0);transform:none}
+.f2-col:has(ul a:is(:hover,:focus-visible)) ul a:not(:is(:hover,:focus-visible)){opacity:.4;transition:opacity .15s var(--ease)}
+.f2-all{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:500;color:#fff}
+.f2-all svg{transition:transform .5s var(--ease-out)}
+.f2-all:hover svg{transform:translateX(4px)}
+.f2-say{padding-top:68px}
+.f2-head{font-size:20px;line-height:1.25;font-weight:500;text-wrap:balance}
+.f2-body{margin-top:12px;font-size:14px;line-height:1.5;color:var(--g500)}
+.f2-say .btn{margin-top:28px}
 .btn{display:inline-flex;align-items:center;height:47px;padding:0 22px;background:#fff;color:#000;font-size:16px;border-radius:2px;white-space:nowrap}
 .btn:hover{background:var(--g300)}
 .btn:active{background:#e4e7ec}
-.ghost{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--g300)}
-.ghost:hover{color:#fff}
-.ghost svg{transition:transform .2s ease}
-.ghost:hover svg{transform:translateX(3px)}
-.f2-links{padding:56px 0 48px;display:flex;flex-direction:column;gap:48px}
-.f2-brand{display:flex;align-items:center;gap:10px;margin-bottom:28px;font-size:16px}
-.f2-mark svg{width:20px;height:20px}
-.f2-bn{font-weight:500}
-.f2-bt{color:var(--g500);font-size:14px}
-.f2-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:40px 32px}
-.f2-cols--3{grid-template-columns:repeat(3,1fr)}
-.f2-col h3{font-size:14px;font-weight:500;color:#fff;margin-bottom:16px}
-.f2-col li{margin-bottom:11px}
-.f2-col a{font-size:14px;line-height:1.35;color:var(--g300);display:inline-block}
-.f2-col a:hover,.f2-company a:hover{color:#fff}
-.f2-sec{min-width:0}
-.f2-company{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding-top:32px;border-top:1px solid var(--line);font-size:14px}
-.f2-company span{color:#fff;font-weight:500}
-.f2-company a{color:var(--g300)}
-.f2-bar{display:flex;align-items:center;justify-content:space-between;padding:32px 0 24px;border-top:1px solid var(--line)}
-.f2-logo svg{height:28px;width:auto}
-.f2-legal{padding-bottom:8px}
-@media(max-width:900px){
- .f2{padding-top:64px}
- .f2-card{padding:40px 24px 24px;border-radius:20px 20px 0 0}
- .f2-cta{flex-direction:column;align-items:flex-start;gap:28px}
- .f2-cta h2{font-size:30px}
- .f2-cols--3{grid-template-columns:repeat(2,1fr)}
-}`,
+.f2-below{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 8px 40px;flex-wrap:wrap}
+.f2-below .soc a{width:36px;height:36px}
+.f2-legal{padding:0}
+@media(max-width:1000px){
+ .f2-card{grid-template-columns:1fr 1fr;padding:32px}
+ .f2-say{padding-top:0}
+ .f2-col h3{margin-bottom:24px}
+ .f2-co{margin-top:24px}
+}
+@media(max-width:600px){.f2-card{grid-template-columns:1fr}}`,
   3: `
 /* Bordered container (Oscilar), statement left and generous negative space (Sanity) */
 .f3{padding:96px 0 0;overflow:hidden}
-.f3-box{border:1px solid var(--line);border-radius:16px}
+.f3-box{}
 .f3-main{display:grid;grid-template-columns:320px 1fr;gap:64px;padding:64px 56px 72px}
 .f3-aside{display:flex;flex-direction:column;align-items:flex-start}
 .f3-logo svg{height:28px;width:auto}
@@ -307,7 +289,7 @@ export function buildDoc(variant: Variant, start: Site = 'cm') {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>${BASE_CSS}${CSS[variant]}</style></head>
-<body${variant === 1 ? '' : ' class="dark"'}>
+<body>
 ${SITES.length > 1 ? `<div class="sw" role="group" aria-label="Preview the footer on"><span class="lbl">Footer on</span>${SITES.map(
     (s) => `<button type="button" data-s="${s}" aria-pressed="${s === start}">${SITE_LABEL[s]}</button>`,
   ).join('')}</div>` : ''}
