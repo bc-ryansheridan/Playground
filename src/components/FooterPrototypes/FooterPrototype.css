@@ -10,3 +10,41 @@
   border: 0;
   display: block;
 }
+
+/* switcher between footer options */
+.fp-switch {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+}
+
+.fp-switch a {
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: #d0d5dd;
+  transition: background 0.15s, color 0.15s;
+}
+
+.fp-switch a:hover {
+  color: #fff;
+}
+
+.fp-switch a[aria-current='page'] {
+  background: #fff;
+  color: #000;
+}
+
+.fp-switch .fp-home {
+  padding-inline: 12px;
+  color: #8a94a7;
+}

@@ -24,6 +24,7 @@ export const GROUPS: Group[] = [
       { name: 'Footer 1', to: '/prototypes/footer-1', note: 'Today’s component, links only' },
       { name: 'Footer 2', to: '/prototypes/footer-2', note: 'Dark card, a column per brand' },
       { name: 'Footer 3', to: '/prototypes/footer-3', note: 'Statement left, negative space' },
+      { name: 'Footer 4', to: '/prototypes/footer-4', note: 'Footer 3, a container per brand' },
     ],
   },
   {

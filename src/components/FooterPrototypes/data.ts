@@ -78,9 +78,10 @@ export const BC_GROUPS: Group[] = [
 
 // What the Commerce homepage shows for BigCommerce (3 hub groups)
 export const BC_HOME_GROUPS: Group[] = [
-  { h: 'Product', links: ['Features', 'Services', 'Enterprise Pricing', 'Request a Demo'] },
+  { h: 'Product', links: ['Features', 'Services', 'Enterprise Pricing', 'Request a Demo', 'Apps & Integrations', 'Themes'] },
   { h: 'Solutions', links: ['Multi-Storefront', 'Headless Commerce', 'B2B', 'Enterprise'] },
-  { h: 'Resources', links: ['Case Studies', 'Ecommerce Blog', 'Knowledge Base'] },
+  { h: 'Resources', links: ['Case Studies', 'Ecommerce Blog', 'Store Examples', 'Free Tools'] },
+  { h: 'Help center', links: ['Knowledge Base', 'BigCommerce Community', 'Contact Tech Support'] },
 ]
 
 export const FDX_GROUPS: Group[] = [
@@ -142,7 +143,7 @@ export const FDX_HOME_GROUPS: Group[] = [
   { h: 'Support', links: ['Contact Us', 'FAQs', 'Login'] },
 ]
 
-const COMPANY = ['About Commerce', 'Careers', 'Investors', 'Contact']
+const COMPANY = ['About Us', 'Leaders', 'Careers', 'Press', 'Investor Relations', 'Contact Us', 'Platform Trust Center']
 
 export const COMMERCE_GROUP: Record<'bc' | 'fdx', Group> = {
   bc: { h: 'Commerce', links: ['Feedonomics', ...COMPANY] },
@@ -172,6 +173,8 @@ export const LEGAL = [
   'Legal Archives',
   'Your Privacy Choices',
 ]
+// Placeholder wording: Legal owns the final trademark line
+export const TRADEMARK = 'BigCommerce and Feedonomics are trademarks of Commerce LLC.'
 export const COOKIE = 'Cookie Settings'
 export const COPYRIGHT = '© 2025 – 2026 Commerce LLC. All rights reserved.'
 

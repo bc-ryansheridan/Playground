@@ -41,6 +41,7 @@ function App() {
       <Route path="prototypes/footer-1" element={<FooterPrototype variant={1} />} />
       <Route path="prototypes/footer-2" element={<FooterPrototype variant={2} />} />
       <Route path="prototypes/footer-3" element={<FooterPrototype variant={3} />} />
+      <Route path="prototypes/footer-4" element={<FooterPrototype variant={4} />} />
       <Route
         path="prototypes/consolidated-navigation-1"
         element={<ConsolidatedNavigation version={1} />}
