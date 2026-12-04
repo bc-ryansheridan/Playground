@@ -19,7 +19,7 @@ export const GROUPS: Group[] = [
   {
     id: 'footer',
     title: 'Footer',
-    blurb: 'Merged-site footer for Commerce, BigCommerce and Feedonomics.',
+    blurb: 'One footer for the consolidated Commerce site.',
     latest: [
       { name: 'Footer 1', to: '/prototypes/footer-1', note: 'Today’s component, links only' },
       { name: 'Footer 2', to: '/prototypes/footer-2', note: 'Inverse card rising from the bottom, with CTA' },

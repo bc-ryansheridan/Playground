@@ -22,7 +22,8 @@ import {
 
 export type Variant = 1 | 2 | 3
 
-const SITES: Site[] = ['cm', 'bc', 'fdx']
+// One consolidated site, one footer: only the merged (Commerce) version is shown
+const SITES: Site[] = ['cm']
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -307,9 +308,9 @@ export function buildDoc(variant: Variant, start: Site = 'cm') {
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>${BASE_CSS}${CSS[variant]}</style></head>
 <body${variant === 1 ? '' : ' class="dark"'}>
-<div class="sw" role="group" aria-label="Preview the footer on"><span class="lbl">Footer on</span>${SITES.map(
+${SITES.length > 1 ? `<div class="sw" role="group" aria-label="Preview the footer on"><span class="lbl">Footer on</span>${SITES.map(
     (s) => `<button type="button" data-s="${s}" aria-pressed="${s === start}">${SITE_LABEL[s]}</button>`,
-  ).join('')}</div>
+  ).join('')}</div>` : ''}
 <main class="page">Page content</main>
 ${sites}
 <script>
