@@ -11,7 +11,6 @@ import {
   SECTIONS,
   SITE_LABEL,
   SOCIALS,
-  STATEMENT_BODY,
   STATEMENT_HEAD,
   TRADEMARK,
   type Group,
@@ -100,7 +99,7 @@ function f2(site: Site) {
   const company = COMPANY_LINKS
   return `<footer class="f2"><div class="f2-wrap">
 <div class="f2-card">
-<div class="f2-col f2-say"><p class="f2-head">${esc(STATEMENT_HEAD)}</p><p class="f2-body">${esc(STATEMENT_BODY)}</p><a class="btn" href="#">${esc(cta.primary)}</a></div>
+<div class="f2-col f2-say"><p class="f2-head">${STATEMENT_HEAD.split(/(?<=\.) /).map((l) => `<span>${esc(l)}</span>`).join(' ')}</p><a class="btn" href="#">${esc(cta.primary)}</a></div>
 <div class="f2-col f2-first"><h3>Commerce</h3><ul class="f2-co">${company.map((l) => `<li><a href="#">${l}</a></li>`).join('')}</ul></div>
 ${brandCols}
 </div>
@@ -238,8 +237,7 @@ const CSS_BASE: Record<1 | 2 | 3, string> = {
 .f2-say{padding-top:0}
 /* h4 = headline-sm in the Commerce theme: 1.125rem x 1.6 growth ratio at desktop, 500, 1.3 */
 .f2-head{font-size:29px;line-height:1.3;font-weight:400;letter-spacing:normal;text-wrap:balance}
-.f2-body{margin-top:20px;font-size:14px;line-height:1.5;color:var(--g500)}
-.f2-say .btn{margin-top:28px}
+.f2-say .btn{margin-top:32px}
 .f2-below{display:flex;align-items:flex-start;gap:24px 56px;padding:64px 8px 48px;flex-wrap:wrap}
 .f2-id{flex:none;display:flex;flex-direction:column;gap:24px}
 .f2-below .soc a{width:36px;height:36px;background:#12161d;border-radius:999px}
@@ -259,6 +257,7 @@ const CSS_BASE: Record<1 | 2 | 3, string> = {
 .f3-logo svg{height:28px;width:auto}
 .f3-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;align-items:end;padding-bottom:88px}
 .f3-head span{display:block}
+.f2-head span:first-child,.f3-head span:first-child{color:var(--g500)}
 .f3-head{grid-column:span 3;font-size:51px;line-height:1.1;font-weight:400;letter-spacing:normal;text-wrap:balance}
 .f3-body{font-size:14px;line-height:1.55;color:var(--g500)}
 .f3-rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;padding:0 0 72px}
