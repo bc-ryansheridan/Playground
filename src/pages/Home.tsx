@@ -1,36 +1,81 @@
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { GROUPS, type Prototype } from '../prototypes'
 
-const PROJECTS = [
-  { name: 'Footer 3: Bordered, negative space', to: '/prototypes/footer-3' },
-  { name: 'Footer 2: Inverse card with CTA', to: '/prototypes/footer-2' },
-  { name: 'Footer 1: Current component', to: '/prototypes/footer-1' },
-  { name: 'Consolidated Navigation 12', to: '/prototypes/consolidated-navigation-12' },
-  { name: 'Consolidated Navigation 11', to: '/prototypes/consolidated-navigation-11' },
-  { name: 'Consolidated Navigation 10', to: '/prototypes/consolidated-navigation-10' },
-  { name: 'Consolidated Navigation 9', to: '/prototypes/consolidated-navigation-9' },
-  { name: 'Consolidated Navigation 8B', to: '/prototypes/consolidated-navigation-8b' },
-  { name: 'Consolidated Navigation 8A', to: '/prototypes/consolidated-navigation-8a' },
-  { name: 'Consolidated Navigation 7', to: '/prototypes/consolidated-navigation-7' },
-  { name: 'Consolidated Navigation 6', to: '/prototypes/sub-brand-navigation' },
-  { name: 'Consolidated Navigation 5', to: '/prototypes/consolidated-navigation-5' },
-  { name: 'Consolidated Navigation 4', to: '/prototypes/consolidated-navigation-4' },
-  { name: 'Consolidated Navigation 3', to: '/prototypes/consolidated-navigation-3' },
-  { name: 'Consolidated Navigation 2', to: '/prototypes/consolidated-navigation-2' },
-  { name: 'Consolidated Navigation 1', to: '/prototypes/consolidated-navigation-1' },
-]
+function matches(p: Prototype, q: string) {
+  return `${p.name} ${p.note ?? ''}`.toLowerCase().includes(q)
+}
 
 function Home() {
+  const [query, setQuery] = useState('')
+  const q = query.trim().toLowerCase()
+  const total = useMemo(() => GROUPS.reduce((n, g) => n + g.latest.length + (g.earlier?.length ?? 0), 0), [])
+
+  const groups = GROUPS.map((g) => ({
+    ...g,
+    latest: g.latest.filter((p) => matches(p, q)),
+    earlier: (g.earlier ?? []).filter((p) => matches(p, q)),
+  })).filter((g) => g.latest.length + g.earlier.length > 0)
+
   return (
-    <section className="section">
-      <div className="container container-narrow">
-        <nav className="menu" aria-label="Projects">
-          {PROJECTS.map((p) => (
-            <Link key={p.to} to={p.to} className="menu-link">
-              <span>{p.name}</span>
-              <span className="menu-arrow" aria-hidden="true">↗</span>
-            </Link>
+    <section className="section home">
+      <div className="container">
+        <div className="home-top">
+          <div>
+            <h1 className="home-title">Playground</h1>
+            <p className="home-sub">
+              {total} prototypes across {GROUPS.length} components
+            </p>
+          </div>
+          <input
+            className="home-search"
+            type="search"
+            placeholder="Search prototypes"
+            aria-label="Search prototypes"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+
+        <nav className="home-jump" aria-label="Components">
+          {GROUPS.map((g) => (
+            <a key={g.id} href={`#${g.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(g.id)?.scrollIntoView({ behavior: 'smooth' }) }}>
+              {g.title}
+            </a>
           ))}
         </nav>
+
+        {groups.length === 0 && <p className="home-empty">Nothing matches “{query}”.</p>}
+
+        {groups.map((g) => (
+          <section key={g.id} id={g.id} className="home-group">
+            <div className="home-group-head">
+              <h2>{g.title}</h2>
+              <p>{g.blurb}</p>
+            </div>
+            <div className="home-grid">
+              {g.latest.map((p) => (
+                <Link key={p.to} to={p.to} className="home-card">
+                  <span className="home-card-name">{p.name}</span>
+                  <span className="home-card-note">{p.note ?? 'Open prototype'}</span>
+                  <span className="home-card-arrow" aria-hidden="true">↗</span>
+                </Link>
+              ))}
+            </div>
+            {g.earlier.length > 0 && (
+              <details className="home-earlier" open={q.length > 0}>
+                <summary>Earlier versions ({g.earlier.length})</summary>
+                <div className="home-chips">
+                  {g.earlier.map((p) => (
+                    <Link key={p.to} to={p.to} className="home-chip">
+                      {p.name.replace(`${g.title} `, '')}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            )}
+          </section>
+        ))}
       </div>
     </section>
   )
