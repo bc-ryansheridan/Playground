@@ -206,9 +206,9 @@ a {
   }
 }
 
-/* Home: component gallery */
+/* Home: sections with a dark rule under the title and light rows, like an FAQ list */
 .home .container {
-  max-width: 960px;
+  max-width: 880px;
 }
 
 .home-top {
@@ -216,31 +216,30 @@ a {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  flex-wrap: wrap;
+  margin-bottom: 96px;
 }
 
 .home-title {
-  font-size: 40px;
-  line-height: 1.1;
+  font-size: 56px;
+  line-height: 1;
   font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.home-sub {
-  margin-top: 8px;
-  color: var(--muted);
+  letter-spacing: -0.02em;
 }
 
 .home-search {
-  width: 260px;
+  width: 220px;
   max-width: 100%;
   height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
   font: inherit;
-  background: var(--bg);
   color: var(--fg);
+}
+
+.home-search::placeholder {
+  color: var(--muted);
 }
 
 .home-search:focus-visible {
@@ -248,132 +247,172 @@ a {
   outline-offset: 2px;
 }
 
-.home-jump {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 32px;
-}
-
-.home-jump a {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 13px;
-  transition: background 0.15s;
-}
-
-.home-jump a:hover {
-  background: var(--border);
-}
-
 .home-group {
-  margin-top: 56px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-  scroll-margin-top: 16px;
+  margin-bottom: 120px;
 }
 
-.home-group-head {
+.home-label {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.home-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 16px;
-  flex-wrap: wrap;
-}
-
-.home-group-head h2 {
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.home-group-head p {
-  color: var(--muted);
-}
-
-.home-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.home-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 112px;
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: border-color 0.15s, background 0.15s, transform 0.2s;
-}
-
-.home-card:hover,
-.home-card:focus-visible {
-  border-color: var(--fg);
-  background: var(--surface);
-  transform: translateY(-2px);
-}
-
-.home-card-name {
-  font-size: 17px;
-  font-weight: 500;
-}
-
-.home-card-note {
-  color: var(--muted);
-  font-size: 13px;
-  padding-right: 24px;
-}
-
-.home-card-arrow {
-  position: absolute;
-  right: 18px;
-  bottom: 16px;
-  color: var(--muted);
-  transition: transform 0.2s, color 0.15s;
-}
-
-.home-card:hover .home-card-arrow {
-  color: var(--fg);
-  transform: translate(2px, -2px);
-}
-
-.home-earlier {
-  margin-top: 20px;
-}
-
-.home-earlier summary {
+  padding: 20px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 16px;
   cursor: pointer;
-  color: var(--muted);
-  font-size: 13px;
-  width: fit-content;
+  list-style: none;
 }
 
-.home-earlier summary:hover {
+.home-row::-webkit-details-marker {
+  display: none;
+}
+
+.home-name {
+  font-weight: 400;
+}
+
+.home-note {
+  flex: 1;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.home-row .home-name:only-of-type {
+  flex: 0 0 auto;
+}
+
+.home-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px 0 -6px auto;
+  border: 1px solid #ececec;
+  border-radius: 10px;
   color: var(--fg);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.home-row:hover .home-go,
+.home-row:focus-visible .home-go {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+.home-chev {
+  transition: transform 0.25s;
+}
+
+.home-earlier[open] .home-chev {
+  transform: rotate(180deg);
 }
 
 .home-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 8px 28px;
+  padding: 20px 0 24px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 15px;
+  color: var(--muted);
 }
 
-.home-chip {
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 13px;
-}
-
-.home-chip:hover {
-  border-color: var(--fg);
+.home-chips a:hover {
+  color: var(--fg);
 }
 
 .home-empty {
-  margin-top: 48px;
   color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .home-title {
+    font-size: 40px;
+  }
+
+  .home-top {
+    margin-bottom: 56px;
+  }
+
+  .home-group {
+    margin-bottom: 80px;
+  }
+
+  .home-row {
+    flex-wrap: wrap;
+    gap: 2px 16px;
+  }
+
+  .home-note {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/* Home motion: rows rise in once on load; hover keeps the row still and lets the name and arrow carry the movement */
+.home-name {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-go svg {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-go {
+  transition: background 0.18s ease-out, border-color 0.18s ease-out, color 0.18s ease-out, transform 0.12s ease-out;
+}
+
+.home-row:hover .home-name,
+.home-row:focus-visible .home-name {
+  transform: translateX(4px);
+}
+
+.home-row:hover .home-go svg,
+.home-row:focus-visible .home-go svg {
+  transform: translateX(2px);
+}
+
+.home-row:active .home-go {
+  transform: scale(0.94);
+}
+
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.home-row {
+  animation: home-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(min(var(--i, 0), 9) * 45ms + 60ms);
+}
+
+.home-earlier[open] .home-chips a {
+  animation: home-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(min(var(--j, 0), 10) * 30ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-row,
+  .home-earlier[open] .home-chips a {
+    animation: none;
+  }
+
+  .home-row:hover .home-name,
+  .home-row:focus-visible .home-name,
+  .home-row:hover .home-go svg,
+  .home-row:focus-visible .home-go svg,
+  .home-row:active .home-go {
+    transform: none;
+  }
 }

@@ -22,8 +22,8 @@ export const GROUPS: Group[] = [
     blurb: 'One footer for the consolidated Commerce site.',
     latest: [
       { name: 'Footer 1', to: '/prototypes/footer-1', note: 'Today’s component, links only' },
-      { name: 'Footer 2', to: '/prototypes/footer-2', note: 'Inverse card rising from the bottom, with CTA' },
-      { name: 'Footer 3', to: '/prototypes/footer-3', note: 'Bordered container, statement left, negative space' },
+      { name: 'Footer 2', to: '/prototypes/footer-2', note: 'Dark card, a column per brand' },
+      { name: 'Footer 3', to: '/prototypes/footer-3', note: 'Statement left, negative space' },
     ],
   },
   {
@@ -31,7 +31,7 @@ export const GROUPS: Group[] = [
     title: 'Navigation',
     blurb: 'Consolidated navigation with sub-brand switching.',
     latest: [
-      { name: 'Navigation 12', to: '/prototypes/consolidated-navigation-12', note: 'Gray brand cards in Solutions' },
+      { name: 'Navigation 12', to: '/prototypes/consolidated-navigation-12' },
       { name: 'Navigation 11', to: '/prototypes/consolidated-navigation-11' },
       { name: 'Navigation 10', to: '/prototypes/consolidated-navigation-10' },
     ],

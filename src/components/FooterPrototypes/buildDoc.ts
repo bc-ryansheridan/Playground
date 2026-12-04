@@ -232,7 +232,7 @@ const CSS: Record<Variant, string> = {
 .btn{display:inline-flex;align-items:center;height:47px;padding:0 22px;background:#fff;color:#000;font-size:16px;border-radius:2px;white-space:nowrap}
 .btn:hover{background:var(--g300)}
 .btn:active{background:#e4e7ec}
-.f2-below{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 8px 40px;flex-wrap:wrap}
+.f2-below{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:64px 8px 48px;flex-wrap:wrap}
 .f2-below .soc a{width:36px;height:36px}
 .f2-legal{padding:0}
 @media(max-width:1000px){
