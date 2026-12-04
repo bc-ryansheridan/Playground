@@ -45,8 +45,6 @@ const ICON: Record<(typeof SOCIALS)[number], string> = {
 
 const CHEV =
   '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-const ARROW =
-  '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 const links = (g: Group) => g.links.map((l) => `<li><a href="#">${esc(l)}</a></li>`).join('')
 
