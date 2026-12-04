@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
 
 const PROJECTS = [
+  { name: 'Footer 3: Bordered, negative space', to: '/prototypes/footer-3' },
+  { name: 'Footer 2: Inverse card with CTA', to: '/prototypes/footer-2' },
+  { name: 'Footer 1: Current component', to: '/prototypes/footer-1' },
   { name: 'Consolidated Navigation 12', to: '/prototypes/consolidated-navigation-12' },
   { name: 'Consolidated Navigation 11', to: '/prototypes/consolidated-navigation-11' },
   { name: 'Consolidated Navigation 10', to: '/prototypes/consolidated-navigation-10' },
