@@ -256,6 +256,7 @@ const CSS_BASE: Record<1 | 2 | 3, string> = {
 .f3-logo{display:inline-block}
 .f3-logo svg{height:28px;width:auto}
 .f3-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;align-items:end;padding-bottom:88px}
+.f3-side{justify-self:end}
 .f3-head span{display:block}
 .f2-head span:first-child,.f3-head span:first-child{color:var(--g500)}
 .f3-head{grid-column:span 3;font-size:51px;line-height:1.1;font-weight:400;letter-spacing:normal;text-wrap:balance}
@@ -279,6 +280,7 @@ const CSS_BASE: Record<1 | 2 | 3, string> = {
  .f3{padding-top:96px}
  .f3-top{grid-template-columns:1fr;gap:32px;padding-bottom:56px}
  .f3-head{grid-column:auto;font-size:36px}
+ .f3-side{justify-self:start}
  .f3-rows{grid-template-columns:1fr;gap:48px;padding:32px 0 40px}
  .f3-sec{grid-column:auto;padding-top:0}
  .f3-card{padding:24px}
