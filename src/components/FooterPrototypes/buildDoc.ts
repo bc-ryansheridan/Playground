@@ -167,6 +167,11 @@ svg{display:block}
 .f2-col ul a::after,.f3-col ul a::after{content:"\\2192";display:inline-block;margin-left:.45em;opacity:0;filter:blur(2px);transform:translateX(-30%);transition:opacity .4s var(--ease-soft),filter .4s var(--ease-soft),transform .6s var(--ease-out)}
 .f2-col ul a:hover,.f2-col ul a:focus-visible,.f3-col ul a:hover,.f3-col ul a:focus-visible{font-weight:500;transform:translateX(4px);color:#fff;opacity:1;transition:transform .55s var(--ease-out),font-weight .4s var(--ease),color .3s var(--ease),opacity .15s var(--ease)}
 .f2-col ul a:hover::after,.f2-col ul a:focus-visible::after,.f3-col ul a:hover::after,.f3-col ul a:focus-visible::after{opacity:.45;filter:blur(0);transform:none}
+/* micro reveals, same language as the Navigation 12 menu: a short rise, staggered; content stays visible without JS */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.js .rv:not(.in){opacity:0}
+.rv.in{animation:rise .7s var(--ease-out) backwards;animation-delay:calc(var(--d,0) * 70ms + 60ms)}
+@media(prefers-reduced-motion:reduce){.js .rv:not(.in){opacity:1}.rv.in{animation:none}}
 .tm{color:var(--g500);font-size:13px;line-height:1.6}
 .f1 .tm{margin-top:8px}
 .f2-legal .tm,.f3-legal .tm{flex-basis:100%;margin-top:14px}
@@ -328,6 +333,15 @@ ${sites}
   var mq=window.matchMedia('(min-width:768px)');
   function sync(){document.querySelectorAll('.f1-g').forEach(function(d){d.open=mq.matches})}
   mq.addEventListener('change',sync);sync();
+  /* micro reveals (footers 2-4) */
+  (function(){
+    var sel=document.querySelector('.f2')?'.f2-col,.f2-below':document.querySelector('.f3')?'.f3-head span,.f3-side,.f3-sec,.f3-strip':'';
+    if(!sel||!('IntersectionObserver' in window))return;
+    var els=Array.prototype.slice.call(document.querySelectorAll(sel));
+    document.documentElement.classList.add('js');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--d',Math.min(i,8));io.observe(el)});
+  })();
   var h=(location.hash||'').slice(1);if(h==='cm'||h==='bc'||h==='fdx')show(h);
 })();
 </script></body></html>`
