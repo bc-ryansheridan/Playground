@@ -183,8 +183,8 @@ svg{display:block}
 
 const CSS: Record<Variant, string> = {
   1: `
-/* Today's component (ui-base footer): navy surface, 4-across grid, 20px headings, 14px links, logo + socials + legal row */
-.f1{background:#061135;width:100%}
+/* Today's component (ui-base footer), surface set to pure black for now: 4-across grid, 20px headings, 14px links, logo + socials + legal row */
+.f1{background:#000;width:100%;line-height:1.5}
 .f1 .wrap{padding-top:96px;padding-bottom:96px}
 .f1-grid{display:grid;grid-template-columns:repeat(4,1fr);row-gap:64px;padding-bottom:56px}
 .f1-g{padding-right:32px}
@@ -193,7 +193,7 @@ const CSS: Record<Variant, string> = {
 .f1-g h2{font-size:20px;font-weight:500;line-height:140%;color:#fff;padding-bottom:9px}
 .f1-g .chev{display:none}
 .f1-g li{margin-bottom:6px}
-.f1-g a{display:inline-block;font-size:14px;font-weight:400;line-height:160%;letter-spacing:.14px;color:var(--g300);padding-bottom:9px}
+.f1-g a{font-size:14px;font-weight:400;line-height:160%;letter-spacing:.14px;color:var(--g300)}
 .f1-g a:hover,.f1-bottom a:hover,.f1-bottom button:hover{color:#fff}
 .f1-bottom{display:flex;gap:20px;align-items:center;margin-top:56px}
 .f1-logo{flex:none}
@@ -214,7 +214,6 @@ const CSS: Record<Variant, string> = {
  .f1-g[open] .chev{transform:rotate(180deg)}
  .f1-g ul{padding-bottom:24px}
  .f1-g li{margin:0 0 16px}
- .f1-g a{padding:0}
  .f1-bottom{display:block;margin-top:40px}
  .f1-social{justify-content:flex-start;margin:28px 0 12px}
  .f1-legal{text-align:left}
