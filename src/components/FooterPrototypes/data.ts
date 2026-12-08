@@ -161,6 +161,7 @@ export const SECTIONS: Record<Site, Section[]> = {
   fdx: [{ groups: [...FDX_GROUPS, COMMERCE_GROUP.fdx] }],
 }
 
+export const HEADLINE = 'Scale without limits'
 export const STATEMENT_HEAD = 'Build it with BigCommerce. Get it found with Feedonomics.'
 export const STATEMENT_BODY =
   'Commerce is the company behind BigCommerce, the ecommerce platform, and Feedonomics, the product feed platform.'
@@ -182,7 +183,7 @@ export const SOCIALS = ['Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'X'] as 
 
 // Footer CTA (prototype 2)
 export const CTA: Record<Site, { primary: string; ghosts: string[] }> = {
-  cm: { primary: 'Talk to sales', ghosts: ['Explore BigCommerce', 'Explore Feedonomics'] },
+  cm: { primary: 'Request a demo', ghosts: ['Explore BigCommerce', 'Explore Feedonomics'] },
   bc: { primary: 'Request a Demo', ghosts: ['Explore Feedonomics'] },
   fdx: { primary: 'Contact Us', ghosts: ['Explore BigCommerce'] },
 }
