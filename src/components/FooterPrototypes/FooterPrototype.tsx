@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { buildDoc, type Variant } from './buildDoc'
 import './FooterPrototype.css'
@@ -12,10 +12,25 @@ const OPTIONS: { v: Variant; label: string; to: string }[] = [
 
 function FooterPrototype({ variant }: { variant: Variant }) {
   const doc = useMemo(() => buildDoc(variant), [variant])
+  const frame = useRef<HTMLIFrameElement>(null)
+  const [light, setLight] = useState(() => localStorage.getItem('footer-theme') === 'light')
+
+  // The footer lives in an iframe: set its theme attribute so toggling never reloads it or resets the scroll
+  const applyTheme = useCallback(() => {
+    const el = frame.current?.contentDocument?.documentElement
+    if (!el) return
+    if (light) el.setAttribute('data-theme', 'light')
+    else el.removeAttribute('data-theme')
+  }, [light])
+
+  useEffect(() => {
+    applyTheme()
+    localStorage.setItem('footer-theme', light ? 'light' : 'dark')
+  }, [applyTheme, light])
 
   return (
     <div className="fp">
-      <iframe className="fp-frame" title={`Footer prototype ${variant}`} srcDoc={doc} />
+      <iframe ref={frame} onLoad={applyTheme} className="fp-frame" title={`Footer prototype ${variant}`} srcDoc={doc} />
       <nav className="fp-switch" aria-label="Footer options">
         <Link to="/" className="fp-home" aria-label="Back to all prototypes">
           ←
@@ -26,6 +41,18 @@ function FooterPrototype({ variant }: { variant: Variant }) {
           </Link>
         ))}
       </nav>
+      <button
+        type="button"
+        className="fp-theme"
+        aria-pressed={light}
+        onClick={() => setLight((v) => !v)}
+        aria-label="Light mode"
+      >
+        <span className="fp-theme-label">Light mode</span>
+        <span className="fp-theme-track" aria-hidden="true">
+          <span className="fp-theme-thumb" />
+        </span>
+      </button>
     </div>
   )
 }

@@ -103,7 +103,7 @@ function f2(site: Site) {
   const col = (h: string, items: string[]) => `<div class="f2-col"><h3>${esc(h)}</h3>${ul(items)}</div>`
   return `<footer class="f2"><div class="f2-wrap">
 <div class="f2-card">
-<div class="f2-top"><div class="f2-hg f2-col"><p class="f2-head"><span>${esc(HEADLINE)}</span></p><p class="f2-sub">${esc(STATEMENT_HEAD)}</p></div><a class="btn" href="#">${esc(cta.primary)}</a></div>
+<div class="f2-top"><div class="f2-hg f2-col"><h2 class="f2-head"><span>${esc(HEADLINE)}</span></h2><p class="f2-sub">${esc(STATEMENT_HEAD)}</p></div><a class="btn" href="#">${esc(cta.primary)}</a></div>
 <div class="f2-main"><div class="f2-links">${col('Company', COMPANY_LINKS)}${col('BigCommerce', bc)}${col('Feedonomics', fdx)}</div><div class="f2-touch"><p>Stay in touch</p>${socialRound()}</div></div>
 </div>
 <div class="f2-below"><a class="f2-logo" href="#" aria-label="Commerce home">${LOGO.cm}</a><p class="f2-legal"><span>${esc(COPYRIGHT)}</span>${legalLinks()}<span class="tm">${esc(TRADEMARK)}</span></p></div>
@@ -116,55 +116,75 @@ function ft(site: Site) {
   const bc = (h: string) => BC_HOME_GROUPS.find((g) => g.h === h)!.links
   const fdx = (h: string) => FDX_HOME_GROUPS.find((g) => g.h === h)!.links.filter((l) => l !== 'Product Overview')
   const topics: { h: string; links: string[]; sub?: { h: string; links: string[] }[] }[] = [
-    { h: 'Company', links: COMPANY_LINKS },
-    { h: 'Build', links: bc('Product') },
+    { h: 'Company', links: COMPANY_LINKS.map((l) => (l === 'Contact Us' ? 'Contact Commerce' : l)) },
+    { h: 'Build', links: bc('Product').flatMap((l) => (l === 'Features' ? [l, 'BigCommerce Pricing'] : [l])) },
     { h: 'Solutions', links: ['BigCommerce Overview', 'Feedonomics Overview', ...bc('Solutions')] },
-    { h: 'Get found', links: [...fdx('Product'), ...fdx('Capabilities')] },
+    { h: 'Get found', links: [...fdx('Product'), ...fdx('Capabilities')].flatMap((l, i) => (i === 1 ? [l, 'Feedonomics Pricing'] : [l])) },
     {
       h: 'Resources',
       links: bc('Resources'),
       sub: [
-        { h: 'BigCommerce', links: bc('Help center') },
-        { h: 'Feedonomics', links: fdx('Support').filter((l) => l !== 'Contact Us') },
+        { h: 'BigCommerce', links: [...bc('Help center'), 'Log in to BigCommerce'] },
+        { h: 'Feedonomics', links: fdx('Support').filter((l) => l !== 'Contact Us').map((l) => (l === 'Login' ? 'Log in to Feedonomics' : l)) },
       ],
     },
   ]
+  const supBC = bc('Help center').concat('Log in to BigCommerce')
+  const supFDX = fdx('Support').filter((l) => l !== 'Contact Us').map((l) => (l === 'Login' ? 'Log in to Feedonomics' : l))
+  topics[4].sub = undefined
+  const supportRow =
+    `<div class="ft-support"><h3>Support</h3><div class="ft-sg f3-col"><h4 class="ft-sub">BigCommerce</h4><ul>${links({ h: '', links: supBC })}</ul></div><div class="ft-sg f3-col"><h4 class="ft-sub">Feedonomics</h4><ul>${links({ h: '', links: supFDX })}</ul></div></div>`
   return `<footer class="ft"><div class="wrap">
 <div class="ft-top">
-<div class="ft-hg"><p class="ft-head"><span>${esc(HEADLINE)}</span></p><p class="ft-lede">${esc(STATEMENT_HEAD)}</p></div>
+<div class="ft-hg"><h2 class="ft-head"><span>${esc(HEADLINE)}</span></h2><p class="ft-lede">${esc(STATEMENT_HEAD)}</p></div>
 <div class="ft-side"><a class="btn" href="#">${esc(CTA[site].primary)}</a></div>
 </div>
 <div class="ft-grid">${topics
     .map(
-      (t) => `<div class="ft-col f3-col"><h3>${esc(t.h)}</h3><ul>${links({ h: t.h, links: t.links })}</ul>${(t.sub ?? []).map((g) => `<h4 class="ft-sub">${esc(g.h)}</h4><ul>${links(g)}</ul>`).join('')}</div>`,
+      (t) => `<div class="ft-col f3-col"><h3>${esc(t.h)}</h3>${t.links.length ? `<ul>${links({ h: t.h, links: t.links })}</ul>` : ''}${(t.sub ?? []).map((g) => `<h4 class="ft-sub">${esc(g.h)}</h4><ul>${links(g)}</ul>`).join('')}</div>`,
     )
-    .join('')}</div>
+    .join('')}</div>${supportRow}
 <div class="ft-strip"><div class="ft-id"><a class="ft-logo" href="#" aria-label="Commerce home">${LOGO.cm}</a>${socialRound()}</div><p class="f3-legal"><span>${esc(COPYRIGHT)}</span>${legalLinks()}<span class="tm">${esc(TRADEMARK)}</span></p></div>
 </div></footer>`
 }
 
 /* ---------- Prototype 4 base (ledger): bordered container, statement left, lots of negative space ---------- */
+const TAGLINE_4 = 'Build it with BigCommerce. Get it found with Feedonomics.'
 function f3(site: Site, cards = false) {
-  // Minimal ledger: logo, a large statement across the top, then four balanced columns: Commerce | BigCommerce (two columns) | Feedonomics.
-  const col = (g: Group) => `<div class="f3-col"><h3>${esc(g.h)}</h3><ul>${links(g)}</ul></div>`
+  // Footer 4: a container per brand. Each brand heading carries a short descriptor, group labels are h4s under it.
+  const col = (g: Group) => `<div class="f3-col">${g.h ? `<h4>${esc(g.h)}</h4>` : ''}<ul>${links(g)}</ul></div>`
   const stack = (gs: Group[]) => `<div class="f3-stack">${gs.map(col).join('')}</div>`
-  const withOverview = (gs: Group[]) =>
-    gs.map((g, i) => (i === 0 ? { ...g, links: ['Overview', ...g.links.filter((l) => l !== 'Product Overview')] } : g))
-  const sec = (label: string, stacks: Group[][], card = cards) =>
-    `<div class="f3-sec${card ? ' f3-card' : ''}" style="--n:${stacks.length}"><h3 class="f3-brand">${esc(label)}</h3><div class="f3-cols">${stacks.map(stack).join('')}</div></div>`
+  const DESC = {
+    cm: 'The parent company of BigCommerce, the ecommerce platform, and Feedonomics, the product feed management platform.',
+    bc: 'Ecommerce platform',
+    fdx: 'Product feed management platform',
+  }
+  // Brand-specific labels and the added pricing / log in links (Footer 1 keeps today's data)
+  const tune = (brand: 'bc' | 'fdx', gs: Group[]): Group[] =>
+    gs.map((g) => {
+      if (brand === 'bc' && g.h === 'Product')
+        return { ...g, links: ['Overview', 'Features', 'Pricing', 'Enterprise Pricing', 'Services', 'Apps & Integrations', 'Themes', 'Request a Demo'] }
+      if (brand === 'bc' && g.h === 'Help center') return { ...g, links: [...g.links, 'Log in to BigCommerce'] }
+      if (brand === 'fdx' && g.h === 'Product') return { ...g, links: ['Overview', 'How It Works', 'Full Service', 'Pricing'] }
+      if (brand === 'fdx' && g.h === 'Support') return { ...g, links: ['Contact Feedonomics', 'FAQs', 'Log in to Feedonomics'] }
+      return g
+    })
+  const sec = (label: string, desc: string, stacks: Group[][]) =>
+    `<div class="f3-sec f3-card" style="--n:${stacks.length}"><h3 class="f3-brand">${esc(label)}</h3><p class="f3-desc">${esc(desc)}</p><div class="f3-cols">${stacks.map(stack).join('')}</div></div>`
   const parts: string[] = []
-  if (site === 'cm') parts.push(sec('Commerce', [[{ h: 'Company', links: COMPANY_LINKS }]], true))
+  if (site === 'cm') {
+    const company = COMPANY_LINKS.map((l) => (l === 'Contact Us' ? 'Contact Commerce' : l))
+    parts.push(sec('Commerce', DESC.cm, [[{ h: '', links: company }]]))
+  }
   for (const s of SECTIONS[site]) {
-    const gs = s.brand ? withOverview(s.groups) : s.groups
-    parts.push(
-      sec(s.brand ? BRAND_NAME[s.brand] : 'Commerce', cards ? gs.map((g) => [g]) : gs.length > 1 && s.brand === 'bc' ? [[gs[0]], gs.slice(1)] : [gs]),
-    )
+    if (!s.brand) continue
+    parts.push(sec(BRAND_NAME[s.brand], DESC[s.brand], tune(s.brand, s.groups).map((g) => [g])))
   }
   const rows = parts.join('')
   const company = ''
   return `<footer class="f3${cards ? ' f4' : ''}"><div class="wrap">
 <div class="f3-top">
-<div class="f3-hg"><p class="f3-head"><span>${esc(HEADLINE)}</span></p><p class="f3-sub">${esc(STATEMENT_HEAD)}</p></div>
+<div class="f3-hg"><h2 class="f3-head"><span>${esc(HEADLINE)}</span></h2><p class="f3-sub">${esc(TAGLINE_4)}</p></div>
 <div class="f3-side"><a class="btn" href="#">${esc(CTA[site].primary)}</a></div>
 </div>
 <div class="f3-rows">${company}${rows}</div>
@@ -203,6 +223,7 @@ svg{display:block}
 .f2-col ul a::after,.f3-col ul a::after{content:"\\2192";display:inline-block;margin-left:.45em;opacity:0;filter:blur(2px);transform:translateX(-30%);transition:opacity .4s var(--ease-soft),filter .4s var(--ease-soft),transform .6s var(--ease-out)}
 .f2-col ul a:hover,.f2-col ul a:focus-visible,.f3-col ul a:hover,.f3-col ul a:focus-visible{font-weight:500;transform:translateX(4px);color:#fff;opacity:1;transition:transform .55s var(--ease-out),font-weight .4s var(--ease),color .3s var(--ease),opacity .15s var(--ease)}
 .f2-col ul a:hover::after,.f2-col ul a:focus-visible::after,.f3-col ul a:hover::after,.f3-col ul a:focus-visible::after{opacity:.45;filter:blur(0);transform:none}
+:is(.f2-col,.f3-col):has(ul a:is(:hover,:focus-visible)) ul a:not(:is(:hover,:focus-visible)){opacity:.4}
 /* micro reveals, same language as the Navigation 12 menu: a short rise, staggered; content stays visible without JS */
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .js .rv:not(.in){opacity:0}
@@ -309,7 +330,7 @@ const CSS_BASE: Record<1 | 2 | 3, string> = {
 .f3-brand{font-size:20px;font-weight:500;line-height:1.3;color:#fff;margin-bottom:36px}
 .f3-cols{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:0 40px}
 .f3-stack{display:flex;flex-direction:column;gap:40px;min-width:0}
-.f3-col h3{font-family:'Geist Mono',ui-monospace,monospace;font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a3acbd;margin-bottom:20px}
+.f3-col h4{font-weight:400;font-size:16px;line-height:1.3;color:#a3acbd;margin-bottom:16px}
 .f3-col li{margin-bottom:8px}
 .f3-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 40px;align-items:start;padding:48px 0 56px;border-top:1px solid var(--line)}
 .f3-id{display:flex;flex-direction:column;gap:24px}
@@ -343,6 +364,12 @@ const TOPIC_CSS = `
 .ft-col h3{margin-bottom:28px}
 .ft-sub{font-size:16px;font-weight:400;line-height:1.3;color:#fff;margin:28px 0 16px}
 .ft-col li{margin-bottom:8px}
+
+.ft-support{display:grid;grid-template-columns:minmax(0,190fr) minmax(0,180fr) minmax(0,225fr) minmax(0,180fr) minmax(0,245fr);gap:0 30px;padding-bottom:80px;margin-top:-16px}
+.ft-support h3{grid-column:1/-1;font-size:20px;font-weight:400;line-height:1.3;color:#fff;margin-bottom:28px}
+.ft-sg{min-width:0}
+.ft-sg .ft-sub{margin:0 0 16px}
+.ft-sg li{margin-bottom:8px}
 .ft-strip{display:flex;justify-content:space-between;align-items:flex-start;gap:24px 56px;padding:48px 0 56px;border-top:1px solid var(--line)}
 .ft-id{flex:none;display:flex;flex-direction:column;gap:24px}
 .ft-logo{display:inline-block}
@@ -350,6 +377,8 @@ const TOPIC_CSS = `
 .ft-strip .f3-legal{flex:1;min-width:0;max-width:760px}
 .ft-strip .soc a{width:36px;height:36px;border-radius:999px}
 .ft-strip .soc a svg{width:18px;height:18px}
+.f3-strip .soc a,.ft-strip .soc a{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.f3-strip .soc a:hover,.ft-strip .soc a:hover{background:rgba(255,255,255,.14)}
 @media(max-width:900px){.ft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}}
 @media(max-width:900px){
  .ft{padding-top:96px}
@@ -358,16 +387,17 @@ const TOPIC_CSS = `
  .ft-grid{padding-bottom:64px}
  .ft-strip{flex-direction:column}
 }
-@media(max-width:560px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}}`
+@media(max-width:560px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}.ft-support{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}}
+@media(min-width:561px) and (max-width:900px){.ft-support{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:0}}`
 
 // Prototype 4: Footer 3 with every brand in its own container
 const CSS: Record<Variant, string> = {
   ...CSS_BASE,
   3: TOPIC_CSS,
   4: `${CSS_BASE[3]}
-.f4 .f3-sec{padding:28px;background:#12161d;border-radius:12px;align-self:stretch;transition:background-color .5s var(--ease-out)}
-.f4 .f3-sec:hover,.f4 .f3-sec:focus-within{background:#181e28}
-.f4 .f3-brand{margin-bottom:36px}
+.f4 .f3-sec{padding:28px;background:#12161d;border-radius:12px;align-self:stretch}
+.f4 .f3-brand{margin-bottom:0}
+.f4 .f3-desc{font-size:14px;line-height:1.5;color:var(--g500);margin:8px 0 36px;max-width:46ch}
 .f4 .f3-top,.f4 .f3-rows,.f4 .f3-strip{column-gap:16px}
 .f4 .f3-rows{row-gap:16px}
 .f4 .f3-sec{grid-column:2/-1}
@@ -376,6 +406,53 @@ const CSS: Record<Variant, string> = {
 .f4 .f3-sec:first-child .f3-cols{grid-template-columns:minmax(0,1fr)}
 @media(max-width:900px){.f4 .f3-sec{padding:24px;grid-column:auto}.f4 .f3-sec:first-child{grid-row:auto}.f4 .f3-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}}`,
 }
+
+// Dark theme: black fading into the secondary dark surface, with two large blurred organic shapes in light purple (lavender, heliotrope) rising from the bottom edge
+const DARK_CSS = `
+.f1,.f2,.f3,.ft{position:relative;isolation:isolate;overflow:clip;background:linear-gradient(180deg,#000 0%,#000 42%,#0b0e13 80%,#1a202b 100%),#000}
+.f1::before,.f1::after,.f2::before,.f2::after,.f3::before,.f3::after,.ft::before,.ft::after{content:"";position:absolute;z-index:-1;pointer-events:none;filter:blur(56px);opacity:.75}
+.f1::before,.f2::before,.f3::before,.ft::before{left:-8%;bottom:-110px;width:58%;height:300px;transform:rotate(-5deg);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 220%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22rgb%28191%2C191%2C255%29%22 stop-opacity=%220.5%22/%3E%3Cstop offset=%221%22 stop-color=%22rgb%28178%2C136%2C247%29%22 stop-opacity=%220.3%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%22url%28%23g%29%22 d=%22M10 150 C0 80 90 30 220 28 C340 26 430 70 520 48 C580 34 600 70 590 120 C575 190 470 215 330 212 C190 210 20 230 10 150Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.f1::after,.f2::after,.f3::after,.ft::after{right:-5%;bottom:-150px;width:32%;height:340px;transform:rotate(12deg);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 360%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22rgb%28178%2C136%2C247%29%22 stop-opacity=%220.46%22/%3E%3Cstop offset=%221%22 stop-color=%22rgb%28223%2C223%2C255%29%22 stop-opacity=%220.24%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%22url%28%23g%29%22 d=%22M40 200 C20 130 90 90 170 110 C230 125 270 100 310 40 C350 -5 395 40 390 130 C385 240 320 340 200 350 C100 358 55 280 40 200Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.f2-legal,.f3-legal,.tm{color:#a3acbd}
+/* Footer 4 (dark): near-black to slate, with one large soft periwinkle-to-purple glow sweeping in from the bottom right */
+.f4,.ft{background:radial-gradient(ellipse 62% 52% at 100% 100%,rgba(128,112,168,.34) 0%,rgba(100,104,164,.2) 28%,rgba(70,82,132,.08) 54%,transparent 76%),radial-gradient(ellipse 36% 26% at 60% 100%,rgba(96,106,164,.12),transparent 72%),linear-gradient(180deg,#000 0%,#000 40%,#0a0c10 74%,#12151b 100%),#000}
+.f4::before,.f4::after,.ft::before,.ft::after{display:none}
+.f1{background:#000}
+.f1::before,.f1::after{display:none}
+.f4 .f3-sec{box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+.f4 .f3-col h4{color:#fff}
+`
+
+// Light theme: white page fading into brand colours at the bottom, white containers; toggled with data-theme="light" on <html> from the prototype page
+const L = 'html[data-theme=light]'
+const LIGHT_CSS = `
+${L}{--g300:#475467;--g500:#667085;--line:#d0d5dd}
+${L} body{color:#161c26;background:#fff}
+${L} .btn{background:#161c26;color:#fff}
+${L} .btn:hover{background:#344054}
+${L} .btn:active{background:#475467}
+${L} .soc a:hover{background:#d0d5dd}
+${L} .f3-strip .soc a,${L} .ft-strip .soc a{background:transparent;color:#000;box-shadow:inset 0 0 0 1px var(--line)}
+${L} .f3-strip .soc a:hover,${L} .ft-strip .soc a:hover{background:rgba(0,0,0,.08)}
+${L} .f2-touch .soc a{background:#f2f4f7}
+${L} .f2-touch .soc a:hover{background:#e4e7ec}
+${L} .f2-col ul a:hover,${L} .f2-col ul a:focus-visible,${L} .f3-col ul a:hover,${L} .f3-col ul a:focus-visible,${L} .f1-g a:hover,${L} .f1-bottom a:hover,${L} .f1-bottom button:hover,${L} .f2-legal a:hover,${L} .f2-legal button:hover,${L} .f3-legal a:hover,${L} .f3-legal button:hover,${L} .ft-strip .f3-legal a:hover{color:#000}
+/* white at the top, then a long fade into brand colours at low opacity: honeydew, then punch at the very bottom */
+${L} .f1,${L} .f2,${L} .f3,${L} .ft{background:#fff linear-gradient(180deg,rgba(243,254,162,0) 0%,rgba(243,254,162,0) 58%,rgba(243,254,162,.3) 80%,rgba(234,59,167,.07) 100%)}
+${L} .f1-g h2,${L} .f2-col h3,${L} .f2-touch p,${L} .f3-brand,${L} .ft-col h3,${L} .ft-sub{color:#161c26}
+${L} .f1-g{border-color:#d0d5dd}
+/* the two card layouts start from the secondary surface (gray-100) so the white cards read against it */
+${L} .f2,${L} .f3{background-color:#f2f4f7}
+${L} .f2-card,${L} .f3-card,${L} .f4 .f3-sec{background:#fff;box-shadow:0 0 0 1px rgba(22,28,38,.08)}
+${L} .f4{background:radial-gradient(ellipse 62% 52% at 100% 100%,rgba(234,59,167,.05) 0%,rgba(243,254,162,.22) 28%,rgba(243,254,162,.08) 54%,transparent 76%),radial-gradient(ellipse 36% 26% at 60% 100%,rgba(243,254,162,.12),transparent 72%),linear-gradient(180deg,rgba(243,254,162,0) 0%,rgba(243,254,162,0) 40%,rgba(243,254,162,.07) 74%,rgba(243,254,162,.16) 100%),#f2f4f7}
+${L} .f3-col h4:not(.ft-sub),${L} .f2-legal,${L} .f3-legal,${L} .tm{color:#667085}
+${L} .ft-support h3,${L} .ft-sg .ft-sub{color:#161c26}
+${L} .f4 .f3-col h4{color:#000}
+${L} .f2-logo svg [fill="#ffffff"],${L} .f3-logo svg [fill="#ffffff"],${L} .ft-logo svg [fill="#ffffff"],${L} .f1-logo svg [fill="#ffffff"]{fill:#170245}
+${L} .inv svg{filter:none}
+${L} .f1::before,${L} .f1::after,${L} .f2::before,${L} .f2::after,${L} .f3::before,${L} .f3::after,${L} .ft::before,${L} .ft::after{display:none}
+${L} .f1{background:#f2f4f7}
+`
 
 export function buildDoc(variant: Variant, start: Site = 'cm') {
   const sites = SITES.map(
@@ -386,7 +463,7 @@ export function buildDoc(variant: Variant, start: Site = 'cm') {
 <title>Footer prototype ${variant}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-<style>${BASE_CSS}${CSS[variant]}</style></head>
+<style>${BASE_CSS}${CSS[variant]}${DARK_CSS}${LIGHT_CSS}</style></head>
 <body>
 ${SITES.length > 1 ? `<div class="sw" role="group" aria-label="Preview the footer on"><span class="lbl">Footer on</span>${SITES.map(
     (s) => `<button type="button" data-s="${s}" aria-pressed="${s === start}">${SITE_LABEL[s]}</button>`,
@@ -415,7 +492,7 @@ ${sites}
     var els=Array.prototype.slice.call(document.querySelectorAll(sel));
     document.documentElement.classList.add('js');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-    els.forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--d',Math.min(i,8));io.observe(el)});
+    els.forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--d',0);io.observe(el)});
   })();
   var h=(location.hash||'').slice(1);if(h==='cm'||h==='bc'||h==='fdx')show(h);
 })();
