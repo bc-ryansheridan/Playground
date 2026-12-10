@@ -102,8 +102,8 @@ function f2(site: Site) {
   const fdx = ['Overview', 'How It Works', 'Pricing', 'Full Service', 'Marketplaces', 'Advertising', 'Agentic Commerce', 'FAQs', 'Contact Us', 'Login']
   const col = (h: string, items: string[]) => `<div class="f2-col"><h3>${esc(h)}</h3>${ul(items)}</div>`
   return `<footer class="f2"><div class="f2-wrap">
-<div class="f2-card">
 <div class="f2-top"><div class="f2-hg f2-col"><h2 class="f2-head"><span>${esc(HEADLINE)}</span></h2><p class="f2-sub">${esc(STATEMENT_HEAD)}</p></div><a class="btn" href="#">${esc(cta.primary)}</a></div>
+<div class="f2-card">
 <div class="f2-main"><div class="f2-links">${col('Company', COMPANY_LINKS)}${col('BigCommerce', bc)}${col('Feedonomics', fdx)}</div><div class="f2-touch"><p>Stay in touch</p>${socialRound()}</div></div>
 </div>
 <div class="f2-below"><a class="f2-logo" href="#" aria-label="Commerce home">${LOGO.cm}</a><p class="f2-legal"><span>${esc(COPYRIGHT)}</span>${legalLinks()}<span class="tm">${esc(TRADEMARK)}</span></p></div>
@@ -283,12 +283,12 @@ const CSS_BASE: Record<1 | 2 | 3, string> = {
 /* Black page, one calm card on the secondary inverse surface: statement and CTA across the top, links lower left in three columns, space for an image lower right; hover from Navigation 12 */
 .f2{padding:96px 24px 0}
 .f2-wrap{width:min(1140px,100%);margin:0 auto}
-.f2-card{background:#12161d;border-radius:8px;padding:64px 48px 48px}
-.f2-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:56px;border-bottom:1px solid var(--line)}
+.f2-card{background:#12161d;border-radius:8px;padding:48px}
+.f2-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:64px}
 .f2-head{max-width:760px;font-size:51px;line-height:1.1;font-weight:400;letter-spacing:normal;text-wrap:balance}
 .f2-head span{display:block}
 .f2-sub{margin-top:20px;max-width:560px;font-size:20px;line-height:1.4;color:var(--g500)}
-.f2-main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px;padding-top:48px}
+.f2-main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px}
 .f2-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
 .f2-col{min-width:0}
 .f2-col h3{font-size:18px;font-weight:400;line-height:1.3;color:#fff;margin-bottom:20px}
@@ -303,7 +303,7 @@ const CSS_BASE: Record<1 | 2 | 3, string> = {
 .f2-below .f2-logo{margin-top:-3px}
 .f2-legal{padding:0;flex:1;min-width:0}
 @media(max-width:1000px){
- .f2-card{padding:40px 32px 32px}
+ .f2-card{padding:32px}
  .f2-top{flex-direction:column;align-items:flex-start;gap:32px}
  .f2-head{font-size:40px}
  .f2-main{grid-template-columns:1fr}
@@ -377,8 +377,6 @@ const TOPIC_CSS = `
 .ft-strip .f3-legal{flex:1;min-width:0;max-width:760px}
 .ft-strip .soc a{width:36px;height:36px;border-radius:999px}
 .ft-strip .soc a svg{width:18px;height:18px}
-.f3-strip .soc a,.ft-strip .soc a{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.f3-strip .soc a:hover,.ft-strip .soc a:hover{background:rgba(255,255,255,.14)}
 @media(max-width:900px){.ft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}}
 @media(max-width:900px){
  .ft{padding-top:96px}
@@ -432,10 +430,8 @@ ${L} .btn{background:#161c26;color:#fff}
 ${L} .btn:hover{background:#344054}
 ${L} .btn:active{background:#475467}
 ${L} .soc a:hover{background:#d0d5dd}
-${L} .f3-strip .soc a,${L} .ft-strip .soc a{background:transparent;color:#000;box-shadow:inset 0 0 0 1px var(--line)}
-${L} .f3-strip .soc a:hover,${L} .ft-strip .soc a:hover{background:rgba(0,0,0,.08)}
-${L} .f2-touch .soc a{background:#f2f4f7}
-${L} .f2-touch .soc a:hover{background:#e4e7ec}
+${L} :is(.f2,.f3,.ft) .soc a{background:#000;color:#fff}
+${L} :is(.f2,.f3,.ft) .soc a:hover{background:#344054}
 ${L} .f2-col ul a:hover,${L} .f2-col ul a:focus-visible,${L} .f3-col ul a:hover,${L} .f3-col ul a:focus-visible,${L} .f1-g a:hover,${L} .f1-bottom a:hover,${L} .f1-bottom button:hover,${L} .f2-legal a:hover,${L} .f2-legal button:hover,${L} .f3-legal a:hover,${L} .f3-legal button:hover,${L} .ft-strip .f3-legal a:hover{color:#000}
 /* white at the top, then a long fade into brand colours at low opacity: honeydew, then punch at the very bottom */
 ${L} .f1,${L} .f2,${L} .f3,${L} .ft{background:#fff linear-gradient(180deg,rgba(243,254,162,0) 0%,rgba(243,254,162,0) 58%,rgba(243,254,162,.3) 80%,rgba(234,59,167,.07) 100%)}
