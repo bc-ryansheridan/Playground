@@ -92,10 +92,13 @@ function f2(site: Site) {
     'Enterprise Pricing',
     'Request a Demo',
     'Apps & Integrations',
+    'Themes',
     'Multi-Storefront',
     'Headless Commerce',
     'B2B',
     'Case Studies',
+    'Store Examples',
+    'Free Tools',
     'Knowledge Base',
     'Contact Tech Support',
   ]
@@ -205,7 +208,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #5492f7;outline-offset:2px}
 .wrap{width:min(1140px,100%);margin:0 auto;padding:0 24px}
 @media(min-width:1188px){.wrap{padding:0}}
-.page{flex:1;display:flex;align-items:center;justify-content:center;min-height:360px;color:var(--g600);font-size:14px;background:#fff;border-bottom:1px solid #e4e7ec}
+.page{flex:1;display:flex;align-items:flex-start;justify-content:center;min-height:360px;color:var(--g600);font-size:14px;background:#fff;border-bottom:1px solid #e4e7ec}
+.page-notes{width:min(1140px,100%);padding:80px 24px 48px;color:#161c26;font-size:16px;line-height:1.5;align-self:flex-start}
+.page-notes h2{font-size:20px;font-weight:500;margin-bottom:12px}
+.page-notes ul{list-style:disc;padding-left:22px}
+.page-notes li{margin-bottom:6px;max-width:70ch}
 .note{margin:0;padding:10px 24px;background:#fff;color:#161c26;font-size:12px;line-height:1.4;text-align:center;border-bottom:1px solid #e4e7ec}
 body.dark .page{background:#000;border-bottom:0;color:var(--g800)}
 .inv svg{filter:brightness(0) invert(1)}
@@ -450,6 +457,39 @@ ${L} .f1::before,${L} .f1::after,${L} .f2::before,${L} .f2::after,${L} .f3::befo
 ${L} .f1{background:#f2f4f7}
 `
 
+const NOTES: Record<Variant, { title: string; bullets: string[] }> = {
+  1: {
+    title: 'Footer 1: current component',
+    bullets: ['Today\'s component from the new site (commerce-web), links only', 'Three columns: Commerce, BigCommerce, Feedonomics', 'Single flat surface, no headline or CTA'],
+  },
+  2: {
+    title: 'Footer 2: organized by brand, one card',
+    bullets: [
+      'Headline, sub line and button above one card',
+      'Card holds three columns: Company, BigCommerce, Feedonomics; "Stay in touch" and social bottom right',
+      'Simplest layout, but BigCommerce is the longest column (14 links)',
+    ],
+  },
+  3: {
+    title: 'Footer 3: organized by topic, no card',
+    bullets: [
+      'Five columns: Company, Build, Solutions, Get found, Resources; brand names only appear in link labels',
+      'Support row (BigCommerce and Feedonomics) under the grid',
+      'Feels most like one Commerce brand, but the topic labels risk making people think too hard',
+    ],
+  },
+  4: {
+    title: 'Footer 4: organized by brand, in containers',
+    bullets: [
+      'Three containers: Commerce, BigCommerce, Feedonomics, each with a short description',
+      'Groups like Product, Solutions and Support sit inside each container',
+      'Most SEO-friendly labels, and the tallest',
+    ],
+  },
+}
+const notesHtml = (v: Variant) =>
+  `<div class="page-notes"><h2>${esc(NOTES[v].title)}</h2><ul>${NOTES[v].bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>`
+
 export function buildDoc(variant: Variant, start: Site = 'cm') {
   const sites = SITES.map(
     (s) => `<div class="site" data-site="${s}"${s === start ? '' : ' hidden'}>${RENDER[variant](s)}</div>`,
@@ -464,7 +504,7 @@ export function buildDoc(variant: Variant, start: Site = 'cm') {
 ${SITES.length > 1 ? `<div class="sw" role="group" aria-label="Preview the footer on"><span class="lbl">Footer on</span>${SITES.map(
     (s) => `<button type="button" data-s="${s}" aria-pressed="${s === start}">${SITE_LABEL[s]}</button>`,
   ).join('')}</div>` : ''}
-<main class="page">Page content</main>
+<main class="page">${notesHtml(variant)}</main>
 ${variant === 1 ? '<p class="note">Footer 1 uses the current component on the new site (commerce-web).</p>' : ''}
 ${sites}
 <script>
