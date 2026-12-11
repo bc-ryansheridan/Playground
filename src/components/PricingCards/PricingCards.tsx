@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { COPY, PLANS, bestSaving, savingPct, type Plan } from './data'
 import './PricingCards.css'
@@ -7,9 +7,9 @@ import './PricingCards.css'
 export type Colorway = 1 | 2 | 3
 
 const OPTIONS: { v: Colorway; label: string; to: string }[] = [
-  { v: 1, label: 'Glow', to: '/prototypes/pricing-1' },
-  { v: 2, label: 'Mono', to: '/prototypes/pricing-2' },
-  { v: 3, label: 'Mist', to: '/prototypes/pricing-3' },
+  { v: 2, label: 'Black', to: '/prototypes/pricing-1' },
+  { v: 1, label: 'Outline', to: '/prototypes/pricing-2' },
+  { v: 3, label: 'Tint', to: '/prototypes/pricing-3' },
 ]
 
 // [label](url) links only, nothing else is interpreted
@@ -30,10 +30,11 @@ function inline(text: string): ReactNode[] {
   return out
 }
 
+
 function Check() {
   return (
     <svg className="pc-check" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M2.5 8.6l3.6 3.6 7.4-8" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 8.6l3.2 3.2 6.8-7.2" />
     </svg>
   )
 }
@@ -42,8 +43,11 @@ function Price({ plan, annual }: { plan: Plan; annual: boolean }) {
   const showAnnual = Boolean(plan.annual) && annual
   const amount = plan.custom ?? (showAnnual ? plan.annual : plan.monthly)
   const note = plan.note ?? (showAnnual ? COPY.annualNote : COPY.monthlyNote)
+  const pct = savingPct(plan)
+  const sale = showAnnual && pct > 0
   return (
     <div className="pc-price">
+      <div className="pc-offrow">{sale && <span className="pc-off">{pct}% off</span>}</div>
       <p key={`${annual}`} className="pc-amt" data-custom={plan.custom ? '' : undefined}>
         {amount}
       </p>
@@ -57,17 +61,21 @@ function Price({ plan, annual }: { plan: Plan; annual: boolean }) {
 // One plan. Five rows (head, price, description, features, button) sit on the parent grid via subgrid,
 // so every row lines up from column to column whatever the copy length.
 function PlanColumn({ plan, annual }: { plan: Plan; annual: boolean }) {
-  const pct = savingPct(plan)
   const featured = Boolean(plan.badge)
   return (
     <article className="pc-card" data-badge={featured ? '' : undefined}>
-      {featured && <span className="pc-badge">{plan.badge}</span>}
+      {featured && <span className="pc-pop">{plan.badge}</span>}
       <header className="pc-head">
         <h2 className="pc-name">{plan.name}</h2>
-        {annual && pct > 0 && <span className="pc-off">Save {pct}%</span>}
       </header>
-      <Price plan={plan} annual={annual} />
       <p className="pc-desc">{plan.description}</p>
+      <Price plan={plan} annual={annual} />
+      <div className="pc-cta-row">
+        {/* BC button component: filled for the featured plan, outlined for the rest */}
+        <a href="#" className="pc-btn" data-variant={featured ? 'filled' : 'outlined'} onClick={(e) => e.preventDefault()}>
+          {plan.cta}
+        </a>
+      </div>
       <ul className="pc-features">
         {plan.features.map((f) => (
           <li key={f}>
@@ -76,12 +84,6 @@ function PlanColumn({ plan, annual }: { plan: Plan; annual: boolean }) {
           </li>
         ))}
       </ul>
-      <div className="pc-cta-row">
-        {/* BC button component: filled for the featured plan, outlined for the rest */}
-        <a href="#" className="pc-btn" data-variant={featured ? 'filled' : 'outlined'} onClick={(e) => e.preventDefault()}>
-          {plan.cta}
-        </a>
-      </div>
     </article>
   )
 }
@@ -89,17 +91,12 @@ function PlanColumn({ plan, annual }: { plan: Plan; annual: boolean }) {
 function PricingCards({ colorway }: { colorway: Colorway }) {
   const [annual, setAnnual] = useState(true)
   const [open, setOpen] = useState(false)
-  const [light, setLight] = useState(() => localStorage.getItem('pricing-theme') !== 'dark')
   const panelId = `${useId()}-panel`
   const saving = bestSaving(PLANS)
 
-  useEffect(() => {
-    localStorage.setItem('pricing-theme', light ? 'light' : 'dark')
-  }, [light])
-
   return (
-    <div className="pc" data-color={colorway} data-theme={light ? 'light' : 'dark'}>
-      <nav className="pc-switch" aria-label="Pricing colorways">
+    <div className="pc" data-color={colorway}>
+      <nav className="pc-switch" aria-label="Pricing pages">
         <Link to="/" className="pc-home" aria-label="Back to all prototypes">
           ←
         </Link>
@@ -109,11 +106,31 @@ function PricingCards({ colorway }: { colorway: Colorway }) {
           </Link>
         ))}
       </nav>
-      <button type="button" className="pc-theme" aria-pressed={light} aria-label="Light mode" onClick={() => setLight((v) => !v)}>
-        {light ? '☀' : '☾'}
-      </button>
 
       <div className="pc-inner">
+        {/* Mockup only: the page furniture from the live pricing page, for context */}
+        <nav className="pc-crumbs" aria-label="Breadcrumb">
+          <a href="#" onClick={(e) => e.preventDefault()}>
+            Home
+          </a>
+          <span aria-hidden="true">›</span>
+          <span>Pricing</span>
+        </nav>
+        <h1 className="pc-hero">
+          <span>Start with a free trial.</span>
+          <span>Scale when you’re ready.</span>
+        </h1>
+        <section className="pc-offer" aria-label="Limited-time offer">
+          <div className="pc-offer-copy">
+            <p className="pc-offer-eyebrow">Limited-time offer</p>
+            <h2>Save 50% on your first year</h2>
+            <p>Purchase a Core, Growth, or Scale annual plan by Dec 31*</p>
+            <a href="#" className="pc-btn" data-variant="filled" onClick={(e) => e.preventDefault()}>
+              Start a free trial
+            </a>
+          </div>
+        </section>
+
         <div className="pc-tg" role="group" aria-label="Billing period">
           <button type="button" className="tg-lbl" aria-pressed={!annual} onClick={() => setAnnual(false)}>
             {COPY.monthlyLabel}

@@ -21,8 +21,8 @@ export const GROUPS: Group[] = [
     title: 'Pricing',
     blurb: 'BigCommerce plan cards, same content, cleaned up.',
     latest: [
-      { name: 'Pricing 1', to: '/prototypes/pricing-1', note: 'Ledger, blue glow and blue top bar' },
-      { name: 'Pricing 2', to: '/prototypes/pricing-2', note: 'Ledger, mono with a soft gray column' },
+      { name: 'Pricing 1', to: '/prototypes/pricing-1', note: 'Ledger, all white, black frame' },
+      { name: 'Pricing 2', to: '/prototypes/pricing-2', note: 'Ledger, blue frame, no fill' },
       { name: 'Pricing 3', to: '/prototypes/pricing-3', note: 'Ledger, mist surface' },
     ],
   },

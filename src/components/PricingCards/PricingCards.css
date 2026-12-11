@@ -1,6 +1,7 @@
 /* BigCommerce tokens (commerce-web / tailwind-config/themes/bigcommerce). Corners never go above 12px.
    One layout, three colorways: Glow (1), Mono (2), Mist (3). Colorways only touch the variables marked COLORWAY below. */
 .pc {
+  container: pc / inline-size;
   --g100: #f2f4f7;
   --g200: #e4e7ec;
   --g300: #d0d5dd;
@@ -19,10 +20,10 @@
   --line: var(--g200);
   --text: var(--ink);
   --text2: var(--g800);
-  --text3: var(--g600);
+  --text3: #596274; /* between g600 and g800: 5.6:1 or better on every surface, g600 dipped to 4.5 on the tinted page */
   --on-text: var(--paper);
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 12px 28px -12px rgba(16, 24, 40, 0.14);
-  --link: #2664ff;
+  --link: #1c52e0; /* blue-400 darkened for small text: 5.9:1 on the page wash (blue-400 itself was 4.4) */
   /* BC token --color-hover-on-light: black at --overlay-alpha-faint (4%) */
   --hover: color-mix(in srgb, #000 4%, transparent);
 
@@ -35,73 +36,58 @@
   --feat-bg: var(--soft);
   --feat-edge: var(--ink);
   --badge-bg: var(--ink);
+  --edge-fg: var(--paper); /* text on the featured label, which is filled with --feat-edge */
   --badge-fg: var(--paper);
   --track-on: var(--ink);
   --knob-on: var(--paper);
 
   position: relative;
   min-height: 100vh;
-  background: var(--bg);
+  /* page wash, left to right: BC mauve (purple-100), lemon (yellow-100), mist (blue-100), each at a low percentage over the page colour */
+  --wash-a: #e9c9ff;
+  --wash-b: #fffcbd;
+  --wash-c: #cfdcff;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--wash-a) 12%, transparent) 0%,
+      color-mix(in srgb, var(--wash-b) 8%, transparent) 50%,
+      color-mix(in srgb, var(--wash-c) 14%, transparent) 100%
+    ),
+    var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   transition: background 0.3s, color 0.3s;
-}
-.pc[data-theme='dark'] {
-  --ink: #fff;
-  --paper: #000;
-  --bg: #000;
-  --card: #11151d;
-  --soft: #161c26;
-  --line: #262d3a;
-  --text2: var(--g300);
-  --text3: var(--g500);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -12px rgba(0, 0, 0, 0.6);
-  /* BC token --color-hover-on-dark: white at 4% */
-  --hover: color-mix(in srgb, #fff 4%, transparent);
-  --promo-bg: #031033;
-  --promo-ink: #86a8ff;
-  --link: #86a8ff;
 }
 .pc a {
   color: inherit;
 }
 
-/* ---------- COLORWAY 1 · Glow: the Mono layout with a soft blue glow behind the page and a blue top bar on the featured column ---------- */
+/* ---------- COLORWAY 1 · Blue: no fill on the featured column, just the blue frame and top bar with a navy label ---------- */
 .pc[data-color='1'] {
+  --feat-bg: var(--card);
   --feat-edge: #2664ff; /* blue-400 */
-  background:
-    radial-gradient(ellipse 70% 38% at 50% 0%, rgba(38, 100, 255, 0.13), transparent 72%),
-    radial-gradient(ellipse 34% 30% at 58% 62%, rgba(38, 100, 255, 0.06), transparent 75%),
-    var(--bg);
-}
-.pc[data-color='1'][data-theme='dark'] {
-  --feat-edge: #5083ff; /* blue-300 */
-  background:
-    radial-gradient(ellipse 70% 38% at 50% 0%, rgba(38, 100, 255, 0.28), transparent 72%),
-    radial-gradient(ellipse 34% 30% at 58% 62%, rgba(38, 100, 255, 0.1), transparent 75%),
-    var(--bg);
-}
-
-/* ---------- COLORWAY 2 · Mono: black and white, a soft gray featured column with a black top bar (the base values above) ---------- */
-
-/* ---------- COLORWAY 3 · Mist: a lighter tint of BC --color-mist (blue-100) as the featured column surface, same blue promo as Mono ---------- */
-.pc[data-color='3'] {
-  --feat-bg: #e7eeff; /* --color-mist (blue-100) mixed 50% with white */
-  --feat-edge: #2664ff;
+  --edge-fg: #fff;
   --badge-bg: #072980;
   --badge-fg: #fff;
 }
-.pc[data-color='3'][data-theme='dark'] {
-  --feat-bg: #0f2466;
+
+/* ---------- COLORWAY 2 · Black: all white, the featured column is set apart by a black frame and top bar only ---------- */
+.pc[data-color='2'] {
+  --feat-bg: var(--card);
+}
+
+/* ---------- COLORWAY 3 · Mist: a lighter tint of BC --color-mist (blue-100) as the featured column surface, same blue promo as Mono ---------- */
+.pc[data-color='3'] {
+  --feat-bg: #f1f5ff; /* --color-mist (blue-100) mixed 30% with white */
+  --feat-edge: #2664ff;
+  --edge-fg: #fff;
+  --badge-bg: #072980;
+  --badge-fg: #fff;
 }
 /* a touch more contrast for the hairlines on the tinted column */
 .pc[data-color='3'] .pc-card[data-badge] {
   --line: rgba(7, 41, 128, 0.14);
-}
-.pc[data-color='3'][data-theme='dark'] .pc-card[data-badge] {
-  --line: rgba(255, 255, 255, 0.16);
-  --promo-bg: #1b46b2;
-  --promo-ink: #fff;
 }
 
 /* page chrome, same pattern as the footer prototypes */
@@ -137,25 +123,104 @@
   padding-inline: 12px;
   color: #8a94a7;
 }
-.pc-theme {
-  position: fixed;
-  top: 12px;
-  right: 16px;
-  z-index: 10;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 10px;
-  background: rgba(17, 17, 17, 0.88);
-  color: #fff;
-  font-size: 16px;
-  cursor: pointer;
-}
 
 .pc-inner {
   max-width: 1140px;
   margin-inline: auto;
-  padding: 128px 24px 120px;
+  padding: 88px 24px 120px;
+}
+
+/* ---------- mockup page furniture: breadcrumb, headline, offer banner ---------- */
+.pc-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 72px;
+  color: var(--text3);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.pc-crumbs a {
+  color: var(--link);
+  text-decoration: none;
+}
+.pc-hero {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 56px;
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.pc-hero span:first-child {
+  color: var(--text3);
+}
+.pc-offer {
+  position: relative;
+  overflow: hidden;
+  max-width: 800px;
+  min-height: 170px;
+  margin: 0 auto 72px;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+}
+/* the photo sits on the right and fades to black on its left edge */
+.pc-offer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 62%;
+  background: url('./offer.png') center 22% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+}
+.pc-offer-copy {
+  position: relative;
+}
+.pc-offer-copy {
+  max-width: 400px;
+  padding: 28px 28px 28px;
+}
+.pc-offer-copy p,
+.pc-offer-copy h2 {
+  margin: 0;
+}
+.pc-offer-eyebrow {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pc-offer-copy h2 {
+  margin-top: 10px;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 400;
+}
+.pc-offer-copy p:not(.pc-offer-eyebrow) {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.pc-offer .pc-btn {
+  display: inline-flex;
+  width: auto;
+  margin-top: 18px;
+}
+.pc-offer .pc-btn[data-variant='filled'] {
+  background: #fff;
+  border-color: #fff;
+  color: #000 !important;
+}
+.pc-offer .pc-btn[data-variant='filled']:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: transparent;
 }
 
 /* ---------- promo tags: the savings badge on the toggle and the one on each column ---------- */
@@ -184,7 +249,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin: 0 auto 64px;
+  margin: 0 auto 44px;
 }
 .pc-tg button {
   font: inherit;
@@ -236,7 +301,8 @@
   overflow: hidden;
   border-radius: 8px;
   background: var(--card);
-  box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
 }
 .pc-grid {
   display: grid;
@@ -248,7 +314,7 @@
   display: grid;
   grid-template-rows: subgrid;
   row-gap: 0;
-  padding: 56px 36px 36px;
+  padding: 44px 28px 28px;
   border-left: 1px solid var(--line);
   color: var(--text);
 }
@@ -273,34 +339,48 @@
   line-height: 1.75rem;
   font-weight: 500;
 }
-.pc-badge {
+.pc-pop {
   position: absolute;
-  top: 20px;
-  left: 36px;
-  padding: 2px 10px;
-  border-radius: var(--r-sm);
-  background: var(--badge-bg);
-  color: var(--badge-fg);
+  z-index: 1;
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.25rem;
   white-space: nowrap;
 }
+/* Frame: the whole column is outlined, label hangs from the top */
+.pc .pc-card[data-badge] {
+  box-shadow: inset 0 0 0 1px var(--feat-edge);
+}
+.pc .pc-pop {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 12px 4px;
+  border-radius: 0 0 var(--r-sm) var(--r-sm);
+  background: var(--feat-edge);
+  color: var(--edge-fg);
+}
+/* Above button: a quiet line right above the featured plan's button */
+.pc-cta-row {
+  position: relative;
+  padding-bottom: 32px;
+}
 
 .pc-price {
-  padding: 28px 0 24px;
+  position: relative;
+  padding: 24px 0;
 }
 .pc-amt {
   margin: 0;
   color: var(--sale, var(--text));
-  font-size: 2.625rem;
-  line-height: 3.125rem;
+  font-size: 2.25rem;
+  line-height: 2.75rem;
   font-weight: 400;
   letter-spacing: -0.015em;
   animation: pc-in 0.5s var(--ease) backwards;
 }
 .pc-amt[data-custom] {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
 }
 .pc-note {
   margin: 6px 0 0;
@@ -308,6 +388,16 @@
   font-size: 0.875rem;
   line-height: 1.375rem;
   text-wrap: balance;
+}
+/* Discount badge: its own row above the amount. The row is always reserved so prices line up across plans and nothing jumps when billing toggles. */
+.pc-offrow {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin-bottom: 8px;
+}
+.pc-offrow .pc-off {
+  font-weight: 600;
 }
 @keyframes pc-in {
   from {
@@ -319,7 +409,7 @@
 
 .pc-desc {
   margin: 0;
-  padding-bottom: 28px;
+  padding-top: 8px;
   color: var(--text2);
   font-size: 0.9375rem;
   line-height: 1.5rem;
@@ -328,8 +418,7 @@
 .pc-features {
   list-style: none;
   margin: 0;
-  padding: 28px 0 32px;
-  border-top: 1px solid var(--line);
+  padding: 0 0 4px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -337,7 +426,7 @@
 }
 .pc-features li {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   color: var(--text2);
   font-size: 0.875rem;
   line-height: 1.375rem;
@@ -347,12 +436,14 @@
   width: 16px;
   height: 16px;
   margin-top: 3px;
-}
-.pc-check path {
-  stroke: var(--text);
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* buttons: the BC button component. Filled and outlined, black (white in dark). 2px corners, py-3 px-5, text-base */
+/* buttons: the BC button component. Filled and outlined, black. 2px corners, py-3 px-5, text-base */
 .pc-btn {
   display: flex;
   align-items: center;
@@ -387,7 +478,7 @@
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 36px;
+  padding: 20px 28px;
   border: 0;
   border-top: 1px solid var(--line);
   background: var(--card);
@@ -419,7 +510,7 @@
   border-top: 1px solid var(--line);
 }
 .pc-panel section {
-  padding: 28px 36px 32px;
+  padding: 28px 28px 32px;
   border-left: 1px solid var(--line);
 }
 .pc-panel section:first-child {
@@ -427,8 +518,8 @@
 }
 .pc-panel h3 {
   margin: 0 0 16px;
-  font-size: 0.875rem;
-  line-height: 1.375rem;
+  font-size: 1.25rem; /* same as .pc-name */
+  line-height: 1.75rem;
   font-weight: 500;
 }
 .pc-panel ul {
@@ -468,23 +559,20 @@
   margin: 0;
 }
 
-@media (max-width: 1024px) {
+@container pc (max-width: 1139px) {
   .pc-amt {
-    font-size: 2.25rem;
+    font-size: 2rem;
   }
   .pc-card,
   .pc-panel section {
-    padding-inline: 28px;
-  }
-  .pc-badge {
-    left: 28px;
+    padding-inline: 20px;
   }
   .pc-cmp {
-    padding-inline: 28px;
+    padding-inline: 20px;
   }
 }
 /* four across as long as it reads, then two */
-@media (max-width: 880px) {
+@container pc (max-width: 1000px) {
   .pc-grid,
   .pc-panel-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -498,7 +586,7 @@
     border-top: 1px solid var(--line);
   }
 }
-@media (max-width: 560px) {
+@container pc (max-width: 560px) {
   .pc-inner {
     padding-inline: 16px;
   }

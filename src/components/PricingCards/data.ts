@@ -12,9 +12,9 @@ export interface Plan {
   details: string[] // supports [label](url)
 }
 
-const details = (locations: number, storefronts: number, extra: string[] = []) => [
+const details = (locations: number, storefronts: number, each: number, extra: string[] = []) => [
   `Up to ${locations} inventory locations`,
-  `Add up to ${storefronts} storefronts (+$${storefronts * 10} each)`,
+  `Add up to ${storefronts} storefronts (+$${each} each)`,
   'Unlimited products and users',
   ...extra,
 ]
@@ -31,7 +31,7 @@ export const PLANS: Plan[] = [
       '24/7 chat & email support*',
     ],
     cta: 'Start free trial',
-    details: details(4, 3),
+    details: details(4, 3, 30),
   },
   {
     name: 'Growth',
@@ -44,7 +44,7 @@ export const PLANS: Plan[] = [
       '24/7 live phone and chat, with express routing available',
     ],
     cta: 'Start free trial',
-    details: details(5, 5, ['Abandoned cart emails', 'Customer groups']),
+    details: details(5, 5, 50, ['Abandoned cart emails', 'Customer groups']),
   },
   {
     name: 'Scale',
@@ -58,7 +58,7 @@ export const PLANS: Plan[] = [
       '24/7 live phone and chat, with express routing or priority support available',
     ],
     cta: 'Start free trial',
-    details: details(8, 8, ['Abandoned cart emails', 'Customer groups', 'Advanced product filters', 'Google store reviews']),
+    details: details(8, 8, 100, ['Abandoned cart emails', 'Customer groups', 'Advanced product filters', 'Google store reviews']),
   },
   {
     name: 'Performance',
