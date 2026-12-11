@@ -1,0 +1,528 @@
+/* BigCommerce tokens (commerce-web / tailwind-config/themes/bigcommerce). Corners never go above 12px.
+   One layout, three colorways: Glow (1), Mono (2), Mist (3). Colorways only touch the variables marked COLORWAY below. */
+.pc {
+  --g100: #f2f4f7;
+  --g200: #e4e7ec;
+  --g300: #d0d5dd;
+  --g500: #8a94a7;
+  --g600: #667085;
+  --g800: #344054;
+  --g900: #161c26;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --r-sm: 6px;
+
+  --ink: #000;
+  --paper: #fff;
+  --bg: #fff;
+  --card: #fff;
+  --soft: #f6f7f9;
+  --line: var(--g200);
+  --text: var(--ink);
+  --text2: var(--g800);
+  --text3: var(--g600);
+  --on-text: var(--paper);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 12px 28px -12px rgba(16, 24, 40, 0.14);
+  --link: #2664ff;
+  /* BC token --color-hover-on-light: black at --overlay-alpha-faint (4%) */
+  --hover: color-mix(in srgb, #000 4%, transparent);
+
+  /* COLORWAY: promo (sales and money-off). Marketing can change these and every discount tag, the toggle badge and the struck price follow. */
+  --promo-bg: #cfdcff; /* blue-100 */
+  --promo-ink: #072980; /* blue-600 */
+  /* Optional: set --sale (the sale price colour, e.g. var(--promo-ink)) and --was (the struck-through old price) to colour them. Unset = normal text colours. */
+
+  /* COLORWAY: featured column, badge and switch */
+  --feat-bg: var(--soft);
+  --feat-edge: var(--ink);
+  --badge-bg: var(--ink);
+  --badge-fg: var(--paper);
+  --track-on: var(--ink);
+  --knob-on: var(--paper);
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition: background 0.3s, color 0.3s;
+}
+.pc[data-theme='dark'] {
+  --ink: #fff;
+  --paper: #000;
+  --bg: #000;
+  --card: #11151d;
+  --soft: #161c26;
+  --line: #262d3a;
+  --text2: var(--g300);
+  --text3: var(--g500);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -12px rgba(0, 0, 0, 0.6);
+  /* BC token --color-hover-on-dark: white at 4% */
+  --hover: color-mix(in srgb, #fff 4%, transparent);
+  --promo-bg: #031033;
+  --promo-ink: #86a8ff;
+  --link: #86a8ff;
+}
+.pc a {
+  color: inherit;
+}
+
+/* ---------- COLORWAY 1 · Glow: the Mono layout with a soft blue glow behind the page and a blue top bar on the featured column ---------- */
+.pc[data-color='1'] {
+  --feat-edge: #2664ff; /* blue-400 */
+  background:
+    radial-gradient(ellipse 70% 38% at 50% 0%, rgba(38, 100, 255, 0.13), transparent 72%),
+    radial-gradient(ellipse 34% 30% at 58% 62%, rgba(38, 100, 255, 0.06), transparent 75%),
+    var(--bg);
+}
+.pc[data-color='1'][data-theme='dark'] {
+  --feat-edge: #5083ff; /* blue-300 */
+  background:
+    radial-gradient(ellipse 70% 38% at 50% 0%, rgba(38, 100, 255, 0.28), transparent 72%),
+    radial-gradient(ellipse 34% 30% at 58% 62%, rgba(38, 100, 255, 0.1), transparent 75%),
+    var(--bg);
+}
+
+/* ---------- COLORWAY 2 · Mono: black and white, a soft gray featured column with a black top bar (the base values above) ---------- */
+
+/* ---------- COLORWAY 3 · Mist: a lighter tint of BC --color-mist (blue-100) as the featured column surface, same blue promo as Mono ---------- */
+.pc[data-color='3'] {
+  --feat-bg: #e7eeff; /* --color-mist (blue-100) mixed 50% with white */
+  --feat-edge: #2664ff;
+  --badge-bg: #072980;
+  --badge-fg: #fff;
+}
+.pc[data-color='3'][data-theme='dark'] {
+  --feat-bg: #0f2466;
+}
+/* a touch more contrast for the hairlines on the tinted column */
+.pc[data-color='3'] .pc-card[data-badge] {
+  --line: rgba(7, 41, 128, 0.14);
+}
+.pc[data-color='3'][data-theme='dark'] .pc-card[data-badge] {
+  --line: rgba(255, 255, 255, 0.16);
+  --promo-bg: #1b46b2;
+  --promo-ink: #fff;
+}
+
+/* page chrome, same pattern as the footer prototypes */
+.pc-switch {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(17, 17, 17, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+}
+.pc-switch a {
+  padding: 6px 14px;
+  border-radius: 8px;
+  color: #d0d5dd;
+  transition: background 0.15s, color 0.15s;
+}
+.pc-switch a:hover {
+  color: #fff;
+}
+.pc-switch a[aria-current='page'] {
+  background: #fff;
+  color: #000;
+}
+.pc-switch .pc-home {
+  padding-inline: 12px;
+  color: #8a94a7;
+}
+.pc-theme {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(17, 17, 17, 0.88);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pc-inner {
+  max-width: 1140px;
+  margin-inline: auto;
+  padding: 128px 24px 120px;
+}
+
+/* ---------- promo tags: the savings badge on the toggle and the one on each column ---------- */
+.pc-save,
+.pc-off {
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  background: var(--promo-bg);
+  color: var(--promo-ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+.pc-off {
+  animation: pc-in 0.5s var(--ease) backwards;
+}
+.pc-note s {
+  margin-right: 2px;
+  color: var(--was, var(--text3));
+}
+
+/* ---------- billing switch ---------- */
+.pc-tg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto 64px;
+}
+.pc-tg button {
+  font: inherit;
+  cursor: pointer;
+}
+.tg-lbl {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text3);
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  transition: color 0.25s;
+}
+.tg-lbl[aria-pressed='true'] {
+  color: var(--text);
+}
+.tg-track {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--line);
+  transition: background 0.3s;
+}
+.tg-track[aria-checked='true'] {
+  background: var(--track-on);
+}
+.tg-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.4s var(--ease), background 0.3s;
+}
+.tg-track[aria-checked='true'] .tg-knob {
+  transform: translateX(22px);
+  background: var(--knob-on);
+}
+
+/* ---------- the table: one container, hairlines between plans ---------- */
+.pc-stage {
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
+}
+.pc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pc-card {
+  position: relative;
+  grid-row: span 5;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 56px 36px 36px;
+  border-left: 1px solid var(--line);
+  color: var(--text);
+}
+.pc-card:first-child {
+  border-left: 0;
+}
+.pc-card[data-badge] {
+  background: var(--feat-bg);
+  box-shadow: inset 0 3px 0 var(--feat-edge);
+}
+
+.pc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+.pc-name {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
+.pc-badge {
+  position: absolute;
+  top: 20px;
+  left: 36px;
+  padding: 2px 10px;
+  border-radius: var(--r-sm);
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+.pc-price {
+  padding: 28px 0 24px;
+}
+.pc-amt {
+  margin: 0;
+  color: var(--sale, var(--text));
+  font-size: 2.625rem;
+  line-height: 3.125rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  animation: pc-in 0.5s var(--ease) backwards;
+}
+.pc-amt[data-custom] {
+  font-size: 1.75rem;
+}
+.pc-note {
+  margin: 6px 0 0;
+  color: var(--text3);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  text-wrap: balance;
+}
+@keyframes pc-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+
+.pc-desc {
+  margin: 0;
+  padding-bottom: 28px;
+  color: var(--text2);
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+.pc-features {
+  list-style: none;
+  margin: 0;
+  padding: 28px 0 32px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-content: start;
+}
+.pc-features li {
+  display: flex;
+  gap: 12px;
+  color: var(--text2);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.pc-check {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+}
+.pc-check path {
+  stroke: var(--text);
+}
+
+/* buttons: the BC button component. Filled and outlined, black (white in dark). 2px corners, py-3 px-5, text-base */
+.pc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: 1px solid var(--text);
+  border-radius: 2px;
+  font-size: 1rem;
+  line-height: 1.4em;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.pc-btn[data-variant='filled'] {
+  background: var(--text);
+  color: var(--on-text) !important;
+}
+.pc-btn[data-variant='filled']:hover {
+  background: var(--text2);
+  border-color: var(--text2);
+}
+.pc-btn[data-variant='outlined'] {
+  color: var(--text) !important;
+}
+.pc-btn[data-variant='outlined']:hover {
+  border-color: var(--text3);
+  color: var(--text3) !important;
+}
+
+/* ---------- compare plans: the bottom edge of the table is the control ---------- */
+.pc-cmp {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 36px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4em;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.pc-cmp:hover {
+  box-shadow: inset 0 0 0 999px var(--hover);
+}
+.pc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease);
+}
+.pc-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+.pc-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.pc-panel-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.pc-panel section {
+  padding: 28px 36px 32px;
+  border-left: 1px solid var(--line);
+}
+.pc-panel section:first-child {
+  border-left: 0;
+}
+.pc-panel h3 {
+  margin: 0 0 16px;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+}
+.pc-panel ul {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 18px;
+  color: var(--text2);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pc-panel[data-open='true'] ul {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+.pc-panel a,
+.pc-foot a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.pc-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  margin: 96px auto 0;
+  text-align: center;
+  color: var(--text3);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.pc-foot p {
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .pc-amt {
+    font-size: 2.25rem;
+  }
+  .pc-card,
+  .pc-panel section {
+    padding-inline: 28px;
+  }
+  .pc-badge {
+    left: 28px;
+  }
+  .pc-cmp {
+    padding-inline: 28px;
+  }
+}
+/* four across as long as it reads, then two */
+@media (max-width: 880px) {
+  .pc-grid,
+  .pc-panel-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pc-card:nth-child(odd),
+  .pc-panel section:nth-child(odd) {
+    border-left: 0;
+  }
+  .pc-card:nth-child(n + 3),
+  .pc-panel section:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 560px) {
+  .pc-inner {
+    padding-inline: 16px;
+  }
+  .pc-grid,
+  .pc-panel-cols {
+    grid-template-columns: 1fr;
+  }
+  .pc-tg {
+    flex-wrap: wrap;
+  }
+  .pc-card,
+  .pc-panel section {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .pc-card:first-child,
+  .pc-panel section:first-child {
+    border-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc *,
+  .pc *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

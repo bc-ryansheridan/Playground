@@ -12,6 +12,7 @@ import SubBrandNavigation10 from './components/SubBrandNavigation10/SubBrandNavi
 import SubBrandNavigation11 from './components/SubBrandNavigation11/SubBrandNavigation11'
 import SubBrandNavigation12 from './components/SubBrandNavigation12/SubBrandNavigation12'
 import FooterPrototype from './components/FooterPrototypes/FooterPrototype'
+import PricingCards from './components/PricingCards/PricingCards'
 
 function App() {
   return (
@@ -38,6 +39,9 @@ function App() {
       <Route path="prototypes/consolidated-navigation-12/*" element={<Navigate to="/prototypes/consolidated-navigation-12" replace />} />
       <Route path="prototypes/consolidated-navigation-13" element={<Navigate to="/prototypes/consolidated-navigation-12" replace />} />
       <Route path="prototypes/consolidated-navigation-13/*" element={<Navigate to="/prototypes/consolidated-navigation-12" replace />} />
+      <Route path="prototypes/pricing-1" element={<PricingCards colorway={1} />} />
+      <Route path="prototypes/pricing-2" element={<PricingCards colorway={2} />} />
+      <Route path="prototypes/pricing-3" element={<PricingCards colorway={3} />} />
       <Route path="prototypes/footer-1" element={<FooterPrototype variant={1} />} />
       <Route path="prototypes/footer-2" element={<FooterPrototype variant={2} />} />
       <Route path="prototypes/footer-3" element={<FooterPrototype variant={3} />} />
