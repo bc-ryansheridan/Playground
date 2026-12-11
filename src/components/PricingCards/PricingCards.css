@@ -2,34 +2,88 @@
    One layout, three colorways: Glow (1), Mono (2), Mist (3). Colorways only touch the variables marked COLORWAY below. */
 .pc {
   container: pc / inline-size;
-  --g100: #f2f4f7;
-  --g200: #e4e7ec;
-  --g300: #d0d5dd;
-  --g500: #8a94a7;
-  --g600: #667085;
-  --g800: #344054;
-  --g900: #161c26;
+
+  /* ---- BigCommerce theme tokens, mirrored by name from commerce-web/packages/tailwind-config/themes/bigcommerce ----
+     (colors/primitives.css, colors/brand.css, text.css). The theme is Tailwind @theme CSS, which plain CSS can't import,
+     so the values are copied here with their real names. Everything below this block uses only these. */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-black-shadow: #121118;
+  --color-stone: #f6f7f9;
+  --color-gray-200: #e4e7ec;
+  --color-gray-300: #d0d5dd;
+  --color-gray-500: #8a94a7;
+  --color-gray-600: #667085;
+  --color-gray-800: #344054;
+  --color-gray-900: #161c26;
+  --color-blue-100: #cfdcff;
+  --color-blue-400: #2664ff;
+  --color-blue-600: #072980;
+  --color-mist: var(--color-blue-100);
+  --color-mauve: #e9c9ff;
+  --color-lemon: #fffcbd;
+  --overlay-alpha-faint: 4%;
+  --color-border-secondary: var(--color-gray-300);
+  --color-border-brand: var(--color-blue-400);
+  --color-text-primary: var(--color-black);
+  --color-text-secondary: var(--color-gray-800);
+  --color-text-tertiary: var(--color-gray-600);
+  --color-text-hyperlink: var(--color-blue-400);
+  --color-text-on-light: var(--color-black);
+  --color-text-on-dark: var(--color-white);
+  --color-text-inverse-secondary: var(--color-gray-300);
+  --color-text-inverse-tertiary: var(--color-gray-500);
+  --color-hover-on-light: color-mix(in srgb, var(--color-black) var(--overlay-alpha-faint), transparent);
+  --color-button-black: var(--color-black);
+  --color-button-black-hover-fill: var(--color-gray-900);
+  --color-button-black-hover-text: var(--color-gray-600);
+  --color-button-white: var(--color-white);
+  --color-button-white-hover-fill: var(--color-gray-200);
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.25rem;
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.375rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1rem;
+  --text-h5: 1.25rem;
+  --text-h5--line-height: 1.75rem;
+  --text-h4: 1.5rem;
+  --text-h4--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-h3: 2.125rem;
+  --text-h3--line-height: 2.75rem;
+  --text-h1: 3rem;
+  --text-h1--line-height: 3.5rem;
+  --text-byline-sm: 0.8125rem;
+  --text-byline-sm--line-height: 1.5625rem;
+  --font-mono: var(--font-geist-mono, ui-monospace, monospace);
+
+  /* ---- short names used in this file, all pointing at the tokens above ---- */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --r-sm: 6px;
-
-  --ink: #000;
-  --paper: #fff;
-  --bg: #fff;
-  --card: #fff;
-  --soft: #f6f7f9;
-  --line: var(--g200);
-  --text: var(--ink);
-  --text2: var(--g800);
-  --text3: #596274; /* between g600 and g800: 5.6:1 or better on every surface, g600 dipped to 4.5 on the tinted page */
-  --on-text: var(--paper);
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 12px 28px -12px rgba(16, 24, 40, 0.14);
-  --link: #1c52e0; /* blue-400 darkened for small text: 5.9:1 on the page wash (blue-400 itself was 4.4) */
-  /* BC token --color-hover-on-light: black at --overlay-alpha-faint (4%) */
-  --hover: color-mix(in srgb, #000 4%, transparent);
+  --ink: var(--color-black);
+  --paper: var(--color-white);
+  --bg: var(--color-white);
+  --card: var(--color-white);
+  --soft: var(--color-stone);
+  --line: var(--color-border-secondary);
+  --text: var(--color-text-primary);
+  --text2: var(--color-text-secondary);
+  --text3: var(--color-text-tertiary);
+  --on-text: var(--color-text-on-dark);
+  --shadow:
+    0 1px 2px color-mix(in srgb, var(--color-black-shadow) 5%, transparent),
+    0 12px 28px -12px color-mix(in srgb, var(--color-black-shadow) 14%, transparent);
+  --link: var(--color-text-hyperlink);
+  --hover: var(--color-hover-on-light);
 
   /* COLORWAY: promo (sales and money-off). Marketing can change these and every discount tag, the toggle badge and the struck price follow. */
-  --promo-bg: #cfdcff; /* blue-100 */
-  --promo-ink: #072980; /* blue-600 */
+  --promo-bg: var(--color-blue-100);
+  --promo-ink: var(--color-blue-600);
   /* Optional: set --sale (the sale price colour, e.g. var(--promo-ink)) and --was (the struck-through old price) to colour them. Unset = normal text colours. */
 
   /* COLORWAY: featured column, badge and switch */
@@ -44,9 +98,9 @@
   position: relative;
   min-height: 100vh;
   /* page wash, left to right: BC mauve (purple-100), lemon (yellow-100), mist (blue-100), each at a low percentage over the page colour */
-  --wash-a: #e9c9ff;
-  --wash-b: #fffcbd;
-  --wash-c: #cfdcff;
+  --wash-a: var(--color-mauve);
+  --wash-b: var(--color-lemon);
+  --wash-c: var(--color-mist);
   background:
     linear-gradient(
       90deg,
@@ -66,10 +120,10 @@
 /* ---------- COLORWAY 1 · Blue: no fill on the featured column, just the blue frame and top bar with a navy label ---------- */
 .pc[data-color='1'] {
   --feat-bg: var(--card);
-  --feat-edge: #2664ff; /* blue-400 */
-  --edge-fg: #fff;
-  --badge-bg: #072980;
-  --badge-fg: #fff;
+  --feat-edge: var(--color-border-brand);
+  --edge-fg: var(--color-white);
+  --badge-bg: var(--color-blue-600);
+  --badge-fg: var(--color-white);
 }
 
 /* ---------- COLORWAY 2 · Black: all white, the featured column is set apart by a black frame and top bar only ---------- */
@@ -79,15 +133,15 @@
 
 /* ---------- COLORWAY 3 · Mist: a lighter tint of BC --color-mist (blue-100) as the featured column surface, same blue promo as Mono ---------- */
 .pc[data-color='3'] {
-  --feat-bg: #f1f5ff; /* --color-mist (blue-100) mixed 30% with white */
-  --feat-edge: #2664ff;
-  --edge-fg: #fff;
-  --badge-bg: #072980;
-  --badge-fg: #fff;
+  --feat-bg: color-mix(in srgb, var(--color-mist) 30%, var(--color-white));
+  --feat-edge: var(--color-border-brand);
+  --edge-fg: var(--color-white);
+  --badge-bg: var(--color-blue-600);
+  --badge-fg: var(--color-white);
 }
 /* a touch more contrast for the hairlines on the tinted column */
 .pc[data-color='3'] .pc-card[data-badge] {
-  --line: rgba(7, 41, 128, 0.14);
+  --line: color-mix(in srgb, var(--color-blue-600) 14%, transparent);
 }
 
 /* page chrome, same pattern as the footer prototypes */
@@ -101,27 +155,27 @@
   gap: 2px;
   padding: 3px;
   border-radius: 10px;
-  background: rgba(17, 17, 17, 0.88);
+  background: color-mix(in srgb, var(--color-black) 88%, transparent);
   backdrop-filter: blur(8px);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--color-black) 25%, transparent);
   font-size: 13px;
 }
 .pc-switch a {
   padding: 6px 14px;
   border-radius: 8px;
-  color: #d0d5dd;
+  color: var(--color-text-inverse-secondary);
   transition: background 0.15s, color 0.15s;
 }
 .pc-switch a:hover {
-  color: #fff;
+  color: var(--color-white);
 }
 .pc-switch a[aria-current='page'] {
-  background: #fff;
-  color: #000;
+  background: var(--color-white);
+  color: var(--color-black);
 }
 .pc-switch .pc-home {
   padding-inline: 12px;
-  color: #8a94a7;
+  color: var(--color-text-inverse-tertiary);
 }
 
 .pc-inner {
@@ -137,8 +191,8 @@
   gap: 10px;
   margin-bottom: 72px;
   color: var(--text3);
-  font-size: 0.875rem;
-  line-height: 1.375rem;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
 }
 .pc-crumbs a {
   color: var(--link);
@@ -149,10 +203,9 @@
   flex-direction: column;
   margin: 0 0 56px;
   text-align: center;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  font-weight: 400;
 }
 .pc-hero span:first-child {
   color: var(--text3);
@@ -164,8 +217,8 @@
   min-height: 170px;
   margin: 0 auto 72px;
   border-radius: 8px;
-  background: #000;
-  color: #fff;
+  background: var(--color-black);
+  color: var(--color-white);
 }
 /* the photo sits on the right and fades to black on its left edge */
 .pc-offer::before {
@@ -174,8 +227,8 @@
   inset: 0 0 0 auto;
   width: 62%;
   background: url('./offer.png') center 22% / cover no-repeat;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, var(--color-black) 55%);
+  mask-image: linear-gradient(90deg, transparent 0%, var(--color-black) 55%);
 }
 .pc-offer-copy {
   position: relative;
@@ -189,24 +242,23 @@
   margin: 0;
 }
 .pc-offer-eyebrow {
-  color: rgba(255, 255, 255, 0.6);
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  letter-spacing: 0.04em;
+  color: var(--color-text-inverse-tertiary);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
   text-transform: uppercase;
 }
 .pc-offer-copy h2 {
   margin-top: 10px;
-  font-size: 1.5rem;
-  line-height: 2rem;
+  font-size: var(--text-h4);
+  line-height: var(--text-h4--line-height);
   font-weight: 400;
 }
 .pc-offer-copy p:not(.pc-offer-eyebrow) {
   margin-top: 8px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.875rem;
-  line-height: 1.375rem;
+  color: var(--color-text-inverse-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
 }
 .pc-offer .pc-btn {
   display: inline-flex;
@@ -214,13 +266,13 @@
   margin-top: 18px;
 }
 .pc-offer .pc-btn[data-variant='filled'] {
-  background: #fff;
-  border-color: #fff;
-  color: #000 !important;
+  background: var(--color-button-white);
+  border-color: var(--color-button-white);
+  color: var(--color-text-on-light) !important;
 }
 .pc-offer .pc-btn[data-variant='filled']:hover {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: transparent;
+  background: var(--color-button-white-hover-fill);
+  border-color: var(--color-button-white-hover-fill);
 }
 
 /* ---------- promo tags: the savings badge on the toggle and the one on each column ---------- */
@@ -230,9 +282,9 @@
   border-radius: var(--r-sm);
   background: var(--promo-bg);
   color: var(--promo-ink);
-  font-size: 0.75rem;
+  font-size: var(--text-eyebrow);
   font-weight: 500;
-  line-height: 1.25rem;
+  line-height: var(--text-eyebrow--line-height);
   white-space: nowrap;
 }
 .pc-off {
@@ -260,8 +312,8 @@
   border: 0;
   background: none;
   color: var(--text3);
-  font-size: 0.9375rem;
-  line-height: 1.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
   transition: color 0.25s;
 }
 .tg-lbl[aria-pressed='true'] {
@@ -273,7 +325,7 @@
   height: 26px;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 9999px;
   background: var(--line);
   transition: background 0.3s;
 }
@@ -286,9 +338,9 @@
   left: 3px;
   width: 20px;
   height: 20px;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  border-radius: 9999px;
+  background: var(--color-white);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--color-black) 25%, transparent);
   transition: transform 0.4s var(--ease), background 0.3s;
 }
 .tg-track[aria-checked='true'] .tg-knob {
@@ -298,8 +350,13 @@
 
 /* ---------- the table: one container, hairlines between plans ---------- */
 .pc-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pc-box {
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--card);
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
@@ -307,6 +364,7 @@
 .pc-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 .pc-card {
   position: relative;
@@ -314,16 +372,16 @@
   display: grid;
   grid-template-rows: subgrid;
   row-gap: 0;
-  padding: 44px 28px 28px;
-  border-left: 1px solid var(--line);
+  padding: 44px 20px 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
   color: var(--text);
-}
-.pc-card:first-child {
-  border-left: 0;
 }
 .pc-card[data-badge] {
   background: var(--feat-bg);
-  box-shadow: inset 0 3px 0 var(--feat-edge);
 }
 
 .pc-head {
@@ -335,21 +393,21 @@
 }
 .pc-name {
   margin: 0;
-  font-size: 1.25rem;
-  line-height: 1.75rem;
+  font-size: var(--text-h5);
+  line-height: var(--text-h5--line-height);
   font-weight: 500;
 }
 .pc-pop {
   position: absolute;
   z-index: 1;
-  font-size: 0.75rem;
+  font-size: var(--text-eyebrow);
   font-weight: 500;
-  line-height: 1.25rem;
+  line-height: var(--text-eyebrow--line-height);
   white-space: nowrap;
 }
 /* Frame: the whole column is outlined, label hangs from the top */
 .pc .pc-card[data-badge] {
-  box-shadow: inset 0 0 0 1px var(--feat-edge);
+  border-color: var(--feat-edge);
 }
 .pc .pc-pop {
   top: 0;
@@ -373,20 +431,32 @@
 .pc-amt {
   margin: 0;
   color: var(--sale, var(--text));
-  font-size: 2.25rem;
-  line-height: 2.75rem;
+  font-size: var(--text-4xl);
+  line-height: var(--text-4xl--line-height);
   font-weight: 400;
-  letter-spacing: -0.015em;
   animation: pc-in 0.5s var(--ease) backwards;
 }
+/* every amount sits in the same height, so the small print under it starts on the same line in every card */
+.pc-amt {
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--text-4xl--line-height);
+}
 .pc-amt[data-custom] {
-  font-size: 1.5rem;
+  font-size: var(--text-h4);
+  line-height: var(--text-h4--line-height);
+}
+
+/* per-card details toggle: phone only */
+.pc-more-btn,
+.pc-more {
+  display: none;
 }
 .pc-note {
   margin: 6px 0 0;
   color: var(--text3);
-  font-size: 0.875rem;
-  line-height: 1.375rem;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
   text-wrap: balance;
 }
 /* Discount badge: its own row above the amount. The row is always reserved so prices line up across plans and nothing jumps when billing toggles. */
@@ -394,10 +464,7 @@
   display: flex;
   align-items: center;
   height: 24px;
-  margin-bottom: 8px;
-}
-.pc-offrow .pc-off {
-  font-weight: 600;
+  margin-bottom: 12px;
 }
 @keyframes pc-in {
   from {
@@ -411,8 +478,8 @@
   margin: 0;
   padding-top: 8px;
   color: var(--text2);
-  font-size: 0.9375rem;
-  line-height: 1.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
 }
 
 .pc-features {
@@ -424,12 +491,14 @@
   gap: 14px;
   align-content: start;
 }
+.pc-panel li,
+.pc-more li,
 .pc-features li {
   display: flex;
   gap: 8px;
   color: var(--text2);
-  font-size: 0.875rem;
-  line-height: 1.375rem;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
 }
 .pc-check {
   flex: none;
@@ -449,27 +518,27 @@
   align-items: center;
   justify-content: center;
   padding: 12px 20px;
-  border: 1px solid var(--text);
+  border: 1px solid var(--color-button-black);
   border-radius: 2px;
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.4em;
   text-decoration: none;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 .pc-btn[data-variant='filled'] {
-  background: var(--text);
-  color: var(--on-text) !important;
+  background: var(--color-button-black);
+  color: var(--color-text-on-dark) !important;
 }
 .pc-btn[data-variant='filled']:hover {
-  background: var(--text2);
-  border-color: var(--text2);
+  background: var(--color-button-black-hover-fill);
+  border-color: var(--color-button-black-hover-fill);
 }
 .pc-btn[data-variant='outlined'] {
-  color: var(--text) !important;
+  color: var(--color-button-black) !important;
 }
 .pc-btn[data-variant='outlined']:hover {
-  border-color: var(--text3);
-  color: var(--text3) !important;
+  border-color: var(--color-button-black-hover-text);
+  color: var(--color-button-black-hover-text) !important;
 }
 
 /* ---------- compare plans: the bottom edge of the table is the control ---------- */
@@ -478,13 +547,12 @@
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 28px;
+  padding: 20px;
   border: 0;
-  border-top: 1px solid var(--line);
   background: var(--card);
   color: var(--text);
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.4em;
   cursor: pointer;
   transition: box-shadow 0.2s;
@@ -510,7 +578,7 @@
   border-top: 1px solid var(--line);
 }
 .pc-panel section {
-  padding: 28px 28px 32px;
+  padding: 28px 20px 32px;
   border-left: 1px solid var(--line);
 }
 .pc-panel section:first-child {
@@ -518,8 +586,8 @@
 }
 .pc-panel h3 {
   margin: 0 0 16px;
-  font-size: 1.25rem; /* same as .pc-name */
-  line-height: 1.75rem;
+  font-size: var(--text-h5);
+  line-height: var(--text-h5--line-height);
   font-weight: 500;
 }
 .pc-panel ul {
@@ -527,10 +595,11 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-left: 18px;
+  padding-left: 0;
+  list-style: none;
   color: var(--text2);
-  font-size: 0.875rem;
-  line-height: 1.375rem;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -539,6 +608,7 @@
   transition-delay: 0.1s;
 }
 .pc-panel a,
+.pc-more a,
 .pc-foot a {
   color: var(--link);
   text-decoration: underline;
@@ -552,41 +622,27 @@
   margin: 96px auto 0;
   text-align: center;
   color: var(--text3);
-  font-size: 0.8125rem;
-  line-height: 1.25rem;
+  font-size: var(--text-byline-sm);
+  line-height: var(--text-byline-sm--line-height);
 }
 .pc-foot p {
   margin: 0;
 }
 
-@container pc (max-width: 1139px) {
-  .pc-amt {
-    font-size: 2rem;
-  }
-  .pc-card,
-  .pc-panel section {
-    padding-inline: 20px;
-  }
-  .pc-cmp {
-    padding-inline: 20px;
-  }
-}
-/* four across as long as it reads, then two */
-@container pc (max-width: 1000px) {
+/* BC site breakpoints (shared/breakpoints.css): four across from xl (80rem), two from md (48rem), one below. Same as the live pricing-cards grid. */
+@container pc (max-width: 1279px) {
   .pc-grid,
   .pc-panel-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pc-card:nth-child(odd),
   .pc-panel section:nth-child(odd) {
     border-left: 0;
   }
-  .pc-card:nth-child(n + 3),
   .pc-panel section:nth-child(n + 3) {
     border-top: 1px solid var(--line);
   }
 }
-@container pc (max-width: 560px) {
+@container pc (max-width: 767px) {
   .pc-inner {
     padding-inline: 16px;
   }
@@ -597,14 +653,118 @@
   .pc-tg {
     flex-wrap: wrap;
   }
-  .pc-card,
   .pc-panel section {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
-  .pc-card:first-child,
   .pc-panel section:first-child {
     border-top: 0;
+  }
+  /* phone: everything stays visible, just tighter, with the featured plan first */
+  .pc-card {
+    padding: 36px 20px 8px;
+  }
+  .pc-card[data-badge] {
+    order: -1;
+  }
+  .pc-desc {
+    padding-top: 4px;
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+  .pc-price {
+    padding: 14px 0 16px;
+  }
+  .pc-offrow {
+    height: 22px;
+    margin-bottom: 8px;
+  }
+  .pc-amt {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+    min-height: var(--text-3xl--line-height);
+  }
+  .pc-box {
+    display: none;
+  }
+  .pc-more-btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    cursor: pointer;
+  }
+  .pc-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s var(--ease);
+  }
+  .pc-more[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+  .pc-more ul {
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+    color: var(--text2);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+  .pc-more[data-open='true'] ul {
+    padding-bottom: 16px;
+  }
+  .pc-amt[data-custom] {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+  }
+  .pc-hero {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+  .pc-cta-row {
+    padding-bottom: 20px;
+  }
+  .pc-btn {
+    padding-block: 10px;
+  }
+  .pc-features {
+    gap: 10px;
+    padding-bottom: 20px;
+  }
+  .pc-hero {
+    margin-bottom: 32px;
+  }
+  .pc-crumbs {
+    margin-bottom: 40px;
+  }
+  .pc-offer {
+    margin-bottom: 40px;
+  }
+  .pc-offer::before {
+    width: 100%;
+    opacity: 0.5;
+    -webkit-mask-image: linear-gradient(90deg, transparent 10%, var(--color-black) 90%);
+    mask-image: linear-gradient(90deg, transparent 10%, var(--color-black) 90%);
+  }
+  .pc-offer-copy {
+    max-width: none;
+  }
+  .pc-tg {
+    margin-bottom: 28px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -613,4 +773,100 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---------- style picker, and the "one container" style (the original table with dividers between plans) ---------- */
+.pc-picks {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: var(--color-black);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--color-black) 30%, transparent);
+}
+.pc-picks span {
+  padding: 0 10px 0 8px;
+  color: var(--color-text-inverse-tertiary);
+  font-size: var(--text-eyebrow);
+}
+.pc-picks button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-inverse-secondary);
+  font: inherit;
+  font-size: var(--text-eyebrow);
+  cursor: pointer;
+}
+.pc-picks button[aria-pressed='true'] {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+.pc[data-layout='table'] .pc-stage {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.pc[data-layout='table'] .pc-box {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.pc[data-layout='table'] .pc-cards {
+  display: contents;
+}
+.pc[data-layout='table'] .pc-grid {
+  gap: 0;
+}
+.pc[data-layout='table'] .pc-card {
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.pc[data-layout='table'] .pc-card:first-child {
+  border-left: 0;
+}
+.pc[data-layout='table'] .pc-card[data-badge] {
+  box-shadow: inset 0 0 0 1px var(--feat-edge);
+}
+@container pc (max-width: 1279px) {
+  .pc[data-layout='table'] .pc-card:nth-child(odd) {
+    border-left: 0;
+  }
+  .pc[data-layout='table'] .pc-card:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+@container pc (max-width: 767px) {
+  .pc[data-layout='table'] .pc-card {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .pc[data-layout='table'] .pc-card[data-badge] {
+    border-top: 0;
+  }
+  .pc[data-layout='table'] .pc-card:first-child {
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ---------- separate-cards style: the compare panel's columns sit under the cards, with the same 16px gaps and no dividers, so they line up ---------- */
+.pc[data-layout='cards'] .pc-panel-cols {
+  column-gap: 12px;
+}
+.pc[data-layout='cards'] .pc-panel section,
+.pc[data-layout='cards'] .pc-panel section:nth-child(n) {
+  border: 0;
 }

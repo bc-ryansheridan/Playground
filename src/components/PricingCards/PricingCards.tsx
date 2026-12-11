@@ -30,7 +30,6 @@ function inline(text: string): ReactNode[] {
   return out
 }
 
-
 function Check() {
   return (
     <svg className="pc-check" viewBox="0 0 16 16" aria-hidden="true">
@@ -62,6 +61,8 @@ function Price({ plan, annual }: { plan: Plan; annual: boolean }) {
 // so every row lines up from column to column whatever the copy length.
 function PlanColumn({ plan, annual }: { plan: Plan; annual: boolean }) {
   const featured = Boolean(plan.badge)
+  const [more, setMore] = useState(false)
+  const moreId = `${useId()}-more`
   return (
     <article className="pc-card" data-badge={featured ? '' : undefined}>
       {featured && <span className="pc-pop">{plan.badge}</span>}
@@ -76,14 +77,31 @@ function PlanColumn({ plan, annual }: { plan: Plan; annual: boolean }) {
           {plan.cta}
         </a>
       </div>
-      <ul className="pc-features">
-        {plan.features.map((f) => (
-          <li key={f}>
-            <Check />
-            <span>{f}</span>
-          </li>
-        ))}
-      </ul>
+      <div className="pc-feat">
+        <ul className="pc-features">
+          {plan.features.map((f) => (
+            <li key={f}>
+              <Check />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+        {/* phone only: this plan's full details open inside its own card (the bottom compare bar is hidden there) */}
+        <button type="button" className="pc-more-btn" aria-expanded={more} aria-controls={moreId} onClick={() => setMore(!more)}>
+          All {plan.name} features
+          <span aria-hidden="true">{more ? '−' : '+'}</span>
+        </button>
+        <div id={moreId} className="pc-more" data-open={more} inert={!more}>
+          <ul>
+            {plan.details.map((d) => (
+              <li key={d}>
+                <Check />
+                <span>{inline(d)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </article>
   )
 }
@@ -91,11 +109,12 @@ function PlanColumn({ plan, annual }: { plan: Plan; annual: boolean }) {
 function PricingCards({ colorway }: { colorway: Colorway }) {
   const [annual, setAnnual] = useState(true)
   const [open, setOpen] = useState(false)
+  const [layout, setLayout] = useState<'cards' | 'table'>('cards')
   const panelId = `${useId()}-panel`
   const saving = bestSaving(PLANS)
 
   return (
-    <div className="pc" data-color={colorway}>
+    <div className="pc" data-color={colorway} data-layout={layout}>
       <nav className="pc-switch" aria-label="Pricing pages">
         <Link to="/" className="pc-home" aria-label="Back to all prototypes">
           ←
@@ -135,7 +154,14 @@ function PricingCards({ colorway }: { colorway: Colorway }) {
           <button type="button" className="tg-lbl" aria-pressed={!annual} onClick={() => setAnnual(false)}>
             {COPY.monthlyLabel}
           </button>
-          <button type="button" role="switch" aria-checked={annual} aria-label={`${COPY.monthlyLabel} / ${COPY.annualLabel}`} className="tg-track" onClick={() => setAnnual(!annual)}>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={annual}
+            aria-label={`${COPY.monthlyLabel} / ${COPY.annualLabel}`}
+            className="tg-track"
+            onClick={() => setAnnual(!annual)}
+          >
             <span className="tg-knob" />
           </button>
           <button type="button" className="tg-lbl" aria-pressed={annual} onClick={() => setAnnual(true)}>
@@ -145,28 +171,35 @@ function PricingCards({ colorway }: { colorway: Colorway }) {
         </div>
 
         <div className="pc-stage">
-          <div className="pc-grid">
-            {PLANS.map((p) => (
-              <PlanColumn key={p.name} plan={p} annual={annual} />
-            ))}
+          <div className="pc-cards">
+            <div className="pc-grid">
+              {PLANS.map((p) => (
+                <PlanColumn key={p.name} plan={p} annual={annual} />
+              ))}
+            </div>
           </div>
-          <button type="button" className="pc-cmp" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
-            {COPY.compare}
-            <span aria-hidden="true">{open ? '−' : '+'}</span>
-          </button>
-          <div id={panelId} className="pc-panel" data-open={open} inert={!open}>
-            <div>
-              <div className="pc-panel-cols">
-                {PLANS.map((p) => (
-                  <section key={p.name}>
-                    <h3>{p.name}</h3>
-                    <ul>
-                      {p.details.map((d) => (
-                        <li key={d}>{inline(d)}</li>
-                      ))}
-                    </ul>
-                  </section>
-                ))}
+          <div className="pc-box">
+            <button type="button" className="pc-cmp" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
+              {COPY.compare}
+              <span aria-hidden="true">{open ? '−' : '+'}</span>
+            </button>
+            <div id={panelId} className="pc-panel" data-open={open} inert={!open}>
+              <div>
+                <div className="pc-panel-cols">
+                  {PLANS.map((p) => (
+                    <section key={p.name}>
+                      <h3>{p.name}</h3>
+                      <ul>
+                        {p.details.map((d) => (
+                          <li key={d}>
+                <Check />
+                <span>{inline(d)}</span>
+              </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -176,6 +209,16 @@ function PricingCards({ colorway }: { colorway: Colorway }) {
           <p>{COPY.promo}</p>
           <p>{inline(COPY.gmv)}</p>
         </div>
+      </div>
+
+      <div className="pc-picks" role="group" aria-label="Card style">
+        <span>Style</span>
+        <button type="button" aria-pressed={layout === 'cards'} onClick={() => setLayout('cards')}>
+          Separate cards
+        </button>
+        <button type="button" aria-pressed={layout === 'table'} onClick={() => setLayout('table')}>
+          One container
+        </button>
       </div>
     </div>
   )
