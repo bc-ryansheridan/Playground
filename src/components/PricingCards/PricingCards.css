@@ -776,46 +776,51 @@
 }
 
 /* ---------- style picker, and the "one container" style (the original table with dividers between plans) ---------- */
-.pc-picks {
-  position: fixed;
-  left: 50%;
-  bottom: 12px;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px;
-  transform: translateX(-50%);
-  border-radius: 12px;
-  background: var(--color-black);
-  box-shadow: 0 8px 28px color-mix(in srgb, var(--color-black) 30%, transparent);
+.pc-switch .pc-sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 6px 6px;
+  background: var(--color-text-inverse-tertiary);
+  opacity: 0.4;
 }
-.pc-picks span {
-  padding: 0 10px 0 8px;
-  color: var(--color-text-inverse-tertiary);
-  font-size: var(--text-eyebrow);
+.pc-picks {
+  display: flex;
+  gap: 2px;
 }
 .pc-picks button {
-  padding: 6px 12px;
+  padding: 6px 14px;
   border: 0;
   border-radius: 8px;
   background: transparent;
   color: var(--color-text-inverse-secondary);
   font: inherit;
-  font-size: var(--text-eyebrow);
   cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.pc-picks button:hover {
+  color: var(--color-white);
 }
 .pc-picks button[aria-pressed='true'] {
   background: var(--color-white);
   color: var(--color-black);
 }
 .pc[data-layout='table'] .pc-stage {
+  position: relative;
   gap: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card);
   box-shadow: var(--shadow);
+}
+/* the outer 1px edge is drawn on top, so the featured frame can sit on the same pixel instead of beside it */
+.pc[data-layout='table'] .pc-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  pointer-events: none;
 }
 .pc[data-layout='table'] .pc-box {
   border: 0;
@@ -838,8 +843,16 @@
 .pc[data-layout='table'] .pc-card:first-child {
   border-left: 0;
 }
+/* featured frame: one 1px line on every side. It replaces the dividers it touches (left, top, bottom and the edge of the box), it never sits next to them. */
 .pc[data-layout='table'] .pc-card[data-badge] {
+  z-index: 2;
+  margin-bottom: -1px;
+  border-left: 0;
+  border-top: 0;
   box-shadow: inset 0 0 0 1px var(--feat-edge);
+}
+.pc[data-layout='table'] .pc-card[data-badge] + .pc-card {
+  border-left: 0;
 }
 @container pc (max-width: 1279px) {
   .pc[data-layout='table'] .pc-card:nth-child(odd) {
@@ -858,7 +871,7 @@
     border-top: 0;
   }
   .pc[data-layout='table'] .pc-card:first-child {
-    border-top: 1px solid var(--line);
+    border-top: 0;
   }
 }
 

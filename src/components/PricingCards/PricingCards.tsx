@@ -124,6 +124,15 @@ function PricingCards({ colorway }: { colorway: Colorway }) {
             {o.label}
           </Link>
         ))}
+        <span className="pc-sep" aria-hidden="true" />
+        <div className="pc-picks" role="group" aria-label="Card style">
+          <button type="button" aria-pressed={layout === 'cards'} onClick={() => setLayout('cards')}>
+            Separate cards
+          </button>
+          <button type="button" aria-pressed={layout === 'table'} onClick={() => setLayout('table')}>
+            One container
+          </button>
+        </div>
       </nav>
 
       <div className="pc-inner">
@@ -209,16 +218,6 @@ function PricingCards({ colorway }: { colorway: Colorway }) {
           <p>{COPY.promo}</p>
           <p>{inline(COPY.gmv)}</p>
         </div>
-      </div>
-
-      <div className="pc-picks" role="group" aria-label="Card style">
-        <span>Style</span>
-        <button type="button" aria-pressed={layout === 'cards'} onClick={() => setLayout('cards')}>
-          Separate cards
-        </button>
-        <button type="button" aria-pressed={layout === 'table'} onClick={() => setLayout('table')}>
-          One container
-        </button>
       </div>
     </div>
   )
