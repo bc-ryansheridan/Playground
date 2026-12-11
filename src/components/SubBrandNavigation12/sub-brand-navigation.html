@@ -873,6 +873,10 @@ body[data-sv] .menu .product__head:hover,body[data-sv] .menu .product__head:focu
 .menu .link,.gm-link,.brsw2__a:not(.is-current){color:var(--t2)}
 .brsw2__a{transition:background-color .2s var(--ease),color .35s var(--ease)}
 .menu .link:hover,.menu .link:focus-visible,.gm-link:hover,.gm-link:focus-visible,.brsw2__a:hover,.brsw2__a:focus-visible{color:var(--text)}
+/* the little stars on AI links: blue 300 to purple 300 at an angle */
+.star{display:inline-block;background:linear-gradient(135deg,#5083FF,#C063FF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* hover on links: color to black, slide and arrow, no change in weight */
+.menu .link:hover .link__label,.menu .link:focus-visible .link__label,.gm-pairs .gm-link:hover .gm-lt,.gm-pairs .gm-link:focus-visible .gm-lt,.brsw2__a:hover>span:nth-child(2),.brsw2__a:focus-visible>span:nth-child(2),.gm-strip:hover .gm-go>span,.gm-strip:focus-visible .gm-go>span,.strip:hover .gm-go>span,.strip:focus-within .gm-go>span{font-weight:inherit}
 </style>
 </head>
 <body>
@@ -1318,7 +1322,7 @@ var ARR = '<svg viewBox="0 0 12 11" aria-hidden="true"><path d="M11.2217 5.0166C
 var CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function linkHTML(it){
   var im = it.logo ? '<img src="'+it.logo+'" alt="" width="20" height="20">' : '';
-  return '<li><a class="link'+(it.logo?' link--logo':'')+'" href="'+href(it.p)+'">'+im+'<span class="link__label">'+esc(it.l)+(it.ai?' ✦':'')+'</span>'+(it.tag?'<span class="tag">'+esc(it.tag)+'</span>':'')+'</a></li>';
+  return '<li><a class="link'+(it.logo?' link--logo':'')+'" href="'+href(it.p)+'">'+im+'<span class="link__label">'+esc(it.l)+(it.ai?' <span class="star" aria-hidden="true">✦</span>':'')+'</span>'+(it.tag?'<span class="tag">'+esc(it.tag)+'</span>':'')+'</a></li>';
 }
 function textBtnHTML(it){ return '<li><a class="btn btn--text btn--sm" href="'+href(it.p)+'"><span>'+esc(it.l)+'</span>'+ARR+'</a></li>'; }
 function listHTML(items,cls){ return '<ul class="list'+(cls?' '+cls:'')+'">'+items.map(function(it){ return it.cta ? textBtnHTML(it) : linkHTML(it); }).join('')+'</ul>'; }
@@ -1333,7 +1337,7 @@ function promoHTML(c,d){
 /* Solutions: one column per brand, built like the Get started panel (brand, tagline, then plain links), with an Explore [brand] link first. By role is a column of the same kind.
    Columns come from the menu data, so a new brand or group adds a column. */
 function solLink(it){
-  return '<a class="gm-link'+(it.ov?' gm-link--ov':'')+'" href="'+href(it.p)+'"><span class="gm-lt">'+esc(it.l)+(it.ai?' \u2726':'')+'</span>'+(it.tag?'<span class="tag">'+esc(it.tag)+'</span>':'')+'</a>';
+  return '<a class="gm-link'+(it.ov?' gm-link--ov':'')+'" href="'+href(it.p)+'"><span class="gm-lt">'+esc(it.l)+(it.ai?' <span class="star" aria-hidden="true">✦</span>':'')+'</span>'+(it.tag?'<span class="tag">'+esc(it.tag)+'</span>':'')+'</a>';
 }
 function solutionsInner(m){
   var gs = groupsOf(m), prods = gs.filter(function(g){ return g.head; }), caps = gs.filter(function(g){ return !g.head; }), f = m.footer, d = 0;
@@ -1558,7 +1562,7 @@ function mToggle(id){
     ? '<button class="m-toggle m-toggle--sub" type="button" data-mpanel="sub" aria-expanded="false" aria-controls="mp-sub"><span>Menu</span>'+CHEV+'</button>'
     : '<button class="m-toggle m-toggle--global" type="button" data-mpanel="global" aria-expanded="false" aria-controls="mp-global" aria-label="Menu"><span class="m-ico" aria-hidden="true"></span></button>';
 }
-function mLinkHTML(it){ return '<li><a class="m-link" href="'+href(it.p)+'"><span>'+esc(it.l)+(it.ai?' ✦':'')+'</span>'+(it.tag?'<span class="tag">'+esc(it.tag)+'</span>':'')+'</a></li>'; }
+function mLinkHTML(it){ return '<li><a class="m-link" href="'+href(it.p)+'"><span>'+esc(it.l)+(it.ai?' <span class="star" aria-hidden="true">✦</span>':'')+'</span>'+(it.tag?'<span class="tag">'+esc(it.tag)+'</span>':'')+'</a></li>'; }
 function mGroupHTML(g){
   var title = g.head ? '<a class="m-gt m-gt--link" href="'+href(g.head.p)+'">'+esc(g.title)+'</a>' : '<p class="m-gt">'+esc(g.title)+'</p>';
   return '<div class="m-group">'+title+'<ul class="m-list'+(g.items.length>6 && !g.head?' m-list--2':'')+'">'+g.items.filter(function(it){ return !it.cta; }).map(mLinkHTML).join('')+'</ul></div>';
@@ -1566,7 +1570,7 @@ function mGroupHTML(g){
 function mAccHTML(n){
   var m = MENU[n.m], f = m.footer;
   var body = m.cols.filter(function(c){ return !c.card; }).map(mGroupHTML).join('')
-    + (f ? '<a class="m-link m-ai" href="'+href(f.p)+'"><span>✦ '+esc(f.l)+'</span></a>' : '');
+    + (f ? '<a class="m-link m-ai" href="'+href(f.p)+'"><span><span class="star" aria-hidden="true">✦</span> '+esc(f.l)+'</span></a>' : '');
   return '<div class="macc"><button class="macc__h" type="button" aria-expanded="false" aria-controls="macc-'+n.m+'"><span>'+esc(n.l)+'</span>'+CHEV+'</button><div class="macc__b" id="macc-'+n.m+'" hidden>'+body+'</div></div>';
 }
 function mNavHTML(list,label){
