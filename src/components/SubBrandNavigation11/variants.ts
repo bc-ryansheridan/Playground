@@ -9,7 +9,7 @@ export interface Config {
   start?: string
 }
 
-// Variant 11: V10 where a brand page has one bar and no Commerce links (like Adobe): Commerce logo, a breadcrumb into the brand, the brand nav and its buttons. Full-width nav, iris Commerce logo
+// Variant 11: a copy of V12 as it stood on 2026-12-11 (Solutions brand columns are gray cards). Full-width nav, iris Commerce logo
 const DEFAULT_CFG = "var CFG = {sv:'black',bt:1,sl:true,nl:'full',feats:true,start:''};"
 
 export function buildDoc(cfg: Config) {

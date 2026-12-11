@@ -799,7 +799,7 @@ body[data-sv] .menu--lg .group-row--solo{grid-template-columns:minmax(0,1fr)}
 .sol-cols .gm-colx,.sol-cols .gm-colx:first-child{padding:0 20px;border-right:1px solid rgba(0,0,0,.07)}
 .sol-cols .gm-colx:first-child{padding-left:0}
 .sol-cols .gm-colx:last-child{padding-right:0;border-right:0}
-.sol-cols .gm-head{min-height:0;padding:14px 16px 22px}
+.sol-cols .gm-head{min-height:0}
 .sol-cols .gm-link{display:flex;align-items:center;gap:8px;font-weight:var(--w-regular)}
 .sol-cols .gm-lt{font-weight:inherit}
 .menu--lg .menu__main{padding:24px 8px 16px}
@@ -822,61 +822,23 @@ body[data-sv] .menu--lg .group-row--solo{grid-template-columns:minmax(0,1fr)}
 .brsw2__a .ck{margin-left:auto}
 .brsw2__m svg{display:block;height:24px;width:auto}
 @media(max-width:1139px){.brsw2__btn{display:none}}
-/* ===== Variant 11: one bar on brand pages ===== */
-/* the Commerce logo is the full logo everywhere, the same size in the same place on Commerce and brand pages */
-.stack .logo{flex:none}
-.stack .logo img{height:24px;width:auto;display:block}
-.stack--solo .bar--solo{height:var(--bar-h);padding-top:0;padding-bottom:0;gap:10px}
-.stack--solo .sub-bar{border-top:0}
-.stack--solo .sub-bar__id{align-items:center;gap:8px;width:auto;margin-right:0}
-/* brand switcher: plain text with a chevron */
-.brsw3{padding:8px 10px;gap:6px}
-.brsw3[aria-expanded="true"] svg{transform:rotate(180deg)}
-/* the brand is shown as just its logo mark, which is its home link */
-.sub-bar__label--logo{margin-right:6px}
-.sub-bar__label--logo svg{display:block;height:24px;width:auto}
-@media(max-width:1139px){.brsw3{display:none}}
-/* secondary navigation: breadcrumbs */
-.trail{background:#fff;border-bottom:1px solid var(--border);color:#000}
-.trail-in{display:flex;flex-wrap:wrap;align-items:center;padding:8px 0;list-style:none;margin:0 auto;font-size:14px;line-height:20px}
-.trail-in li{display:flex;align-items:center;min-width:0}
-.trail a{color:var(--t2)}
-.trail a:hover,.trail a:focus-visible{color:#000;text-decoration:underline;text-underline-offset:3px}
-.trail [aria-current]{color:#000}
-.trail-sep{display:grid;place-items:center;padding:0 10px;color:var(--t3)}
-.trail-sep svg{width:5px;height:7px}
-/* Resources menus: a link out to the Commerce-wide library */
-.menu__more{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
-/* Part of Commerce: the other brand, offered above the footer */
-.part{background:#fff;color:#000;border-top:1px solid var(--border)}
-.part-in{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:40px 0}
-.part-t{display:flex;flex-direction:column;gap:8px;max-width:280px}
-.part-t p{font-size:16px;line-height:22.4px;color:var(--t2)}
-.part .eyebrow{color:var(--t2)}
-.part-l{display:flex;gap:16px;flex:1;justify-content:flex-end}
-.part-card{display:flex;align-items:center;gap:12px;flex:1;max-width:320px;padding:16px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--border);transition:box-shadow .25s,background-color .25s}
-.part-card:hover,.part-card:focus-visible{background:var(--surface2);box-shadow:inset 0 0 0 1px #667085}
-.part-card:hover .part-n{text-decoration:underline;text-underline-offset:3px}
-.part-m svg{display:block;height:24px;width:auto}
-.part-x{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.part-n{font-size:16px;line-height:22.4px;font-weight:500}
-.part-d{font-size:13px;line-height:18px;color:var(--t3)}
-.part-go{display:grid;place-items:center;flex:none;transition:transform .3s}
-.part-go svg{width:14px;height:13px}
-.part-card:hover .part-go{transform:translateX(4px)}
-@media(max-width:900px){.part-in{flex-direction:column;align-items:stretch;gap:20px}.part-l{flex-direction:column}.part-card{max-width:none}}
-/* Footer */
-.ft{background:var(--surface2);color:#000;padding:64px 0 32px;border-top:1px solid var(--border)}
-.ft-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 24px}
-.ft-h{font-size:14px;line-height:19.6px;font-weight:500;margin-bottom:16px}
-.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.ft a{font-size:14px;line-height:19.6px;color:var(--t2)}
-.ft a:hover,.ft a:focus-visible{color:#000;text-decoration:underline;text-underline-offset:3px}
-.ft-base{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--border)}
-.ft-base .logo img{height:21px;width:auto;display:block}
-.ft-base p{font-size:13px;line-height:18px;color:var(--t3)}
-@media(max-width:1000px){.ft-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.ft{padding:48px 0 24px}.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-base{flex-direction:column;align-items:flex-start}}
+/* Solutions brand cards read as links: outlined instead of a flat gray fill, a clear black arrow, and on hover a darker outline, a tint, an underlined name and the arrow sliding right */
+body[data-sv] .menu .product__head{background:#fff;box-shadow:inset 0 0 0 1px var(--border);transition:box-shadow .25s var(--ease),background-color .25s var(--ease)}
+.menu .product__go{opacity:1;color:#000}
+.menu .product__go svg{width:14px;height:13px}
+body[data-sv] .menu .product__head:hover,body[data-sv] .menu .product__head:focus-visible{background:var(--surface-2);box-shadow:inset 0 0 0 1px #667085}
+.menu .product__head:hover .product__name,.menu .product__head:focus-visible .product__name{text-decoration:underline;text-underline-offset:3px}
+.menu .product__head:hover .product__go,.menu .product__head:focus-visible .product__go{opacity:1;transform:translateX(4px)}
+/* ===== Variant 12: the brand columns in Solutions are gray cards, like the Developers column in Product Features. By role stays white. ===== */
+:root{--bar-h:62px;--sub-h:49px}
+.stack .commerce-bar .bar-cta .btn{padding:8px 12px;font-size:var(--type-s);line-height:var(--lh-s)}
+.menu--lg .menu__main{padding:8px}
+.sol-cols{gap:8px;padding:0}
+.sol-cols .gm-colx,.sol-cols .gm-colx:first-child,.sol-cols .gm-colx:last-child{border-right:0}
+.sol-cols .gm-colx--card,.sol-cols .gm-colx--card:first-child{padding:24px 12px 16px;border-radius:var(--r-xl);background:var(--surface-2)}
+.sol-cols .gm-colx--card .gm-head{padding:0 12px 12px}
+.sol-cols .gm-colx--card .gm-link:hover,.sol-cols .gm-colx--card .gm-link:focus-visible{background:#e4e7ec}
+.sol-cols .gm-colx:not(.gm-colx--card){padding:24px 12px 16px}
 /* Solutions and Get started links use the same hover as the other dropdowns: no pill; the label goes medium, slides 4px and shows an arrow, and the other links in the column fade */
 .gm-pairs .gm-link{transition:opacity var(--focus-return-time) var(--ease-soft) var(--focus-return-delay)}
 .gm-pairs .gm-link:hover,.gm-pairs .gm-link:focus-visible,.sol-cols .gm-colx--card .gm-link:hover,.sol-cols .gm-colx--card .gm-link:focus-visible{background:transparent;transition:opacity var(--focus-active-time) var(--ease) 0s}
@@ -959,8 +921,6 @@ reg('/get-started','Get started','cm');
 /* Community is one hub shared by both brands; each brand's menu deep-links into its own section of it */
 var COMMUNITY = {bc:{l:'Community Hub',p:'/community?brand=bc'},fdx:{l:'Community Hub',p:'/community?brand=fdx'}};
 reg('/community','Community','cm');
-/* the Commerce library's types, offered again in each brand's Resources menu */
-var BT = gl('learning',['All Resources','Articles','Blog','Guides','Podcasts','Reports','Webinars','Events']);
 var MENU = {
  'brandsw':{brand:'cm',label:'Switch brand',gap:0,cols:[]},
  'solutions':{brand:'cm',label:'Solutions',gap:72,cols:[
@@ -984,7 +944,6 @@ var MENU = {
  'bc-resources':{brand:'bc',label:'Resources',gap:28,cols:[
   {title:'Product Info',items:LB('bc',['Basics of BigCommerce','Product Releases','Help Center','BigCommerce University'])},
   {title:'Community',items:[COMMUNITY.bc].concat(LB('bc',['Case Studies','Customer Showcase','Community Q&A']))},
-  {title:'Browse by Type',items:BT},
   {title:'Build',inCard:true,items:LB('bc',['Developer Docs','API Reference',{l:'MCP Toolkit',ai:true},'Apps Marketplace','Theme Store','Partner Directory'])}]},
  'fdx-products':{brand:'fdx',label:'Product Features',gap:28,cols:[
   {title:'Overview',items:LB('fdx',['Product Overview','How It Works'])},
@@ -997,7 +956,6 @@ var MENU = {
  'fdx-resources':{brand:'fdx',label:'Resources',gap:48,cols:[
   {title:'Learn',items:LB('fdx',['Feed Management Guides','Case Studies','Webinars'])},
   {title:'Get Help',items:LB('fdx',['FeedSupport™','Help Center']).concat([COMMUNITY.fdx],LB('fdx',['Contact']))},
-  {title:'Browse by Type',items:BT},
   {title:'Build',items:LB('fdx',['Developer Docs','API Reference','Supported Integrations'])}]}
 };
 /* Floating panel only: dropdowns with a lot of empty width get a few feature cards (icon, title, one line), not one per link */
@@ -1070,8 +1028,6 @@ setType('/customers','split'); setType('/company','split'); setType('/partners',
 ['bc','fdx'].forEach(function(b){ setType(BRAND[b].base+'/product-overview','overview'); });
 
 /* breadcrumb parents: Home > nav section > page */
-/* brand Resources menus end with a way into the Commerce-wide library, so Learning needs no top-level link on a brand page */
-MENU['bc-resources'].more = MENU['fdx-resources'].more = {l:'All Commerce resources',p:'/learning/all-resources'};
 var SECTIONS = {
  'solutions':['Solutions','/solutions','cm'],
  'bc-products':['Product Features','/bigcommerce/product-features','bc'],'bc-resources':['Resources','/bigcommerce/resources','bc'],
@@ -1368,19 +1324,14 @@ function solLink(it){
 }
 function solutionsInner(m){
   var gs = groupsOf(m), prods = gs.filter(function(g){ return g.head; }), caps = gs.filter(function(g){ return !g.head; }), f = m.footer, d = 0;
-  /* a brand's heading is a card that links to the brand (like version 9), and its column still opens with an Explore link */
-  var head = function(name,tag,k,p){
-    if(k) return '<a class="product__head" href="'+href(p)+'">'+brandTile(k)+'<span class="product__text"><span class="product__name">'+esc(name)+'</span><span class="product__tag">'+esc(tag)+'</span></span><span class="product__go" aria-hidden="true">'+ARR+'</span></a>';
-    return '<div class="gm-head"><div class="gm-brand"><span>'+esc(name)+'</span></div>'+(tag?'<p class="gm-tag">'+esc(tag)+'</p>':'')+'</div>';
-  };
+  var head = function(name,tag,k){ return '<div class="gm-head"><div class="gm-brand">'+(k?'<span class="gm-mk">'+BRAND[k].mark+'</span>':'')+'<span>'+esc(name)+'</span></div>'+(tag?'<p class="gm-tag">'+esc(tag)+'</p>':'')+'</div>'; };
   var cols = prods.map(function(g){
     var k = g.head.k;
-    return '<div class="gm-colx reveal" style="--d:'+(d++)+'">'+head(g.head.l,BRAND[k].tag,k,g.head.p)+[{l:'Explore '+g.head.l,p:g.head.p,ov:true}].concat(g.items).map(solLink).join('')+'</div>';
+    return '<div class="gm-colx gm-colx--card reveal" style="--d:'+(d++)+'">'+head(g.head.l,BRAND[k].tag,k)+[{l:'Overview',p:g.head.p,ov:true}].concat(g.items).map(solLink).join('')+'</div>';
   }).concat(caps.map(function(g){
     return '<div class="gm-colx reveal" style="--d:'+(d++)+'">'+head(g.title,g.desc,null)+g.items.map(solLink).join('')+'</div>';
   })).join('');
-  return '<div class="menu__main"><div class="gm-pairs sol-cols">'+cols+'</div></div>'
-   + '<a class="strip reveal" style="--d:'+d+'" href="'+href(f.p)+'"><span>'+esc(f.text)+'</span><span class="gm-go"><span>\u2726 '+esc(f.l)+'</span>'+ARR+'</span></a>';
+  return '<div class="menu__main"><div class="gm-pairs sol-cols">'+cols+'</div></div>';
 }
 var groupsOf = function(m){ return m.cols.filter(function(c){ return !c.card; }); };
 /* menus laid out as equal columns give the cards area 2.4 columns' worth of width; menus with a promo are flex and need nothing */
@@ -1398,7 +1349,7 @@ function brandSwitchInner(){
   var cur = brandOf(curPath);
   return '<div class="menu__main brsw2">'+Object.keys(BRAND).filter(function(k){ return k!=='cm'; }).map(function(k){
     var b = BRAND[k], here = k===cur;
-    return '<a class="brsw2__a'+(here?' is-current':'')+'" href="'+href(b.home)+'"'+(here?' aria-current="true"':'')+'><span>'+esc(b.name)+'</span>'+(here?CHECK:'')+'</a>';
+    return '<a class="brsw2__a'+(here?' is-current':'')+'" href="'+href(b.home)+'"'+(here?' aria-current="true"':'')+'><span class="brsw2__m">'+b.mark+'</span><span>'+esc(b.name)+'</span>'+(here?CHECK:'')+'</a>';
   }).join('')+'</div>';
 }
 function menuHTML(id){
@@ -1409,7 +1360,7 @@ function menuHTML(id){
     if(c.card) return promoHTML(c,d++);
     if(c.inCard) return '<div class="card reveal" style="--d:'+(d++)+'">'+groupHTML(c)+'</div>';
     return groupHTML(c,d++);
-  }).join('')+featsHTML(id)+'</div>'+(m.more ? '<div class="menu__more reveal" style="--d:'+d+'"><a class="btn btn--text btn--sm" href="'+href(m.more.p)+'"><span>'+esc(m.more.l)+'</span>'+ARR+'</a></div>' : '');
+  }).join('')+featsHTML(id)+'</div>';
   return '<div class="menu '+(m.brand==='cm'?'menu--end':'menu--sub')+(id==='solutions'?' menu--lg':'')+(id==='brandsw'?' menu--bsw':'')+'" id="menu-'+id+'" role="region" aria-label="'+esc(m.label)+'">'+inner+'</div>';
 }
 /* Active state: the top-level item (or sub-brand item) whose page, or whose menu's page, you are on.
@@ -1533,18 +1484,9 @@ function startedBody(t){
 /* on desktop the header's Get started button opens this dropdown; the modal below is for everywhere else (mobile, hero buttons) */
 function startedModalHTML(){ return modalHTML('started','How would you like to get started?',startedBody(),true); }
 function startedMenuHTML(){ return '<div class="menu menu--end menu--cta" id="menu-started" role="region" aria-label="Get started">'+startedBody(true)+'</div>'; }
-/* Brand pages (like Adobe's product pages) have one bar and none of the Commerce links: the Commerce logo takes you home, a breadcrumb chevron leads into the brand (just its logo mark), a divider, then the brand's own nav and buttons */
-var COMMERCE_LOGO = '<a class="logo" href="#/" aria-label="Commerce home"><img src="'+WORDMARK+'" alt="Commerce" width="163" height="24"></a>';
-function soloBarHTML(brand){
-  var b = BRAND[brand];
-  return '<div class="sub-bar sub-bar--solo"><nav class="bar bar--sub bar--solo" aria-label="'+esc(b.name)+'">'
-    +'<div class="sub-bar__id">'+COMMERCE_LOGO+'</div>'
-    +'<ul class="nav nav--sub">'+NAV[brand].map(function(n){ return navItemHTML(n,true); }).join('')+moreSlot('sub')+'</ul><div class="sub-bar__right">'+subRightHTML(brand)+'</div>'+mToggle('sub')+'</nav></div>';
-}
 function headerHTML(brand){
-  if(brand!=='cm') return '<div class="stack stack--solo">'+soloBarHTML(brand)+'</div>'+mobilePanelsHTML(brand)+startedModalHTML();
-  /* Commerce owns the global header on its own pages */
-  var logo = COMMERCE_LOGO;
+  /* Commerce owns the global header on every page; sub-brands only add the secondary bar */
+  var logo = '<a class="logo" href="#/" aria-label="Commerce home"><img src="'+WORDMARK+'" alt="Commerce" width="163" height="24"></a>';
   var nav = '<ul class="nav">'+NAV.cm.map(function(n){ return navItemHTML(n,false); }).join('')+moreSlot('cm')+'</ul>';
   return '<div class="stack'+(brand==='cm'?'':' has-sub')+'"><header class="commerce-bar"><nav class="bar" aria-label="Commerce">'+logo+'<div class="bar__right">'+nav+hdrRightHTML(brand)+'</div>'+mToggle('global')+menuHTML('solutions')+menuHTML('industries')+menuHTML('learning')+menuHTML('company')+moreMenuShell('cm')+startedMenuHTML()+'</nav></header>'+(brand==='cm'?'':subBarHTML(brand))+'</div>'+mobilePanelsHTML(brand)+startedModalHTML();
 }
@@ -1574,20 +1516,10 @@ function heroHome(brand){
   return '<div class="light">'+ann+'<section class="hero h-center"><div class="wrap">'+(h.eyebrow?'<span class="eyebrow">'+esc(h.eyebrow)+'</span>':'')+'<h1>'+esc(h.h1)+'</h1><p class="desc">'+esc(h.desc)+'</p>'+btns+VIS+'</div></section></div>';
 }
 var VIS = '<div class="visual" role="img" aria-label="Hero visual placeholder"></div>';
-/* breadcrumbs now live in the secondary bar under the navigation (see trailHTML), not in the page */
-function crumbsHTML(){ return ''; }
-/* secondary navigation: Home, the brand, the section, the page. The last item is the current page */
-function trailHTML(brand,page,path){
-  var items = [{l:'Home',p:'/'}];
-  if(brand!=='cm') items.push({l:BRAND[brand].name,p:BRAND[brand].home});
-  if(!(brand!=='cm' && path===BRAND[brand].home)){
-    if(page.parent) items.push({l:page.parent.label,p:page.parent.path});
-    items.push({l:page.label});
-  }
-  return '<nav class="trail" aria-label="Breadcrumb"><ol class="trail-in wrap">'+items.map(function(it,k){
-    var last = k===items.length-1;
-    return '<li>'+(k?'<span class="trail-sep" aria-hidden="true">'+SVG.chevR+'</span>':'')+(last?'<span aria-current="page">'+esc(it.l)+'</span>':'<a href="'+href(it.p)+'">'+esc(it.l)+'</a>')+'</li>';
-  }).join('')+'</ol></nav>';
+function crumbsHTML(brand,page){
+  var mid = page.parent ? '<a href="'+href(page.parent.path)+'">'+esc(page.parent.label)+'</a>'+SVG.chevR : '';
+  var start = brand==='cm' ? '<a href="#/">Home</a>' : '<a href="#/">Commerce</a>'+SVG.chevR+'<a href="'+href(BRAND[brand].home)+'">'+BRAND[brand].name+'</a>';
+  return '<nav class="crumbs" aria-label="Breadcrumb"><div class="crumbs-in">'+start+SVG.chevR+mid+'<span class="cur">'+esc(page.label)+'</span></div></nav>';
 }
 /* the eyebrow only appears on pages without breadcrumbs; everywhere else the breadcrumbs give context */
 function heroHTML(brand,label,type,crumbs,top){
@@ -1621,8 +1553,7 @@ function mGroupHTML(g){
 function mAccHTML(n){
   var m = MENU[n.m], f = m.footer;
   var body = m.cols.filter(function(c){ return !c.card; }).map(mGroupHTML).join('')
-    + (f ? '<a class="m-link m-ai" href="'+href(f.p)+'"><span>✦ '+esc(f.l)+'</span></a>' : '')
-    + (m.more ? '<a class="m-link m-ai" href="'+href(m.more.p)+'"><span>'+esc(m.more.l)+'</span></a>' : '');
+    + (f ? '<a class="m-link m-ai" href="'+href(f.p)+'"><span>✦ '+esc(f.l)+'</span></a>' : '');
   return '<div class="macc"><button class="macc__h" type="button" aria-expanded="false" aria-controls="macc-'+n.m+'"><span>'+esc(n.l)+'</span>'+CHEV+'</button><div class="macc__b" id="macc-'+n.m+'" hidden>'+body+'</div></div>';
 }
 function mNavHTML(list,label){
@@ -1669,9 +1600,9 @@ function fitMenu(panel){
     var trigger = document.querySelector('[data-menu="'+panel.id.replace('menu-','')+'"]'), bar = panel.offsetParent;
     if(trigger && bar) panel.style.setProperty('--left',Math.round(trigger.getBoundingClientRect().left - bar.getBoundingClientRect().left - 10)+'px');
   }
-  /* the brand switcher lines its rows' text up under the switcher's own text */
+  /* the brand switcher lines its marks up under the sub bar's own mark, so the names line up too */
   if(panel.id==='menu-brandsw'){
-    var lab = document.querySelector('.brsw3 > span'), bar2 = panel.offsetParent, row = panel.querySelector('.brsw2__a');
+    var lab = document.querySelector('.sub-bar__label svg'), bar2 = panel.offsetParent, row = panel.querySelector('.brsw2__a');
     if(lab && bar2 && row){
       var pcs = getComputedStyle(panel), rcs = getComputedStyle(row), mcs = getComputedStyle(panel.querySelector('.brsw2'));
       var inset = parseFloat(pcs.borderLeftWidth) + parseFloat(pcs.paddingLeft) + parseFloat(mcs.paddingLeft) + parseFloat(rcs.paddingLeft);
@@ -1723,7 +1654,7 @@ window.addEventListener('scroll',function(){
     var st = document.querySelector('.stack.has-sub'); if(!st) return;
     var y = Math.max(0, window.pageYOffset||0); lastY = y;
     st.classList.remove('up');
-    st.classList.toggle('sub-only', y>72 && !st.classList.contains('up'));
+    st.classList.toggle('sub-only', y>62 && !st.classList.contains('up'));
   });
 },{passive:true});
 function closeMenu(){ setMenu(null); }
@@ -1803,31 +1734,7 @@ function brandOf(path){ return path.indexOf('/bigcommerce')===0?'bc':path.indexO
 function norm(p){ p=(p||'/').split('?')[0]; if(p.charAt(0)!=='/') p='/'+p; return p.replace(/\/+$/,'')||'/'; }
 function readPath(){ var h=''; try{ h=location.hash; }catch(e){} return h.slice(1)||'/'; }
 /* second section: every page is two sections tall so scrolling can be judged */
-/* ---------- footer: the Commerce links that brand pages leave out of the header ---------- */
-function ftItems(menu,title){ var g = MENU[menu].cols.filter(function(c){ return c.title===title; })[0]; return g ? g.items : []; }
-function ftCol(title,items){
-  return '<div class="ft-col"><p class="ft-h">'+esc(title)+'</p><ul>'+items.map(function(it){ return '<li><a href="'+href(it.p)+'">'+esc(it.l)+'</a></li>'; }).join('')+'</ul></div>';
-}
-function footerHTML(){
-  var cols = [
-    ftCol('Solutions',[{l:'BigCommerce',p:BRAND.bc.home},{l:'Feedonomics',p:BRAND.fdx.home},{l:'AI Labs',p:'/ai-labs'}]),
-    ftCol('By role',ftItems('solutions','By role')),
-    ftCol('Industries',ftItems('industries','Industries')),
-    ftCol('Learn',ftItems('learning','Browse by Type')),
-    ftCol('Company',ftItems('company','Company').concat([{l:'Customers',p:'/customers'},{l:'Partners',p:'/partners'}],ftItems('company','Press'),[{l:'Contact sales',p:'/contact-sales'}])),
-    ftCol('Log in',[{l:'BigCommerce',p:CTA.bc.login},{l:'Feedonomics',p:CTA.fdx.login}])
-  ].join('');
-  return '<footer class="ft"><div class="wrap"><div class="ft-grid">'+cols+'</div><div class="ft-base"><a class="logo" href="#/" aria-label="Commerce home"><img src="'+WORDMARK+'" alt="Commerce" width="163" height="24"></a><p>\u00a9 2026 Commerce. All rights reserved.</p></div></div></footer>';
-}
-/* brand pages have no switcher, so the other brand is offered here, just above the footer */
-function crossHTML(brand){
-  if(brand==='cm') return '';
-  var others = Object.keys(BRAND).filter(function(k){ return k!=='cm' && k!==brand; });
-  return '<section class="part"><div class="wrap"><div class="part-in"><div class="part-t"><span class="eyebrow">Part of Commerce</span><p>'+esc(BRAND[brand].name)+' is one of the solutions from Commerce.</p></div><div class="part-l">'+others.map(function(k){
-    return '<a class="part-card" href="'+href(BRAND[k].home)+'"><span class="part-m">'+BRAND[k].mark+'</span><span class="part-x"><span class="part-n">'+esc(BRAND[k].name)+'</span><span class="part-d">'+esc(BRAND[k].tag)+'</span></span><span class="part-go" aria-hidden="true">'+ARR+'</span></a>';
-  }).join('')+'<a class="part-card" href="#/"><span class="part-x"><span class="part-n">All Commerce solutions</span><span class="part-d">See everything we offer</span></span><span class="part-go" aria-hidden="true">'+ARR+'</span></a></div></div></div></section>';
-}
-var MORE = '<section class="more"<div class="wrap"><span class="eyebrow">Section two</span><h2>More on this page</h2><p class="desc">Placeholder content to scroll through.</p><div class="more-grid"><div class="more-card"></div><div class="more-card"></div><div class="more-card"></div><div class="more-card"></div><div class="more-card"></div><div class="more-card"></div></div></div></section>';
+var MORE = '<section class="more"><div class="wrap"><span class="eyebrow">Section two</span><h2>More on this page</h2><p class="desc">Placeholder content to scroll through.</p><div class="more-grid"><div class="more-card"></div><div class="more-card"></div><div class="more-card"></div><div class="more-card"></div><div class="more-card"></div><div class="more-card"></div></div></div></section>';
 function route(path,keep){
   path = norm(path);
   /* sub-brands have no homepage: the brand root redirects to its product overview, which is the landing page */
@@ -1839,8 +1746,7 @@ function route(path,keep){
   else html = '<main class="pg">'+pageHTML(brand, page || {label:'Page not found',type:'center'}, brand!=='cm' && path===BRAND[brand].home)+'</main>';
   if(!(page && page.hub)) html = html.replace(/<\/main>$/, MORE+'</main>');
   document.body.dataset.sv = CFG.sv; document.body.dataset.nl = CFG.nl||'full'; document.body.dataset.bt = CFG.bt;
-  var trail = path==='/' ? '' : trailHTML(brand, page || {label:'Page not found'}, path);
-  app.innerHTML = headerHTML(brand)+trail+html+crossHTML(brand)+footerHTML();
+  app.innerHTML = headerHTML(brand)+html;
   /* external links (the product log in pages) open in a new tab */
   [].forEach.call(app.querySelectorAll('a[href^="http"]'),function(a){ a.target = '_blank'; a.rel = 'noopener noreferrer'; });
   /* the page behind the navigation matches the first section: black when it is dark, white when it is light */

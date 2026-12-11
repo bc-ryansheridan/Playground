@@ -840,8 +840,8 @@ body[data-sv] .menu .product__head:hover,body[data-sv] .menu .product__head:focu
 .sol-cols .gm-colx--card .gm-link:hover,.sol-cols .gm-colx--card .gm-link:focus-visible{background:#e4e7ec}
 .sol-cols .gm-colx:not(.gm-colx--card){padding:24px 12px 16px}
 /* Solutions and Get started links use the same hover as the other dropdowns: no pill; the label goes medium, slides 4px and shows an arrow, and the other links in the column fade */
-.gm-pairs .gm-link{transition:opacity var(--focus-return-time) var(--ease-soft) var(--focus-return-delay)}
-.gm-pairs .gm-link:hover,.gm-pairs .gm-link:focus-visible,.sol-cols .gm-colx--card .gm-link:hover,.sol-cols .gm-colx--card .gm-link:focus-visible{background:transparent;transition:opacity var(--focus-active-time) var(--ease) 0s}
+.gm-pairs .gm-link{transition:opacity var(--focus-return-time) var(--ease-soft) var(--focus-return-delay),color .35s var(--ease)}
+.gm-pairs .gm-link:hover,.gm-pairs .gm-link:focus-visible,.sol-cols .gm-colx--card .gm-link:hover,.sol-cols .gm-colx--card .gm-link:focus-visible{background:transparent;transition:opacity var(--focus-active-time) var(--ease) 0s,color .35s var(--ease)}
 .gm-pairs .gm-link{font-weight:var(--w-regular)}
 .gm-pairs .gm-lt{font-weight:inherit;display:inline-block;transition:transform .6s var(--ease-out),font-weight .3s var(--ease)}
 .gm-pairs .gm-lt::after{content:"\2192";display:inline-block;margin-left:.45em;opacity:0;filter:blur(2px);transform:translateX(-30%);transition:opacity .4s var(--ease-soft),filter .4s var(--ease-soft),transform .6s var(--ease-out)}
@@ -860,6 +860,19 @@ body[data-sv] .menu .product__head:hover,body[data-sv] .menu .product__head:focu
 .brsw2__a:hover>span:nth-child(2),.brsw2__a:focus-visible>span:nth-child(2){font-weight:var(--w-medium);transform:translateX(4px)}
 .brsw2__a:hover>span:nth-child(2)::after,.brsw2__a:focus-visible>span:nth-child(2)::after{opacity:.45;filter:blur(0);transform:none}
 .brsw2__a.is-current>span:nth-child(2)::after{display:none}
+/* Dropdown labels (group titles, product names) a step above the links: 16px against 14px */
+.menu .group__title,.menu .product__name,.feat__t,.gm-pairs .gm-brand{font-size:var(--type-m);line-height:var(--lh-m);font-weight:var(--w-medium)}
+/* Promo cards get an icon on top like the feature cards: icon at the top, negative space, then the text */
+.menu .promo{justify-content:space-between;gap:28px}
+/* Solutions brand cards are feature cards: mark on top, name and description at the bottom, the whole card is the link */
+.sol-cols{align-items:stretch}
+.sol-cols>.feat{padding:24px;min-height:232px}
+/* a little more room after the Overview column in the Feedonomics menus */
+#menu-fdx-products .menu__cols>.group:first-child,#menu-fdx-integrations .menu__cols>.group:first-child{margin-right:16px}
+/* Dropdown links rest in the secondary text color and go to primary (black) on hover */
+.menu .link,.gm-link,.brsw2__a:not(.is-current){color:var(--t2)}
+.brsw2__a{transition:background-color .2s var(--ease),color .35s var(--ease)}
+.menu .link:hover,.menu .link:focus-visible,.gm-link:hover,.gm-link:focus-visible,.brsw2__a:hover,.brsw2__a:focus-visible{color:var(--text)}
 </style>
 </head>
 <body>
@@ -892,8 +905,8 @@ var slug = function(s){return s.toLowerCase().replace(/&/g,'and').replace(/™/g
 var CFG = {sv:'black',bt:1,sl:true,nl:'full',feats:true,start:''};
 var curPath = '/';
 var BRAND = {
-  bc:{name:'BigCommerce',tag:'Ecommerce platform for B2C and B2B',base:'/bigcommerce',home:'/bigcommerce/product-overview',logo:SVG.bcLogo,mark:SVG.bcMark,cls:'dark'},
-  fdx:{name:'Feedonomics',tag:'Product feed management',base:'/feedonomics',home:'/feedonomics/product-overview',logo:SVG.fdxLogo,mark:SVG.fdxMark,cls:'dark'},
+  bc:{name:'BigCommerce',tag:'Ecommerce platform for B2C and B2B',blurb:'Open SaaS ecommerce platform for B2C and B2B brands.',base:'/bigcommerce',home:'/bigcommerce/product-overview',logo:SVG.bcLogo,mark:SVG.bcMark,cls:'dark'},
+  fdx:{name:'Feedonomics',tag:'Product feed management',blurb:'Full-service product feed management for ads, marketplaces, and agentic commerce.',base:'/feedonomics',home:'/feedonomics/product-overview',logo:SVG.fdxLogo,mark:SVG.fdxMark,cls:'dark'},
   cm:{name:'Commerce',base:'',logo:SVG.commerceLogo,cls:'light'}
 };
 var PAGES = {};
@@ -948,11 +961,11 @@ var MENU = {
  'fdx-products':{brand:'fdx',label:'Product Features',gap:28,cols:[
   {title:'Overview',items:LB('fdx',['Product Overview','How It Works'])},
   {title:'Products',n:2,items:LB('fdx',['Advertising',{l:'AI Data Enrichment',ai:true},'Marketplaces',{l:'Agentic Commerce',ai:true},'Order Orchestration','Ecommerce Platform Sync'])},
-  {card:true,kicker:'Feedonomics Surface',headline:'Install on BigCommerce. Free and ready in minutes.',links:[L('fdx','Explore Surface')]}]},
+  {card:true,icon:'box',kicker:'Feedonomics Surface',headline:'Install on BigCommerce. Free and ready in minutes.',links:[L('fdx','Explore Surface')]}]},
  'fdx-integrations':{brand:'fdx',label:'Integrations',gap:28,cols:[
   {title:'Overview',items:LB('fdx',['Supported Channels','Supported Platforms',{l:'View all integrations',cta:true}])},
   {title:'Supported Platforms',n:2,items:LB('fdx',['Shopify','BigCommerce','Oracle NetSuite','Oracle Commerce','Salesforce Commerce Cloud','Adobe Commerce / Magento','WooCommerce','Custom'])},
-  {card:true,kicker:'Integrations',headline:'Your stack, upgraded. Connect the dots so your systems move like one engine.',links:[L('fdx','Get my plan')]}]},
+  {card:true,icon:'plug',kicker:'Integrations',headline:'Your stack, upgraded. Connect the dots so your systems move like one engine.',links:[L('fdx','Get my plan')]}]},
  'fdx-resources':{brand:'fdx',label:'Resources',gap:48,cols:[
   {title:'Learn',items:LB('fdx',['Feed Management Guides','Case Studies','Webinars'])},
   {title:'Get Help',items:LB('fdx',['FeedSupport™','Help Center']).concat([COMMUNITY.fdx],LB('fdx',['Contact']))},
@@ -1315,7 +1328,7 @@ function productHTML(g){
   return '<div class="product"><a class="product__head" href="'+href(g.head.p)+'">'+brandTile(k)+'<span class="product__text"><span class="product__name">'+esc(g.head.l)+'</span><span class="product__tag">'+esc(BRAND[k].tag)+'</span></span><span class="product__go" aria-hidden="true">'+ARR+'</span></a><ul class="tree">'+g.items.map(linkHTML).join('')+'</ul></div>';
 }
 function promoHTML(c,d){
-  return '<div class="promo reveal" style="--d:'+d+'"><span class="promo__eyebrow">'+esc(c.kicker)+'</span><p class="promo__text">'+esc(c.headline)+'</p>'+c.links.map(function(k){ return '<a class="btn btn--text btn--sm" href="'+href(k.p)+'" data-in-card><span>'+esc(k.l)+'</span>'+ARR+'</a>'; }).join('')+'</div>';
+  return '<a class="promo feat reveal" style="--d:'+d+'" href="'+href(c.links[0].p)+'"><span class="feat__top"><svg class="feat__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FICON[c.icon]+'</svg><span class="feat__go" aria-hidden="true">'+ARR+'</span></span><span class="feat__b"><span class="feat__t">'+esc(c.kicker)+'</span><span class="feat__d">'+esc(c.headline)+'</span></span></a>';
 }
 /* Solutions: one column per brand, built like the Get started panel (brand, tagline, then plain links), with an Explore [brand] link first. By role is a column of the same kind.
    Columns come from the menu data, so a new brand or group adds a column. */
@@ -1327,7 +1340,7 @@ function solutionsInner(m){
   var head = function(name,tag,k){ return '<div class="gm-head"><div class="gm-brand">'+(k?'<span class="gm-mk">'+BRAND[k].mark+'</span>':'')+'<span>'+esc(name)+'</span></div>'+(tag?'<p class="gm-tag">'+esc(tag)+'</p>':'')+'</div>'; };
   var cols = prods.map(function(g){
     var k = g.head.k;
-    return '<div class="gm-colx gm-colx--card reveal" style="--d:'+(d++)+'">'+head(g.head.l,BRAND[k].tag,k)+[{l:'Overview',p:g.head.p,ov:true}].concat(g.items).map(solLink).join('')+'</div>';
+    return '<a class="feat reveal" style="--d:'+(d++)+'" href="'+href(g.head.p)+'"><span class="feat__top"><span class="feat__i feat__i--mark" aria-hidden="true">'+BRAND[k].mark+'</span><span class="feat__go" aria-hidden="true">'+ARR+'</span></span><span class="feat__b"><span class="feat__t">'+esc(BRAND[k].name)+'</span><span class="feat__d">'+esc(BRAND[k].blurb)+'</span></span></a>';
   }).concat(caps.map(function(g){
     return '<div class="gm-colx reveal" style="--d:'+(d++)+'">'+head(g.title,g.desc,null)+g.items.map(solLink).join('')+'</div>';
   })).join('');
