@@ -109,7 +109,7 @@ function PlanColumn({ plan, annual }: { plan: Plan; annual: boolean }) {
 function PricingCards({ colorway }: { colorway: Colorway }) {
   const [annual, setAnnual] = useState(true)
   const [open, setOpen] = useState(false)
-  const [layout, setLayout] = useState<'cards' | 'table'>('cards')
+  const [layout, setLayout] = useState<'cards' | 'table'>('table')
   const panelId = `${useId()}-panel`
   const saving = bestSaving(PLANS)
 
