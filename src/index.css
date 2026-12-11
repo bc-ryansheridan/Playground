@@ -211,10 +211,6 @@ a {
   padding: 56px var(--pad-x) 96px;
 }
 
-.home .container {
-  max-width: 880px;
-}
-
 .home-top {
   display: flex;
   align-items: center;
@@ -397,4 +393,371 @@ a {
   .home-note {
     display: none;
   }
+}
+
+/* Global nav */
+.sn {
+  position: relative;
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+}
+
+.sn-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: calc(var(--container) + var(--pad-x) * 2);
+  margin-inline: auto;
+  padding: 20px var(--pad-x);
+}
+
+.sn-logo {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sn-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.sn-btn:hover {
+  background: var(--surface);
+}
+
+.sn-icon,
+.sn-icon::before,
+.sn-icon::after {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: var(--fg);
+  border-radius: 1px;
+}
+
+.sn-icon {
+  position: relative;
+  background: transparent;
+}
+
+.sn-icon::before,
+.sn-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.sn-icon::before {
+  top: -3.5px;
+}
+
+.sn-icon::after {
+  top: 3.5px;
+}
+
+.sn-icon,
+.sn-icon::before,
+.sn-icon::after {
+  transition: transform 0.2s, top 0.2s, background 0.2s;
+}
+
+.sn-btn[aria-expanded='true'] .sn-icon {
+  background: transparent;
+}
+
+.sn-btn[aria-expanded='true'] .sn-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.sn-btn[aria-expanded='true'] .sn-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.sn-menu {
+  position: absolute;
+  top: 68px;
+  right: var(--pad-x);
+  width: 320px;
+  max-height: calc(100vh - 84px);
+  overflow-y: auto;
+  padding: 20px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.sn-label {
+  margin: 0 0 8px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sn-menu a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+.sn-menu a:hover,
+.sn-menu a[aria-current='page'] {
+  background: var(--surface);
+}
+
+.sn-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.sn-menu a:hover .sn-tile,
+.sn-menu a[aria-current='page'] .sn-tile {
+  background: var(--bg);
+}
+
+.sn-name,
+.sn-sub {
+  display: block;
+}
+
+.sn-name {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.sn-sub {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* On prototype pages: just a small button, bottom right, clear of their own top bars */
+.sn-float {
+  border-bottom: 0;
+}
+
+.sn-float .sn-bar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sn-float .sn-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+.sn-float .sn-menu {
+  position: fixed;
+  top: auto;
+  right: 16px;
+  bottom: 64px;
+  max-height: calc(100vh - 88px);
+}
+
+.cat-blurb {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .sn-menu {
+    left: var(--pad-x);
+    width: auto;
+  }
+
+  .sn-float .sn-menu {
+    left: 16px;
+  }
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 64px;
+  min-height: 280px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--surface);
+  transition: background 0.15s;
+}
+
+.home-card:hover {
+  background: #eeeeee;
+}
+
+.home-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.home-card-title {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.home-card-go {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.home-card-blurb {
+  max-width: 28ch;
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .home-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .home-card {
+    min-height: 200px;
+  }
+}
+
+/* parent pages: same cards, one per row */
+.home-cards-rows {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.home-cards-rows .home-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 24px;
+  min-height: 0;
+  padding: 24px 28px;
+}
+
+.home-cards-rows .home-card-top {
+  display: contents;
+}
+
+.home-cards-rows .home-card-title {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.home-cards-rows .home-card-blurb {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: none;
+}
+
+.home-cards-rows .home-card-go {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.crumbs {
+  padding: 12px var(--pad-x);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.crumbs-in {
+  display: flex;
+  gap: 8px;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.crumbs + .home {
+  padding-top: 96px;
+}
+
+.crumbs a:hover {
+  color: var(--fg);
+}
+
+.crumbs [aria-current='page'] {
+  color: var(--fg);
+}
+
+/* Prototype switchers (pricing, footer): one look, dark, top right.
+   From the right edge: menu button, then the footer's theme toggle, then the switcher. */
+body .pc-switch,
+body .fp-switch {
+  top: 12px;
+  bottom: auto;
+  left: auto;
+  right: 60px;
+  transform: none;
+  max-width: calc(100vw - 76px);
+  overflow-x: auto;
+  border-radius: 24px;
+}
+
+body .pc-switch a,
+body .fp-switch a,
+body .pc-picks button {
+  border-radius: 20px;
+}
+
+body .fp-theme {
+  right: 60px;
+}
+
+body:has(.fp-theme) .fp-switch {
+  right: 152px;
+  max-width: calc(100vw - 168px);
+}
+
+body:has(.pc-switch, .fp-switch) .sn-float .sn-bar {
+  top: 12px;
+  bottom: auto;
+}
+
+body:has(.pc-switch, .fp-switch) .sn-float .sn-btn {
+  width: 36px;
+  height: 36px;
+}
+
+body:has(.pc-switch, .fp-switch) .sn-float .sn-menu {
+  top: 56px;
+  bottom: auto;
 }

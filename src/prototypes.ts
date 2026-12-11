@@ -18,7 +18,7 @@ const nav = (n: string, to: string): Prototype => ({ name: `Navigation ${n}`, to
 export const GROUPS: Group[] = [
   {
     id: 'pricing',
-    title: 'Pricing',
+    title: 'Pricing Cards',
     blurb: 'BigCommerce plan cards, same content, cleaned up.',
     latest: [
       { name: 'Pricing 1', to: '/prototypes/pricing-1', note: 'Ledger, all white, black frame' },
@@ -56,11 +56,5 @@ export const GROUPS: Group[] = [
       nav('2', '/prototypes/consolidated-navigation-2'),
       nav('1', '/prototypes/consolidated-navigation-1'),
     ],
-  },
-  {
-    id: 'basics',
-    title: 'Basics',
-    blurb: 'Small building blocks.',
-    latest: [{ name: 'Button', to: '/button', note: 'Click it to test' }],
   },
 ]

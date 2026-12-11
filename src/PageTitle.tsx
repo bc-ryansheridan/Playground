@@ -7,6 +7,7 @@ const AREAS: [prefix: string, title: string][] = [
   ['/prototypes/consolidated-navigation', 'Navigation'],
   ['/prototypes/footer', 'Footer'],
   ['/prototypes/pricing', 'Pricing'],
+  ['/prototypes/navigation', 'Navigation'],
   ['/button', 'Button'],
 ]
 

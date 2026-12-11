@@ -2,7 +2,9 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import ButtonPage from './pages/ButtonPage'
 import ConsolidatedNavigation from './components/ConsolidatedNavigation/ConsolidatedNavigation'
+import CategoryPage from './pages/CategoryPage'
 import Home from './pages/Home'
+import SiteNav from './components/SiteNav'
 import SubBrandNavigation from './components/SubBrandNavigation/SubBrandNavigation'
 import SubBrandNavigation7 from './components/SubBrandNavigation7/SubBrandNavigation7'
 import SubBrandNavigation8A from './components/SubBrandNavigation8A/SubBrandNavigation8A'
@@ -16,10 +18,13 @@ import PricingCards from './components/PricingCards/PricingCards'
 
 function App() {
   return (
+    <>
+    <SiteNav />
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="button" element={<ButtonPage />} />
+        <Route path="prototypes/:id" element={<CategoryPage />} />
       </Route>
       <Route path="prototypes/sub-brand-navigation" element={<SubBrandNavigation />} />
       <Route path="prototypes/sub-brand-navigation/*" element={<Navigate to="/prototypes/sub-brand-navigation" replace />} />
@@ -67,6 +72,7 @@ function App() {
         element={<ConsolidatedNavigation version={5} />}
       />
     </Routes>
+    </>
   )
 }
 
