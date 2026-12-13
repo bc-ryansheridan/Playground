@@ -89,6 +89,7 @@
   /* COLORWAY: featured column, badge and switch */
   --feat-bg: var(--soft);
   --feat-edge: var(--ink);
+  --feat-line: var(--feat-edge); /* the featured frame itself; the label above it keeps the full --feat-edge */
   --badge-bg: var(--ink);
   --edge-fg: var(--paper); /* text on the featured label, which is filled with --feat-edge */
   --badge-fg: var(--paper);
@@ -121,6 +122,7 @@
 .pc[data-color='1'] {
   --feat-bg: var(--card);
   --feat-edge: var(--color-border-brand);
+  --feat-line: color-mix(in srgb, var(--feat-edge) 70%, var(--color-white));
   --edge-fg: var(--color-white);
   --badge-bg: var(--color-blue-600);
   --badge-fg: var(--color-white);
@@ -135,6 +137,7 @@
 .pc[data-color='3'] {
   --feat-bg: color-mix(in srgb, var(--color-mist) 30%, var(--color-white));
   --feat-edge: var(--color-border-brand);
+  --feat-line: color-mix(in srgb, var(--feat-edge) 70%, var(--color-white));
   --edge-fg: var(--color-white);
   --badge-bg: var(--color-blue-600);
   --badge-fg: var(--color-white);
@@ -290,10 +293,6 @@
 .pc-off {
   animation: pc-in 0.5s var(--ease) backwards;
 }
-.pc-note s {
-  margin-right: 2px;
-  color: var(--was, var(--text3));
-}
 
 /* ---------- billing switch ---------- */
 .pc-tg {
@@ -356,10 +355,18 @@
 }
 .pc-box {
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--card);
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+/* a touch more shadow on hover, per card and on the compare box (separate cards only) */
+.pc-card:hover,
+.pc-box:hover {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--color-black-shadow) 6%, transparent),
+    0 16px 32px -12px color-mix(in srgb, var(--color-black-shadow) 22%, transparent);
 }
 .pc-grid {
   display: grid;
@@ -375,9 +382,10 @@
   padding: 44px 20px 24px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--card);
   box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
   color: var(--text);
 }
 .pc-card[data-badge] {
@@ -407,7 +415,16 @@
 }
 /* Frame: the whole column is outlined, label hangs from the top */
 .pc .pc-card[data-badge] {
-  border-color: var(--feat-edge);
+  border-color: var(--feat-line);
+}
+/* separate cards: no surface tint on the compare bar hover (the box shadow still deepens) */
+.pc[data-layout='cards'] .pc-cmp:hover {
+  box-shadow: none;
+}
+/* separate cards: 2px featured border, padding trimmed by 1px so text still lines up with the other cards */
+.pc[data-layout='cards'] .pc-card[data-badge] {
+  border-width: 2px;
+  padding: 43px 19px 23px;
 }
 .pc .pc-pop {
   top: 0;
@@ -459,12 +476,39 @@
   line-height: var(--text-xs--line-height);
   text-wrap: balance;
 }
-/* Discount badge: its own row above the amount. The row is always reserved so prices line up across plans and nothing jumps when billing toggles. */
-.pc-offrow {
+/* Price block: amount with the struck monthly price and "per month" beside it, then a row of chips (billing and discount) underneath. The chips row is always reserved so prices and buttons line up across plans. */
+.pc-line {
   display: flex;
-  align-items: center;
-  height: 24px;
-  margin-bottom: 12px;
+  align-items: flex-end;
+  gap: 8px;
+}
+.pc-side {
+  margin: 6px 0 0;
+  color: var(--text3);
+  font-size: var(--text-byline-sm);
+  line-height: var(--text-byline-sm--line-height);
+}
+.pc-side s {
+  color: var(--was, var(--text3));
+}
+.pc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 24px;
+  margin-top: 12px;
+}
+.pc-chip {
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  background: var(--color-gray-200);
+  color: var(--text);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  line-height: var(--text-eyebrow--line-height);
+  white-space: nowrap;
+  animation: pc-in 0.5s var(--ease) backwards;
 }
 @keyframes pc-in {
   from {
@@ -667,6 +711,9 @@
   .pc-card[data-badge] {
     order: -1;
   }
+  .pc[data-layout='cards'] .pc-card[data-badge] {
+    padding: 35px 19px 7px;
+  }
   .pc-desc {
     padding-top: 4px;
     font-size: var(--text-xs);
@@ -675,9 +722,8 @@
   .pc-price {
     padding: 14px 0 16px;
   }
-  .pc-offrow {
-    height: 22px;
-    margin-bottom: 8px;
+  .pc-chips {
+    margin-top: 8px;
   }
   .pc-amt {
     font-size: var(--text-3xl);
@@ -806,11 +852,11 @@
 }
 .pc[data-layout='table'] .pc-stage {
   position: relative;
+  box-shadow: var(--shadow);
   gap: 0;
   overflow: hidden;
   border-radius: 12px;
   background: var(--card);
-  box-shadow: var(--shadow);
 }
 /* the outer 1px edge is drawn on top, so the featured frame can sit on the same pixel instead of beside it */
 .pc[data-layout='table'] .pc-stage::after {
@@ -843,13 +889,13 @@
 .pc[data-layout='table'] .pc-card:first-child {
   border-left: 0;
 }
-/* featured frame: one 1px line on every side. It replaces the dividers it touches (left, top, bottom and the edge of the box), it never sits next to them. */
+/* featured frame: one 2px line on every side. It replaces the dividers it touches (left, top, bottom and the edge of the box), it never sits next to them. */
 .pc[data-layout='table'] .pc-card[data-badge] {
   z-index: 2;
   margin-bottom: -1px;
   border-left: 0;
   border-top: 0;
-  box-shadow: inset 0 0 0 1px var(--feat-edge);
+  box-shadow: inset 0 0 0 2px var(--feat-line);
 }
 .pc[data-layout='table'] .pc-card[data-badge] + .pc-card {
   border-left: 0;

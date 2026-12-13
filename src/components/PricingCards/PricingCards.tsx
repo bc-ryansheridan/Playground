@@ -41,18 +41,33 @@ function Check() {
 function Price({ plan, annual }: { plan: Plan; annual: boolean }) {
   const showAnnual = Boolean(plan.annual) && annual
   const amount = plan.custom ?? (showAnnual ? plan.annual : plan.monthly)
-  const note = plan.note ?? (showAnnual ? COPY.annualNote : COPY.monthlyNote)
   const pct = savingPct(plan)
   const sale = showAnnual && pct > 0
   return (
     <div className="pc-price">
-      <div className="pc-offrow">{sale && <span className="pc-off">{pct}% off</span>}</div>
-      <p key={`${annual}`} className="pc-amt" data-custom={plan.custom ? '' : undefined}>
-        {amount}
+      <div className="pc-line">
+        <p key={`${annual}`} className="pc-amt" data-custom={plan.custom ? '' : undefined}>
+          {amount}
+        </p>
+      </div>
+      <p className="pc-side">
+        {plan.custom ? (
+          plan.note
+        ) : (
+          <>
+            {showAnnual && <s>{plan.monthly}</s>} <span>{COPY.monthlyNote}</span>
+          </>
+        )}
       </p>
-      <p className="pc-note">
-        {showAnnual && <s>{plan.monthly}</s>} {note}
-      </p>
+      {/* the chips row is always reserved, so nothing jumps when billing toggles and every card's button stays level */}
+      <div className="pc-chips">
+        {!plan.custom && showAnnual && (
+          <>
+            <span className="pc-chip">{COPY.billedChip}</span>
+            {sale && <span className="pc-off">{pct}% off</span>}
+          </>
+        )}
+      </div>
     </div>
   )
 }

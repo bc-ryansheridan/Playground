@@ -70,7 +70,7 @@ export const PLANS: Plan[] = [
       'Dedicated Customer Success Manager',
       '24/7 live phone and chat, with priority support included',
     ],
-    cta: 'Request a demo',
+    cta: 'Get a demo',
     details: [
       'Our most feature-rich plan includes powerful B2B capabilities, personalized payment rates, industry-leading omnichannel tools, API support, express routing, professional services, and more.',
       'Connect with an [Account Manager](https://www.bigcommerce.com/contact/) about a custom plan that drives your business forward.',
@@ -82,7 +82,7 @@ export const COPY = {
   monthlyLabel: 'Pay Monthly',
   annualLabel: 'Pay Annually',
   monthlyNote: 'per month',
-  annualNote: 'per month, billed annually',
+  billedChip: 'Billed annually',
   compare: 'Compare plans',
   promo: '*Promotional price applies to new customers only. Annual plan must be purchased by Dec 31, 2026 to qualify for discount.',
   gmv: 'Annual online sales are calculated on a trailing 12-month basis using BigCommerce’s GMV (gross order value minus 10%). You can find more information on GMV calculations and details in our [2026 plan and pricing updates](https://www.bigcommerce.com/).',
