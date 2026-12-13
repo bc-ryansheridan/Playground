@@ -2,12 +2,9 @@ import commerceLogo from './logos/commerceLogo.svg?raw'
 import bcLogo from './logos/bcLogo.svg?raw'
 import fdxLogo from './logos/fdxLogo.svg?raw'
 import {
-  BC_HOME_GROUPS,
-  COMPANY_LINKS,
   COOKIE,
   COPYRIGHT,
   CTA,
-  FDX_HOME_GROUPS,
   HEADLINE,
   LEGAL,
   SITE_LABEL,
@@ -56,25 +53,28 @@ const legalLinks = () =>
 /* ---------- Prototype 3: organised by topic, not by brand ---------- */
 function ft(site: Site, boxed = false) {
   // One row of topics under the Commerce statement; brands only show up in link names.
-  const bc = (h: string) => BC_HOME_GROUPS.find((g) => g.h === h)!.links
-  const fdx = (h: string) => FDX_HOME_GROUPS.find((g) => g.h === h)!.links.filter((l) => l !== 'Product Overview')
+  // Every column follows the same order of content types: overview, product, extend, pricing, get started
   const topics: { h: string; links: string[]; sub?: { h: string; links: string[] }[] }[] = [
-    { h: 'Company', links: COMPANY_LINKS.map((l) => (l === 'Contact Us' ? 'Contact Commerce' : l)) },
-    { h: 'Build', links: bc('Product').flatMap((l) => (l === 'Features' ? [l, 'BigCommerce Pricing'] : [l])) },
-    { h: 'Solutions', links: ['BigCommerce Overview', 'Feedonomics Overview', ...bc('Solutions')] },
-    { h: 'Get found', links: [...fdx('Product'), ...fdx('Capabilities')].flatMap((l, i) => (i === 1 ? [l, 'Feedonomics Pricing'] : [l])) },
+    { h: 'Company', links: ['About Us', 'Leaders', 'Careers', 'Press', 'Investor Relations', 'Platform Trust Center', 'Contact Commerce'] },
+    {
+      h: 'Build',
+      links: ['BigCommerce Overview', 'Features', 'Apps & Integrations', 'Themes', 'Services', 'BigCommerce Pricing', 'Enterprise Pricing', 'Request a Demo'],
+    },
+    {
+      h: 'Solutions',
+      links: ['Multi-Storefront', 'Headless Commerce', 'B2B', 'Enterprise', 'Brands and Retailers', 'Ecommerce Channels and Tech', 'System Integrators'],
+    },
+    {
+      h: 'Get found',
+      links: ['Feedonomics Overview', 'How It Works', 'Channel Integrations', 'Marketplaces', 'Advertising', 'Agentic Commerce', 'Full Service', 'Feedonomics Pricing'],
+    },
     {
       h: 'Resources',
-      links: bc('Resources'),
-      sub: [
-        { h: 'BigCommerce', links: [...bc('Help center'), 'Log in to BigCommerce'] },
-        { h: 'Feedonomics', links: fdx('Support').filter((l) => l !== 'Contact Us').map((l) => (l === 'Login' ? 'Log in to Feedonomics' : l)) },
-      ],
+      links: ['Case Studies', 'Store Examples', 'Ecommerce Blog', 'Guides & White Papers', 'Free Tools', 'Find a Partner', 'Become a Partner'],
     },
   ]
-  const supBC = bc('Help center').concat('Log in to BigCommerce')
-  const supFDX = fdx('Support').filter((l) => l !== 'Contact Us').map((l) => (l === 'Login' ? 'Log in to Feedonomics' : l))
-  topics[4].sub = undefined
+  const supBC = ['Log in', 'Knowledge Base', 'BigCommerce Community', 'Developer Center', 'API Documentation', 'Contact Tech Support']
+  const supFDX = ['Log in', 'FeedSupport™', 'FAQs']
   const supportRow =
     `<div class="ft-support"><h3>Support</h3><div class="ft-sg f3-col"><h4 class="ft-sub">BigCommerce</h4><ul>${links({ h: '', links: supBC })}</ul></div><div class="ft-sg f3-col"><h4 class="ft-sub">Feedonomics</h4><ul>${links({ h: '', links: supFDX })}</ul></div></div>`
   return `<footer class="ft${boxed ? ' ft-boxed' : ''}"><div class="wrap">${boxed ? '<div class="ft-card">' : ''}
@@ -185,7 +185,7 @@ const TOPIC_CSS = `
 const BOXED_CSS = `
 /* Same layout, everything inside one container */
 .ft-boxed{padding:96px 24px}
-.ft-boxed .wrap{padding:0}
+.ft-boxed .wrap{width:min(1252px,100%);padding:0}
 .ft-card{background:#12161d;border-radius:12px;padding:72px 56px 0}
 .ft-boxed .ft-support{padding-bottom:72px}
 .ft-boxed .ft-grid{padding-bottom:72px}
@@ -238,7 +238,7 @@ ${L} .inv svg{filter:none}
 ${L} .f1::before,${L} .f1::after,${L} .f2::before,${L} .f2::after,${L} .f3::before,${L} .f3::after,${L} .ft::before,${L} .ft::after{display:none}
 ${L} .f1{background:#f2f4f7}
 ${L} .ft-boxed{background:#f2f4f7 linear-gradient(180deg,rgba(243,254,162,0) 0%,rgba(243,254,162,0) 58%,rgba(243,254,162,.3) 80%,rgba(234,59,167,.07) 100%)}
-${L} .ft-card{background:#fff;box-shadow:0 0 0 1px rgba(22,28,38,.08)}
+${L} .ft-card{background:#f9fbff;box-shadow:0 0 0 1px rgba(40,70,140,.12)}
 `
 
 const NOTES: Record<Variant, { title: string; bullets: string[] }> = {
