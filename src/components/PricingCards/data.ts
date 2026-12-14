@@ -64,7 +64,7 @@ export const PLANS: Plan[] = [
     name: 'Performance',
     description: 'Enterprise operations that need custom integrations, SLAs, and strategic support.',
     custom: 'Custom pricing',
-    note: 'starting at $1,499 per month, billed annually',
+    note: 'starting at $1,499 per month',
     features: [
       'Custom payment terms that fit your volume',
       'Dedicated Customer Success Manager',

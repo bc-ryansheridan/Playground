@@ -8,7 +8,7 @@ export type Colorway = 1 | 2 | 3
 
 const OPTIONS: { v: Colorway; label: string; to: string }[] = [
   { v: 2, label: 'Black', to: '/prototypes/pricing-1' },
-  { v: 1, label: 'Outline', to: '/prototypes/pricing-2' },
+  { v: 1, label: 'Blue', to: '/prototypes/pricing-2' },
   { v: 3, label: 'Tint', to: '/prototypes/pricing-3' },
 ]
 
@@ -61,12 +61,8 @@ function Price({ plan, annual }: { plan: Plan; annual: boolean }) {
       </p>
       {/* the chips row is always reserved, so nothing jumps when billing toggles and every card's button stays level */}
       <div className="pc-chips">
-        {!plan.custom && showAnnual && (
-          <>
-            <span className="pc-chip">{COPY.billedChip}</span>
-            {sale && <span className="pc-off">{pct}% off</span>}
-          </>
-        )}
+        {(plan.custom || showAnnual) && <span className="pc-chip">{COPY.billedChip}</span>}
+        {sale && <span className="pc-off">{pct}% off</span>}
       </div>
     </div>
   )
