@@ -704,12 +704,9 @@
   .pc-panel section:first-child {
     border-top: 0;
   }
-  /* phone: everything stays visible, just tighter, with the featured plan first */
+  /* phone: everything stays visible, just tighter, same card order as desktop */
   .pc-card {
     padding: 40px 24px 12px;
-  }
-  .pc-card[data-badge] {
-    order: -1;
   }
   .pc[data-layout='cards'] .pc-card[data-badge] {
     padding: 39px 23px 11px;
@@ -725,10 +722,29 @@
   .pc-chips {
     margin-top: 8px;
   }
+  /* phone: 15px is the smallest text anywhere, badges included. The small sizes are raised for everything inside the component. */
+  .pc-inner {
+    --text-xs: var(--text-sm);
+    --text-xs--line-height: var(--text-sm--line-height);
+    --text-eyebrow: var(--text-sm);
+    --text-eyebrow--line-height: 1.25rem;
+    --text-byline-sm: var(--text-sm);
+    --text-byline-sm--line-height: var(--text-sm--line-height);
+  }
+  /* the billing labels inherit their size through the button reset, so set it explicitly */
+  .pc-tg .tg-lbl {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .pc-side,
+  .pc-foot {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
   .pc-amt {
-    font-size: var(--text-3xl);
-    line-height: var(--text-3xl--line-height);
-    min-height: var(--text-3xl--line-height);
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl--line-height);
+    min-height: var(--text-4xl--line-height);
   }
   .pc-box {
     display: none;
@@ -917,6 +933,10 @@
     border-top: 0;
   }
   .pc[data-layout='table'] .pc-card:first-child {
+    border-top: 0;
+  }
+  /* the featured frame is the divider below it too */
+  .pc[data-layout='table'] .pc-card[data-badge] + .pc-card {
     border-top: 0;
   }
 }
