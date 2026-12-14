@@ -186,12 +186,12 @@ const TOPIC_CSS = `
 
 const BOXED_CSS = `
 /* Same layout, everything inside one container */
-.ft-boxed{padding:96px 24px 84px}
+.ft-boxed{padding:96px 24px 64px}
 .ft-boxed .wrap{width:min(1252px,100%);padding:0}
 .ft-card{background:#12161d;border-radius:12px;padding:72px 56px 0}
 .ft-boxed .ft-support{padding-bottom:72px}
 .ft-boxed .ft-grid{padding-bottom:72px}
-.ft-boxed .ft-support{border-bottom:1px solid var(--line);margin-bottom:48px}
+.ft-boxed .ft-support{border-bottom:0;margin-bottom:0}
 .ft-boxed .ft-id{padding:0 0 56px}
 .ft-boxed .ft-legalrow{border-top:0;padding:64px 56px 0}
 @media(max-width:900px){.ft-boxed .ft-legalrow{padding:48px 28px 0}}
