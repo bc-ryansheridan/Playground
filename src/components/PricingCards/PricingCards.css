@@ -379,7 +379,7 @@
   display: grid;
   grid-template-rows: subgrid;
   row-gap: 0;
-  padding: 44px 20px 24px;
+  padding: 48px 24px 28px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -424,7 +424,7 @@
 /* separate cards: 2px featured border, padding trimmed by 1px so text still lines up with the other cards */
 .pc[data-layout='cards'] .pc-card[data-badge] {
   border-width: 2px;
-  padding: 43px 19px 23px;
+  padding: 47px 23px 27px;
 }
 .pc .pc-pop {
   top: 0;
@@ -443,7 +443,7 @@
 
 .pc-price {
   position: relative;
-  padding: 24px 0;
+  padding: 24px 0 32px; /* bottom matches the space under the button */
 }
 .pc-amt {
   margin: 0;
@@ -591,7 +591,7 @@
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  padding: 20px;
+  padding: 20px 24px;
   border: 0;
   background: var(--card);
   color: var(--text);
@@ -622,7 +622,7 @@
   border-top: 1px solid var(--line);
 }
 .pc-panel section {
-  padding: 28px 20px 32px;
+  padding: 28px 24px 32px;
   border-left: 1px solid var(--line);
 }
 .pc-panel section:first-child {
@@ -706,13 +706,13 @@
   }
   /* phone: everything stays visible, just tighter, with the featured plan first */
   .pc-card {
-    padding: 36px 20px 8px;
+    padding: 40px 24px 12px;
   }
   .pc-card[data-badge] {
     order: -1;
   }
   .pc[data-layout='cards'] .pc-card[data-badge] {
-    padding: 35px 19px 7px;
+    padding: 39px 23px 11px;
   }
   .pc-desc {
     padding-top: 4px;
@@ -720,7 +720,7 @@
     line-height: var(--text-xs--line-height);
   }
   .pc-price {
-    padding: 14px 0 16px;
+    padding: 14px 0 20px;
   }
   .pc-chips {
     margin-top: 8px;
