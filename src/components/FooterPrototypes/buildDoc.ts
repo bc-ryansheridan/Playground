@@ -87,8 +87,9 @@ function ft(site: Site, boxed = false) {
       (t) => `<div class="ft-col f3-col"><h3>${esc(t.h)}</h3>${t.links.length ? `<ul>${links({ h: t.h, links: t.links })}</ul>` : ''}${(t.sub ?? []).map((g) => `<h4 class="ft-sub">${esc(g.h)}</h4><ul>${links(g)}</ul>`).join('')}</div>`,
     )
     .join('')}</div>${supportRow}
-<div class="ft-strip"><div class="ft-id"><a class="ft-logo" href="#" aria-label="Commerce home">${LOGO.cm}</a>${socialRound()}</div><p class="f3-legal"><span>${esc(COPYRIGHT)}</span>${legalLinks()}<span class="tm">${esc(TRADEMARK)}</span></p></div>
-${boxed ? '</div>' : ''}</div></footer>`
+<div class="ft-id"><a class="ft-logo" href="#" aria-label="Commerce home">${LOGO.cm}</a>${socialRound()}</div>
+${boxed ? '</div>' : ''}<div class="ft-legalrow"><p class="f3-legal"><span>${esc(COPYRIGHT)}</span>${legalLinks()}<span class="tm">${esc(TRADEMARK)}</span></p></div>
+</div></footer>`
 }
 
 const RENDER: Record<Variant, (s: Site) => string> = { 1: (s) => ft(s), 2: (s) => ft(s, true) }
@@ -164,20 +165,19 @@ const TOPIC_CSS = `
 .ft-sg{min-width:0}
 .ft-sg .ft-sub{margin:0 0 16px}
 .ft-sg li{margin-bottom:8px}
-.ft-strip{display:flex;justify-content:space-between;align-items:flex-start;gap:24px 56px;padding:48px 0 56px;border-top:1px solid var(--line)}
-.ft-id{flex:none;display:flex;flex-direction:column;gap:24px}
+.ft-id{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px 56px;padding:0 0 48px}
 .ft-logo{display:inline-block}
 .ft-logo svg{height:28px;width:auto}
-.ft-strip .f3-legal{flex:1;min-width:0;max-width:760px}
-.ft-strip .soc a{width:36px;height:36px;border-radius:999px}
-.ft-strip .soc a svg{width:18px;height:18px}
+.ft-legalrow{border-top:1px solid var(--line);padding:48px 0 56px}
+.ft-legalrow .f3-legal{max-width:760px}
+.ft-id .soc a{width:36px;height:36px;border-radius:999px}
+.ft-id .soc a svg{width:18px;height:18px}
 @media(max-width:900px){.ft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}}
 @media(max-width:900px){
  .ft{padding-top:96px}
  .ft-top{flex-direction:column;align-items:flex-start;padding-bottom:64px}
  .ft-head{font-size:36px}
  .ft-grid{padding-bottom:64px}
- .ft-strip{flex-direction:column}
 }
 @media(max-width:560px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}.ft-support{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}}
 @media(min-width:561px) and (max-width:900px){.ft-support{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:0}}`
@@ -189,6 +189,10 @@ const BOXED_CSS = `
 .ft-card{background:#12161d;border-radius:12px;padding:72px 56px 0}
 .ft-boxed .ft-support{padding-bottom:72px}
 .ft-boxed .ft-grid{padding-bottom:72px}
+.ft-boxed .ft-support{border-bottom:1px solid var(--line);margin-bottom:48px}
+.ft-boxed .ft-id{padding:0 0 56px}
+.ft-boxed .ft-legalrow{border-top:0;padding:40px 56px 0}
+@media(max-width:900px){.ft-boxed .ft-legalrow{padding:32px 28px 0}}
 @media(max-width:900px){.ft-boxed{padding:72px 16px}.ft-card{padding:40px 28px 0}}
 @media(max-width:560px){.ft-card{padding:32px 20px 0}}`
 
@@ -221,7 +225,7 @@ ${L} .btn:active{background:#475467}
 ${L} .soc a:hover{background:#d0d5dd}
 ${L} :is(.f2,.f3,.ft) .soc a{background:#000;color:#fff}
 ${L} :is(.f2,.f3,.ft) .soc a:hover{background:#344054}
-${L} .f2-col ul a:hover,${L} .f2-col ul a:focus-visible,${L} .f3-col ul a:hover,${L} .f3-col ul a:focus-visible,${L} .f1-g a:hover,${L} .f1-bottom a:hover,${L} .f1-bottom button:hover,${L} .f2-legal a:hover,${L} .f2-legal button:hover,${L} .f3-legal a:hover,${L} .f3-legal button:hover,${L} .ft-strip .f3-legal a:hover{color:#000}
+${L} .f2-col ul a:hover,${L} .f2-col ul a:focus-visible,${L} .f3-col ul a:hover,${L} .f3-col ul a:focus-visible,${L} .f1-g a:hover,${L} .f1-bottom a:hover,${L} .f1-bottom button:hover,${L} .f2-legal a:hover,${L} .f2-legal button:hover,${L} .f3-legal a:hover,${L} .f3-legal button:hover,${L} .ft-legalrow .f3-legal a:hover{color:#000}
 /* white at the top, then a long fade into brand colours at low opacity: honeydew, then punch at the very bottom */
 ${L} .f1,${L} .f2,${L} .f3,${L} .ft{background:#fff linear-gradient(180deg,rgba(243,254,162,0) 0%,rgba(243,254,162,0) 58%,rgba(243,254,162,.3) 80%,rgba(234,59,167,.07) 100%)}
 ${L} .f1-g h2,${L} .f2-col h3,${L} .f2-touch p,${L} .f3-brand,${L} .ft-col h3,${L} .ft-sub{color:#161c26}
@@ -293,7 +297,7 @@ ${sites}
   mq.addEventListener('change',sync);sync();
   /* micro reveals (footers 2-4) */
   (function(){
-    var sel=document.querySelector('.f2')?'.f2-col,.f2-touch,.f2-below':document.querySelector('.f3')?'.f3-head span,.f3-sub,.f3-side,.f3-sec,.f3-strip':document.querySelector('.ft')?'.ft-head span,.ft-lede,.ft-side,.ft-col,.ft-strip':'';
+    var sel=document.querySelector('.f2')?'.f2-col,.f2-touch,.f2-below':document.querySelector('.f3')?'.f3-head span,.f3-sub,.f3-side,.f3-sec,.f3-strip':document.querySelector('.ft')?'.ft-head span,.ft-lede,.ft-side,.ft-col,.ft-id,.ft-legalrow':'';
     if(!sel||!('IntersectionObserver' in window))return;
     var els=Array.prototype.slice.call(document.querySelectorAll(sel));
     document.documentElement.classList.add('js');
