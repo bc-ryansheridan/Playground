@@ -169,7 +169,9 @@ const TOPIC_CSS = `
 .ft-logo{display:inline-block}
 .ft-logo svg{height:28px;width:auto}
 .ft-legalrow{border-top:1px solid var(--line);padding:48px 0 56px}
-.ft-legalrow .f3-legal{max-width:760px}
+.ft-legalrow .f3-legal{max-width:none;row-gap:12px}
+.ft-legalrow .f3-legal .tm{margin-top:0}
+.ft-legalrow .f3-legal>span:first-child{flex-basis:100%}
 .ft-id .soc a{width:36px;height:36px;border-radius:999px}
 .ft-id .soc a svg{width:18px;height:18px}
 @media(max-width:900px){.ft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}}
@@ -184,16 +186,16 @@ const TOPIC_CSS = `
 
 const BOXED_CSS = `
 /* Same layout, everything inside one container */
-.ft-boxed{padding:96px 24px}
+.ft-boxed{padding:96px 24px 84px}
 .ft-boxed .wrap{width:min(1252px,100%);padding:0}
 .ft-card{background:#12161d;border-radius:12px;padding:72px 56px 0}
 .ft-boxed .ft-support{padding-bottom:72px}
 .ft-boxed .ft-grid{padding-bottom:72px}
 .ft-boxed .ft-support{border-bottom:1px solid var(--line);margin-bottom:48px}
 .ft-boxed .ft-id{padding:0 0 56px}
-.ft-boxed .ft-legalrow{border-top:0;padding:40px 56px 0}
-@media(max-width:900px){.ft-boxed .ft-legalrow{padding:32px 28px 0}}
-@media(max-width:900px){.ft-boxed{padding:72px 16px}.ft-card{padding:40px 28px 0}}
+.ft-boxed .ft-legalrow{border-top:0;padding:64px 56px 0}
+@media(max-width:900px){.ft-boxed .ft-legalrow{padding:48px 28px 0}}
+@media(max-width:900px){.ft-boxed{padding:72px 16px 48px}.ft-card{padding:40px 28px 0}}
 @media(max-width:560px){.ft-card{padding:32px 20px 0}}`
 
 const CSS: Record<Variant, string> = { 1: TOPIC_CSS, 2: TOPIC_CSS + BOXED_CSS }
