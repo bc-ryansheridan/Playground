@@ -4,7 +4,7 @@ import './SubBrandNavigation12.css'
 
 function SubBrandNavigation12() {
   // one design: V10 with gray card columns for the brands in the Solutions dropdown
-  const doc = useMemo(() => buildDoc({ start: '' }), [])
+  const doc = useMemo(() => buildDoc(), [])
 
   return (
     <div className="sbn12">

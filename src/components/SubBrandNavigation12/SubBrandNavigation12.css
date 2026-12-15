@@ -2,6 +2,7 @@
 .sbn12 {
   position: fixed;
   inset: 0;
+  height: 100dvh;
   background: #fff;
 }
 

@@ -24,9 +24,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5492f7;outline-offset:2p
 .stack.has-sub{top:-60px;transition:transform .2s ease}
 .stack.has-sub.up{transform:translateY(60px)}
 .hdr{position:relative;z-index:2;height:60px;background:#fff;border-bottom:1px solid var(--border)}
-.hdr-in{height:59px;display:flex;align-items:center;justify-content:space-between}
-.hdr-l{display:flex;align-items:center;gap:30px}
-.vdiv{width:1px;height:59px;background:var(--border);flex:none}
+
 .links{display:flex;align-items:center;gap:30px}
 .logo{display:flex;align-items:center}
 .logo svg,.bl svg{display:block}
@@ -42,9 +40,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #5492f7;outline-offset:2p
 .tl svg{width:16px;height:16px;flex:none}
 .tl:hover,.login:hover{text-decoration:underline;text-underline-offset:3px}
 .dark .hero .tl{color:#fff}
-.ni:active,.login:active,.tl:active,.card-l:active,.explore:active{color:#667085}
+.ni:active,.login:active,.tl:active{color:#667085}
 .dark .hero .tl:active{color:#d0d5dd}
-.mni:active,.pk:active{background:#e4e7ec}
+.pk:active{background:#e4e7ec}
 .cta:active{background:#161c26}
 .btn:active{background:#161c26;border-color:#161c26}
 .dark .btn:active{background:#e4e7ec;border-color:#e4e7ec;color:#000}
@@ -53,18 +51,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #5492f7;outline-offset:2p
 @media(max-width:1180px){.hdr-r .tl{display:none}}
 /* floating menus: inset to the page width, 24px below the bar, 12px corners */
 .panel{position:absolute;left:max(24px,calc((100% - 1140px)/2));right:max(24px,calc((100% - 1140px)/2));top:calc(100% + 24px);background:#fff;max-height:calc(100vh - 168px);overflow:auto;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16)}
-.slot{padding:32px 0}
-#scrim{position:fixed;left:0;right:0;top:109px;bottom:0;background:rgba(0,0,0,.7);z-index:40}
 
+#scrim{position:fixed;left:0;right:0;top:109px;bottom:0;background:rgba(0,0,0,.7);z-index:40}
 
 /* brand switcher + login chooser */
 .bgrp{display:flex;align-items:center;gap:4px}
-.bsw{width:24px;height:24px;margin-left:-2px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;color:var(--t3)}
-.bsw svg{width:12px;height:12px}
-.bsw:hover{background:var(--surface2);color:#000}
-.bsw.active{color:#000}
-.bsw.active svg{transform:rotate(180deg)}
-.bsw:active{background:#e4e7ec}
+
 .login.active svg{transform:rotate(180deg)}
 .login svg{width:7px;height:5px;flex:none}
 .login.active{text-decoration:underline;text-underline-offset:3px}
@@ -131,7 +123,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5492f7;outline-offset:2p
 .hb-res{min-width:0;scroll-margin-top:84px;outline:none}
 .hb-fhr{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .hb-rh{display:flex;justify-content:flex-end;align-items:center;height:19.6px;margin-bottom:12px}
-.hb-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
 .hb-clear{font-size:13px;line-height:18px;color:var(--t2);text-decoration:underline;text-underline-offset:3px;padding:0 4px}
 .hb-clear:hover{color:#000}
 .hb-n{flex:none;font-size:14px;line-height:19.6px;font-weight:500;color:#000}
@@ -183,42 +175,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #5492f7;outline-offset:2p
 .cols{display:grid;gap:12px;align-items:start}
 .col{display:flex;flex-direction:column;gap:8px;min-width:0}
 .sth{display:flex;flex-direction:column;gap:8px;padding:0 8px 4px}
-.sth-t,.card-k{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;line-height:18.2px;letter-spacing:.39px;text-transform:uppercase;color:var(--t2)}
+.sth-t{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;line-height:18.2px;letter-spacing:.39px;text-transform:uppercase;color:var(--t2)}
 .sth-d{height:1px;background:var(--divider)}
 .items{display:flex;flex-direction:column;gap:4px;min-width:0}
-.subcols{display:flex;gap:12px}
-.subcols .items{flex:1}
-.mni{display:flex;gap:12px;padding:6px 8px;border-radius:4px;color:#000}
-.mni:hover,.mni.feature{background:var(--surface2);color:#000}
-.mni-b{display:flex;flex-direction:column;flex:1;min-width:0}
-.mni-h{display:flex;align-items:center;gap:4px;min-height:20px}
-.mni-t{font-size:14px;line-height:19.6px}
-.mni-d{font-size:12px;line-height:18px;color:var(--t3)}
-.mni-h svg{width:16px;height:16px;flex:none}
-.card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:8px;background:var(--surface2)}
-.card-h{font-size:18px;line-height:1.2;font-weight:500}
-.card-b{font-size:14px;line-height:19.6px;color:var(--t2)}
-.card-l{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18.2px;color:var(--t2)}
-.card-l svg{width:16px;height:16px}
-.card-l:hover{color:#000}
 
-.sol-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
-.picker{grid-column:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:8px;background:var(--surface2)}
+
 .pk{display:flex;align-items:center;gap:12px;padding:8px;border-radius:4px;min-height:55px}
 .pk.on{background:var(--surface2)}
 .pk-ic{width:32px;height:32px;margin:3px 0;border-radius:2.844px;display:flex;align-items:center;justify-content:center;flex:none}
 .pk-n{font-size:14px;line-height:19.6px;color:#000}
 .pk.on .pk-n{color:#000}
-.pk-d{font-size:12px;line-height:18px;color:var(--t3)}
-.sol-right{grid-column:2 / span 2;min-width:0}
+
 .sol-r{display:flex;flex-direction:column;gap:12px}
-.sol-hd{display:flex;flex-direction:column;gap:8px;padding:0 8px}
-.sol-hd-r{display:flex;justify-content:space-between;align-items:center}
-.explore{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18.2px;color:var(--t2)}
-.explore svg{width:16px;height:16px}
-.explore:hover{color:#000}
-.sol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.sol-grid .items{flex:1}
+
 .sol-div{height:1px;background:var(--divider);margin:12px 0}
 
 .eyebrow{font-family:'Geist Mono',ui-monospace,monospace;font-size:14px;line-height:19.6px;letter-spacing:.42px;text-transform:uppercase;color:var(--t2)}
@@ -306,78 +276,28 @@ h1{font-weight:500;font-size:56px;line-height:67.2px;letter-spacing:0}
 .mod .pk:hover{background:var(--surface2)}
 /* sub-brand secondary bar: sits under the Commerce global header on /bigcommerce and /feedonomics */
 .sub{position:relative;z-index:1;height:45px;background:#fff;border-bottom:1px solid var(--border)}
-.sub-in{height:44px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.sub-l{display:flex;align-items:center;gap:24px;min-width:0}
-.sub-id{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:19.6px;font-weight:500;color:#000;white-space:nowrap}
-.sub-id .pk-ic{width:24px;height:24px;margin:0;border-radius:2px}
-.sub-id .pk-ic svg{width:14px;height:14px}
-.sub-id:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+
 .sub .links{gap:24px}
 .sub .ni{font-size:14px}
-.sub .vdiv{height:44px}
-.sub-r{display:flex;align-items:center;gap:16px}
-.sub-r .btn{height:32px}
-.sub-r .btn.o:hover{background:var(--surface2)}
-.sub-r .btn.o:active{background:#e4e7ec;color:#000;border-color:#000}
-/* sub-brand visibility: body[data-sv] is mark, black, shape, text or mark-only; marks show in the sub bar, the Solutions menu and the login pickers */
+
+/* sub-brand visibility: body.nav is mark, black, shape, text or mark-only; marks show in the sub bar, the Solutions menu and the login pickers */
 .bi{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;margin:0}
 .bi svg{display:block;width:16px;height:16px}
 .bi svg path{fill:#000}
-.pk-ic svg path,.tile--mark svg path{fill:#fff}
+.pk-ic svg path{fill:#fff}
 .pk .bi{width:32px;height:32px;margin:3px 0}
 .pk .bi svg{width:20px;height:20px}
-.sub-id{gap:10px}
-.sub-id .pk-ic{width:24px;height:24px;margin:0;border-radius:4px}
-.sub-id .pk-ic svg{width:14px;height:14px}
-.gh .bi svg{width:14px;height:14px}
+
 /* button variations */
-.hbtn{display:inline-flex;align-items:center;height:36px;padding:0 14px;font-size:14px;line-height:19.6px;border:1px solid #000;border-radius:2px;white-space:nowrap}
-.hbtn.s{background:#000;color:#fff}
-.hbtn.s:active{background:#161c26}
-.hbtn.o{background:transparent;color:#000}
-.hbtn.o:hover{background:var(--surface2)}
-.hdr-r .hbtn.s{margin-left:-8px}
-.sub-r .login{font-size:14px}
-.sub-r .btn:not(.o):hover{background:#161c26}
+
 /* menu content: no descriptions, links only */
-.mni{align-items:center;gap:6px;padding:6px 8px;font-size:14px;line-height:19.6px}
-.mni svg{width:14px;height:14px;flex:none}
-.mni-tag{display:inline-flex;align-items:center;height:20px;padding:0 6px;margin-left:4px;border-radius:2px;background:#e4e7ec;color:#344054;font-size:12px;line-height:16px}
-.spk{font-size:12px;line-height:1;color:var(--t3)}
-.items.n2,.items.g2,.items.g3,.items.g4{display:grid;column-gap:12px}
-.items.n2,.items.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.items.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.items.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.items.inline{flex-direction:row;flex-wrap:wrap;gap:4px}
-.sec{grid-row:1;display:flex;flex-direction:column;gap:8px;padding:0 8px 4px}
-.gt{display:flex;align-items:center;min-height:32px;padding:0 8px;font-size:14px;line-height:19.6px;font-weight:500;color:#000}
-.gh{display:flex;align-items:center;gap:10px;min-height:32px;padding:4px 8px;border-radius:4px;font-size:14px;line-height:19.6px;font-weight:500;color:#000}
-.gh:hover{background:var(--surface2)}
-.gh .pk-ic{width:24px;height:24px;margin:0;border-radius:4px}
-.gh .pk-ic svg{width:14px;height:14px}
-.gh>svg{width:14px;height:14px;margin-left:auto;opacity:0}
-.gh:hover>svg{opacity:1}
-.ai-strip{display:flex;align-items:center;gap:12px;margin-top:24px;padding:12px 16px;border-radius:8px;background:var(--surface2);font-size:14px;line-height:19.6px;color:#000}
-.ai-t{font-weight:500;white-space:nowrap}
-.ai-d{flex:1;min-width:0;color:var(--t2)}
-.ai-c{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);white-space:nowrap}
-.ai-c svg{width:16px;height:16px}
-.ai-strip:hover .ai-c{color:#000}
-.ai-strip.c{flex-direction:column;align-items:flex-start;gap:6px;margin-top:0}
-.ai-strip.c .ai-d{font-size:12px;line-height:18px}
+
 .card.dark{background:#000;color:#fff}
-.card.dark .card-k{color:#98a2b3}
-.card.dark .card-l,.card.dark .card-l:hover{color:#fff}
-.card-h{font-size:18px}
+
 /* menu layouts B and C: one card, and in C a footer band */
-.gcard{display:flex;flex-direction:column;gap:6px;padding:16px 12px 12px;border-radius:8px;background:var(--surface2)}
-.gcard .mni:hover{background:#e4e7ec}
-.col.cd{align-self:stretch}
-.col.cd>.card,.col.cd>.gcard{height:100%}
-.band{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-top:24px;padding:10px 16px;border:1px solid var(--border);border-radius:8px}
-.band .items{flex:1;min-width:0}
+
 /* ===== reference design: bars, nav items and dropdowns, ported from the commerce-nav prototype ===== */
-:root{--logo-w:163px;--nav-gap:40px;--type-m:16px;--type-s:14px;--lh-m:22.4px;--lh-s:19.6px;--w-regular:400;--w-medium:500;--text:#000;--text-tertiary:#667085;--text-inverse:#fff;--surface:#fff;--surface-2:#f2f4f7;--surface-inverse:#000;--border-strong:#000;--r-sm:2px;--r-md:8px;--r-lg:12px;--r-xl:16px;--gutter:32px;--nav-gutter:64px;--bar-x:var(--nav-gutter);--bar-h:72px;--sub-h:53px;--ease:cubic-bezier(.165,.84,.44,1);--ease-out:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.24,.64,.32,1);--t-fill:.34s;--t-menu:.5s;--focus-dim:.4;--focus-return-delay:.1s;--focus-return-time:.35s;--focus-active-time:.15s;--menu-gap:16px}
+:root{--logo-w:163px;--nav-gap:40px;--type-m:16px;--type-s:14px;--lh-m:22.4px;--lh-s:19.6px;--w-regular:400;--w-medium:500;--text:#000;--text-secondary:#344054;--text-tertiary:#667085;--text-inverse:#fff;--surface:#fff;--surface-2:#f2f4f7;--surface-3:#e8ecf2;--surface-inverse-hover:#1f1f1f;--border-subtle:#e4e7ec;--surface-inverse:#000;--border-strong:#000;--r-xs:4px;--r-sm:2px;--r-md:8px;--r-lg:12px;--r-xl:16px;--gutter:32px;--nav-gutter:64px;--bar-x:var(--nav-gutter);--bar-h:72px;--sub-h:53px;--ease:cubic-bezier(.165,.84,.44,1);--ease-out:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.24,.64,.32,1);--t-fill:.34s;--t-menu:.5s;--focus-dim:.4;--focus-return-delay:.1s;--focus-return-time:.35s;--focus-active-time:.15s;--menu-gap:16px;--row-size:18px;--row-lh:26px;--label-size:var(--type-s);--label-lh:var(--lh-s)}
 .stack{font-size:var(--type-s);line-height:var(--lh-s)}
 .stack ul{list-style:none;margin:0;padding:0}
 .stack :focus-visible{outline:2px solid #000;outline-offset:2px}
@@ -392,16 +312,16 @@ h1{font-weight:500;font-size:56px;line-height:67.2px;letter-spacing:0}
 .bar__right>.nav{margin-left:var(--nav-gap)}
 .stack .nav{display:flex;align-items:center;gap:4px}
 .bar-cta{display:flex;align-items:center;gap:8px;margin-left:auto}
-.stack .bar--sub{height:var(--sub-h);padding:8px var(--bar-x);gap:14px;font-size:var(--type-s);line-height:var(--lh-s)}
+.stack .bar--sub{height:var(--sub-h);padding:8px var(--bar-x);gap:16px;font-size:var(--type-s);line-height:var(--lh-s)}
 /* Full width style: the bars run edge to edge, but their content stays within 1140px, centered */
-body:not([data-nl="floating"]):not([data-nl="panel"]){--bar-x:max(var(--nav-gutter),calc((100% - 1140px) / 2))}
-.sub-bar__label{flex:none;display:flex;align-items:center;gap:10px;min-width:0;margin-right:10px;font-weight:var(--w-medium);white-space:nowrap}
-.sub-bar__label .pk-ic,.sub-bar__label .bi{width:24px;height:24px;margin:0;border-radius:6px}
+body.nav{--bar-x:max(var(--nav-gutter),calc((100% - 1140px) / 2))}
+.sub-bar__label{flex:none;display:flex;align-items:center;gap:8px;min-width:0;margin-right:10px;font-weight:var(--w-medium);white-space:nowrap}
+.sub-bar__label .pk-ic,.sub-bar__label .bi{width:24px;height:24px;margin:0;border-radius:var(--r-xs)}
 .sub-bar__label .pk-ic svg,.sub-bar__label .bi svg{width:14px;height:14px}
 .sub-bar__right{margin-left:auto;display:flex;align-items:center;gap:16px}
 /* two text links side by side (Log in, Get a demo) sit 20px apart, not 36: their own padding already counts toward the gap */
 .sub-bar__right .nav-item+.nav-item{margin-left:-16px}
-.nav-item{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:0;background:none;border-radius:4px;cursor:pointer;white-space:nowrap;font-size:inherit;line-height:inherit}
+.nav-item{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:0;background:none;border-radius:var(--r-xs);cursor:pointer;white-space:nowrap;font-size:inherit;line-height:inherit}
 .nav-item::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--surface-2);opacity:0;transform:scale(.94);transition:opacity var(--t-fill) var(--ease),transform .45s var(--ease-out)}
 .nav-item:hover::before,.nav-item:focus-visible::before,.nav-item[aria-expanded="true"]::before{opacity:1;transform:scale(1)}
 .nav-item.is-active::before{opacity:1;transform:scale(1)}
@@ -414,14 +334,12 @@ body:not([data-nl="floating"]):not([data-nl="panel"]){--bar-x:max(var(--nav-gutt
 .stack .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:auto;padding:12px 20px;border:1px solid transparent;border-radius:var(--r-sm);font-size:var(--type-m);line-height:var(--lh-m);white-space:nowrap;cursor:pointer;background:none;color:var(--text);transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
 .stack .btn--sm{padding:8px 12px;font-size:var(--type-s);line-height:var(--lh-s)}
 .stack .btn--primary{background:var(--surface-inverse);color:var(--text-inverse)}
-.stack .btn--primary:hover{background:#1f1f1f}
+.stack .btn--primary:hover{background:var(--surface-inverse-hover)}
 .stack .btn--secondary{border-color:var(--border-strong);color:var(--text);background:transparent}
 .stack .btn--secondary:hover{background:var(--surface-2)}
 /* two buttons side by side are always 16px apart, in either bar */
 .bar-cta :is(.btn--primary,.btn--secondary)+:is(.btn--primary,.btn--secondary){margin-left:8px}
-.stack .btn--text{padding:0;border:0;background:none;color:var(--text)}
-.stack .btn--text svg{width:11px;height:11px;transition:transform .5s var(--ease-out)}
-.stack .btn--text:hover svg{transform:translateX(4px)}
+
 .scrim,#scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
 body.menu-open #scrim{opacity:1;pointer-events:auto}
 .menu{position:absolute;z-index:80;width:max-content;max-width:calc(100vw - 2 * var(--gutter));max-height:var(--max-h,none);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:24px 28px;background:var(--surface);border:0;border-radius:var(--r-xl);box-shadow:0 12px 32px rgba(0,0,0,.12);font-size:var(--type-s);line-height:var(--lh-s);font-weight:var(--w-regular);opacity:0;visibility:hidden;pointer-events:none;transform:translate(var(--shift,0px),0);transform-origin:50% 0;transition:opacity .38s var(--ease),visibility 0s linear .38s}
@@ -438,7 +356,7 @@ body.menu-open #scrim{opacity:1;pointer-events:auto}
 .menu .group__title{font-weight:var(--w-medium);margin-bottom:16px}
 .group-row{display:flex;gap:var(--gap,48px)}
 .menu .list{display:flex;flex-direction:column;gap:12px}
-.menu .link{display:inline-flex;align-items:center;gap:10px;min-height:20px;border-radius:4px}
+.menu .link{display:inline-flex;align-items:center;gap:8px;min-height:20px;border-radius:var(--r-xs)}
 .menu .link--cta{color:var(--text)}
 .link__label{display:inline-block;font-weight:var(--w-regular);transition:transform .55s var(--ease-out),font-weight .4s var(--ease)}
 .link__label::after{content:"→";display:inline-block;margin-left:.45em;opacity:0;filter:blur(2px);transform:translateX(-30%);transition:opacity .4s var(--ease-soft),filter .4s var(--ease-soft),transform .6s var(--ease-out)}
@@ -446,15 +364,15 @@ body.menu-open #scrim{opacity:1;pointer-events:auto}
 .menu .link:hover .link__label::after,.menu .link:focus-visible .link__label::after{opacity:.45;filter:blur(0);transform:none}
 .link--logo img{flex:none;transition:transform .55s var(--ease-out)}
 .link--logo:hover img{transform:translateX(4px)}
-.menu .link,.menu .product__head,.menu .btn--text:not([data-in-card]),.menu .promo,.menu .strip,.menu .group__title{transition:opacity var(--focus-return-time) var(--ease-soft) var(--focus-return-delay),background-color .45s var(--ease),color .35s var(--ease)}
+.menu .link,.menu .product__head,.menu .promo,.menu .strip,.menu .group__title{transition:opacity var(--focus-return-time) var(--ease-soft) var(--focus-return-delay),background-color .45s var(--ease),color .35s var(--ease)}
 /* hovering a link dims only the other links in the same column; titles, product heads and other columns stay lit */
 .menu :is(.group,.product):has(:is(.link,.btn--text:not([data-in-card]),.product__head):is(:hover,:focus-visible,:has(:focus-visible))) :is(.link,.btn--text:not([data-in-card])):not(:is(:hover,:focus-visible,:has(:focus-visible))){opacity:var(--focus-dim);transition:opacity .15s var(--ease) 0s,background-color .45s var(--ease),color .35s var(--ease)}
 .menu :is(.link,.product__head,.btn--text:not([data-in-card]),.promo,.strip):is(:hover,:focus-visible,:has(:focus-visible)){transition:opacity var(--focus-active-time) var(--ease) 0s,background-color .45s var(--ease),color .35s var(--ease)}
-.menu .tag{padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--text-tertiary)}
+.menu .tag{padding:1px 6px;border-radius:var(--r-xs);background:var(--surface-2);color:var(--text-tertiary)}
 /* a badge hugs its label: the hover arrow's reserved space is dropped on links that carry one */
 .menu .link:has(.tag){gap:8px}
 .menu .link:has(.tag) .link__label::after{display:none}
-.product-row{display:flex;gap:48px}
+
 .product{min-width:0}
 .product__head{display:flex;align-items:center;gap:12px}
 .menu .tile{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-lg);background:var(--surface-inverse);color:var(--text-inverse);transition:transform .6s var(--ease-out)}
@@ -469,9 +387,8 @@ body.menu-open #scrim{opacity:1;pointer-events:auto}
 .tree{display:flex;flex-direction:column;padding-top:6px}
 .tree li{padding:6px 0}
 .product__tag{display:none}
-.menu .strip{border:0;box-shadow:none;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;height:auto;margin-top:28px;padding:14px 20px;background:var(--surface-2);border-radius:14px;font-size:inherit}
-.strip__text{display:flex;align-items:center;gap:8px}
-.strip__title{font-weight:var(--w-medium);font-size:15px}
+.menu .strip{border:0;box-shadow:none;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;height:auto;margin-top:28px;padding:14px 20px;background:var(--surface-2);border-radius:var(--r-lg);font-size:inherit}
+
 .menu .card{display:block;background:var(--surface-2);border-radius:var(--r-xl);padding:20px}
 /* menus without a promo: every column the same width (the widest one) */
 .menu:not(.menu--lg):not(:has(.promo)) .menu__cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
@@ -480,59 +397,45 @@ body.menu-open #scrim{opacity:1;pointer-events:auto}
 .menu__cols>.card{align-self:stretch;margin:-24px -20px -24px 0;padding:24px 20px;border-radius:calc(var(--r-xl) - 9px)}
 .menu .promo{position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch;width:260px;min-height:160px;gap:8px;padding:20px;background:var(--surface-2);border-radius:var(--r-xl)}
 .promo .btn{align-self:flex-start}
-.promo .btn--text::after,.strip__title::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.menu .promo:hover,.menu .strip:hover{background:#e8ecf2}
-.promo:hover .btn--text svg,.strip:hover .btn--text svg{transform:translateX(4px)}
+
+.menu .promo:hover,.menu .strip:hover{background:var(--surface-3)}
+
 .promo a:focus-visible,.strip a:focus-visible{outline:none}
 .menu .promo:has(:focus-visible),.menu .strip:has(:focus-visible){outline:2px solid var(--text);outline-offset:2px}
-.promo__eyebrow{color:var(--text-tertiary)}
-.promo__text{font-weight:var(--w-medium);white-space:normal!important}
+
 /* every visibility: name, divider and first link are 24px apart (the nav item spacing). Text only also styles the name as a nav item. */
-body[data-sv="text"] .sub-bar__label{margin-left:-10px;margin-right:0;font-weight:var(--w-regular)}
+
 .sub-bar__div{flex:none;width:1px;height:20px;background:var(--border)}
 /* mark: 2px corners on the tile that holds the mark */
-body[data-sv^="mark"] :is(.pk-ic,.tile--mark,.sub-bar__label .pk-ic,.sub-id .pk-ic){border-radius:2px}
+
 /* black mark: a little larger and closer to the name */
-body:is([data-sv="black"],[data-sv="mark-only"]) .sub-bar__label .bi{width:18px;height:18px}
-body:is([data-sv="black"],[data-sv="mark-only"]) .sub-bar__label .bi svg{width:18px;height:18px}
-body[data-sv="black"] .sub-bar__label{gap:8px}
+body.nav .sub-bar__label .bi{width:18px;height:18px}
+body.nav .sub-bar__label .bi svg{width:18px;height:18px}
+body.nav .sub-bar__label{gap:8px}
 /* mark only: the tile alone, then a divider */
 /* navigation styles. Full width: bars edge to edge. Floating cards: both bars in rounded cards 16px from the page edges, dropdowns float as cards 16px below.
    Floating panel: the same at 3/4 of the screen (at least 1260px), 120px minimum between the main links and the actions, and the dropdown is an attached full-width panel under a divider.
    The page content starts at the same height with or without the sub-brand bar. */
-body:is([data-nl="floating"],[data-nl="panel"]) .stack{top:16px;margin:16px 16px 0;background:transparent}
-body:is([data-nl="floating"],[data-nl="panel"]) .stack.has-sub{top:calc(16px - var(--bar-h) - 1px)}
-body:is([data-nl="floating"],[data-nl="panel"]) .stack.has-sub.up{transform:translateY(calc(var(--bar-h) + 1px))}
-body:is([data-nl="floating"],[data-nl="panel"]) :is(.commerce-bar,.sub-bar){background:var(--surface);border:1px solid var(--border)}
-body:is([data-nl="floating"],[data-nl="panel"]) .stack .bar{background:transparent;border-bottom:0}
-body:is([data-nl="floating"],[data-nl="panel"]) .commerce-bar{border-radius:var(--r-lg);box-shadow:0 8px 24px rgba(0,0,0,.08)}
-body:is([data-nl="floating"],[data-nl="panel"]) .stack.has-sub .commerce-bar{border-bottom:0;border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:none}
-body:is([data-nl="floating"],[data-nl="panel"]) .sub-bar{border-radius:0 0 var(--r-lg) var(--r-lg);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+
 /* scrolled down with the sub-brand bar showing: the Commerce bar tucks away and the sub-brand bar stands alone */
-body:is([data-nl="floating"],[data-nl="panel"]) .stack.sub-only .commerce-bar{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
-body:is([data-nl="floating"],[data-nl="panel"]) .stack.sub-only .sub-bar{border-radius:var(--r-lg)}
+
 /* every part of the move eases together instead of snapping */
-body:is([data-nl="floating"],[data-nl="panel"]) .stack.has-sub{transition:transform .5s cubic-bezier(.33,.6,.2,1);will-change:transform}
-body:is([data-nl="floating"],[data-nl="panel"]) .commerce-bar{transition:opacity .3s ease,visibility 0s}
-body:is([data-nl="floating"],[data-nl="panel"]) .sub-bar{transition:border-radius .5s cubic-bezier(.33,.6,.2,1)}
-body:is([data-nl="floating"],[data-nl="panel"]) .stack:not(.has-sub)~main{margin-top:calc(var(--sub-h) + 1px)}
-body[data-nl="panel"] .stack{width:min(max(75vw,1260px),calc(100vw - 32px));margin-left:auto;margin-right:auto}
-body[data-nl="panel"] .bar__right>.nav,body[data-nl="panel"] .nav--sub{margin-right:clamp(16px,calc(100vw - 1172px),120px)}
+
 /* floating panel feature cards */
 .menu__cols>.feats{flex:1 1 0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-self:stretch}
 .menu__cols>.feats--stack{grid-template-columns:minmax(0,1fr)}
 /* with cards beside it, a gray column card would crowd them, so it becomes a plain column */
-.feat{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:150px;padding:20px 24px;border-radius:var(--r-lg);background:var(--surface-2);color:var(--text);transition:background-color .3s var(--ease)}
-.feat:hover{background:#e8ecf2}
+.feat{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:150px;padding:20px 24px;border-radius:var(--r-lg);background:var(--surface-2);color:var(--text);transition:background-color .3s var(--ease)}
+.feat:hover{background:var(--surface-3)}
 .feat__top{display:flex;align-items:flex-start;justify-content:space-between}
-.feat__i{width:24px;height:24px;color:#344054}
+.feat__i{width:24px;height:24px;color:var(--text-secondary)}
 .feat__i--mark{display:block;color:var(--text)}
 .feat__i--mark svg{display:block;width:24px;height:24px}
 .feat__go{opacity:0;transform:translateX(-4px);transition:opacity .25s var(--ease),transform .4s var(--ease-out)}
 .feat__go svg{width:16px;height:16px}
 .feat:hover .feat__go{opacity:1;transform:none}
 .feat__b{display:flex;flex-direction:column;gap:4px}
-.feat__t{font-weight:var(--w-medium);font-size:16px;line-height:22.4px}
+.feat__t{font-weight:var(--w-medium);font-size:var(--type-m);line-height:22.4px}
 .feat__d{white-space:normal;color:var(--text-tertiary)}
 /* a redraw from the Controls panel should not replay any animation */
 body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!important;animation:none!important}
@@ -575,16 +478,15 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!impo
  .stack .logo img{display:none}
  .stack .logo__mark{display:block}
  .stack .logo__mark svg{display:block;width:28px;height:28px}
- .m-toggle--sub{gap:6px;height:36px;margin-left:auto;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-sm);font-size:var(--type-s)}
- .m-toggle--sub svg{width:12px;height:12px;transition:transform .3s var(--ease-out)}
- .m-toggle--sub[aria-expanded="true"] svg{transform:rotate(180deg)}
+
  body.m-open{overflow:hidden}
- .mpanel{position:fixed;left:0;right:0;top:var(--mp-top,72px);bottom:0;z-index:45;display:block;overflow:hidden;background:var(--surface);font-size:var(--type-m);line-height:var(--lh-m);color:var(--text)}
+ .mpanel{position:fixed;left:12px;right:12px;top:var(--mp-top,72px);bottom:12px;z-index:45;border-radius:var(--r-lg);box-shadow:0 16px 32px rgba(0,0,0,.14);display:block;overflow:hidden;background:var(--surface);font-size:var(--type-m);line-height:var(--lh-m);color:var(--text)}
  .mpanel[hidden]{display:none}
- /* FLOATING MENU: the bar stays full width; only the menu is a rounded card inset from the screen edge, with the page dimmed behind it, like the desktop dropdowns. Delete these lines to go back to the full-width panel. */
+ /* the menu floats: the bar stays full width, the menu is a rounded card 12px from the header and every screen edge, and the page is dimmed behind it like the desktop dropdowns */
  body.m-open #scrim{opacity:1;pointer-events:auto}
- .mpanel{left:12px;right:12px;bottom:12px;border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:0 16px 32px rgba(0,0,0,.14)}
- body:is([data-nl="floating"],[data-nl="panel"]) .mpanel{left:16px;right:16px;bottom:16px;border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:0 16px 32px rgba(0,0,0,.14)}
+ /* the bar's hairline is not needed against the dimmed page (and left a thin light line under the bar) */
+ body.m-open .stack .bar{border-bottom-width:0}
+ 
  /* one surface: the panel never stacks a second menu on top, its views slide in place (menu list -> one menu -> back) */
  .mview{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface);visibility:hidden;opacity:0;transform:translateX(40px);transition:transform .4s var(--ease-out),opacity .25s var(--ease-out),visibility 0s .4s}
  .mview--root{transform:translateX(-40px)}
@@ -592,68 +494,53 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!impo
  /* Panel type system: two text styles, one weight. Row = 18/26 black. Label = 14/20 gray. Hierarchy comes from size, color and spacing, never from weight. Rows are 48px, side padding is the nav gutter, vertical steps are 8, 24 and 32. */
  .m-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 var(--nav-gutter) 32px}
  .m-rows{margin:0;padding:0}
- .m-row,.m-link,.m-act b,.m-ghead b,.m-feat b,.m-back{font-size:18px;line-height:26px;font-weight:var(--w-regular);color:var(--text)}
- .m-label,.m-gt,.m-act small,.m-feat small,.m-ai small,.m-gdesc{font-size:var(--type-s);line-height:var(--lh-s);font-weight:var(--w-regular);color:var(--text-tertiary)}
- .m-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;width:calc(100% + 24px);margin:0 -12px;padding:0 12px;background:none;border:0;border-radius:var(--r-md);font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
+ .m-row,.m-link,.m-card__t,.m-back{font-size:var(--row-size);line-height:var(--row-lh);font-weight:var(--w-regular);color:var(--text)}
+ .m-gt,.m-card small{font-size:var(--label-size);line-height:var(--label-lh);font-weight:var(--w-regular);color:var(--text-tertiary)}
+ .m-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;width:calc(100% + 24px);margin:0 -12px;padding:0 12px;background:none;border:0;border-radius:var(--r-md);font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
  .m-row .m-go{width:14px;height:14px;flex:none;color:var(--text-tertiary)}
  .m-foot{flex:none;display:flex;flex-direction:column;gap:12px;padding:16px var(--nav-gutter) max(24px,env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--border)}
  .m-foot .btn{width:100%}
  .m-foot--pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .m-back{flex:none;display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 var(--nav-gutter);background:var(--surface);border:0;border-bottom:1px solid var(--border);font-family:inherit;text-align:left;cursor:pointer}
  .m-back svg{width:14px;height:14px;flex:none;color:var(--text-tertiary)}
- .m-gt{display:flex;align-items:center;gap:6px;margin:32px 0 0;padding-bottom:4px;text-decoration:none}
+ .m-gt{display:flex;align-items:center;gap:8px;margin:32px 0 0;padding-bottom:4px;text-decoration:none}
  .m-gt svg{width:14px;height:14px;flex:none}
- .m-gt--root{margin-top:32px}
- .m-group:first-child .m-gt{margin-top:32px}
  .m-list{display:grid;grid-template-columns:minmax(0,1fr)}
  .mpanel ul{list-style:none;margin:0;padding:0}
  .m-link{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;margin:0 -12px;padding:0 12px;border-radius:var(--r-md);text-decoration:none}
  /* pressed state: a light fill under the whole row, which stays inside the 24px gutter's optical edge */
- .m-row:active,.m-link:active,.m-act:active,.m-gt--link:active{background:var(--surface-2)}
+ .m-row:active,.m-link:active,.m-gt--link:active{background:var(--surface-2)}
  .m-back:active{background:var(--surface-2)}
- .m-back:focus-visible,.m-row:focus-visible,.m-link:focus-visible,.m-act:focus-visible{outline-offset:-2px}
- @media(hover:hover){.m-row:hover,.m-link:hover,.m-act:hover{background:var(--surface-2)}}
- .m-ai{display:block;margin-top:32px;padding:16px;border-radius:var(--r-md);background:var(--surface-2);text-decoration:none}
- .m-ai>span{display:block;font-size:18px;line-height:26px;color:var(--text)}
- .m-ai small{display:block;margin-top:2px}
+ .m-back:focus-visible,.m-row:focus-visible,.m-link:focus-visible{outline-offset:-2px}
+ @media(hover:hover){.m-row:hover,.m-link:hover{background:var(--surface-2)}}
+ /* the gray card, one component for every mobile menu (brands, promos, AI Labs, Contact sales): 16px padding, 8px radius, title in the Row style, note in the Label style 6px below */
+ .m-cards{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+ .m-cols+.m-card{margin-top:32px}
+ .m-card{display:block;padding:16px;border-radius:var(--r-md);background:var(--surface-2);color:var(--text);text-decoration:none}
+ .m-card__t{display:flex;align-items:center;gap:8px}
+ .m-card__mark svg{display:block;width:20px;height:20px}
+ .m-card small{display:block;margin-top:6px}
+ .m-card__top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+ .m-card__top>svg{flex:none;width:16px;height:16px}
+ .m-card__ic{display:block;width:24px;height:24px}
+ .m-card:active{background:var(--border)}
+ .m-card:focus-visible{outline-offset:-2px}
+ @media(hover:hover){.m-card:hover{background:var(--border)}}
  .m-gcard{margin:0;padding:0}
- .m-ghead{display:flex;align-items:center;gap:12px;min-height:48px}
- .m-ghead svg{display:block;flex:none;width:20px;height:20px}
- .m-gdesc{margin:8px 0 8px}
- .m-gtq{margin-top:32px}
- .m-gtq+.m-gcard{margin-top:16px}
+
  .m-gcard .m-rows{margin:0;padding:0;list-style:none}
- .m-act{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin:0 -12px;padding:8px 12px;border-radius:var(--r-md);color:var(--text);text-decoration:none}
- .m-act b{display:block}
- .m-act svg{flex:none;width:16px;height:16px}
- .m-act--sales{margin-top:32px}
- .m-feats{display:flex;flex-direction:column;gap:12px;margin-top:32px}
- .m-feat{display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:176px;padding:16px;border-radius:var(--r-lg);background:var(--surface-2);color:var(--text);text-decoration:none}
- .m-feat__top{display:flex;align-items:flex-start;justify-content:space-between}
- .m-feat__mark svg{display:block;width:32px;height:32px}
- .m-feat__ic{display:block;width:24px;height:24px}
+ 
  .m-link__main{display:flex;align-items:center;gap:8px;min-width:0}
  .m-link__logo{flex:none;margin-right:4px}
- .m-feat__top>svg{flex:none;width:16px;height:16px}
- .m-feat b{display:block;font-weight:var(--w-regular)}
- .m-feat small{display:block;margin-top:2px}
- .m-feat:active{background:var(--border)}
- .m-feat:focus-visible{outline-offset:-2px}
- @media(hover:hover){.m-feat:hover{background:var(--border)}}
  .m-cols{display:block}
- /* the bar already shows Get started above 420px, so the menu does not repeat it */
- .m-foot--dup{display:none}
- .mpanel .m-foot .m-foot__dup{display:none}
  .m-sec .m-rows{margin:0}
  @media(min-width:640px){
   /* tablet: content runs in two columns, the way the desktop dropdowns do, so labels and arrows stay close and the footer lines up with the columns */
   .m-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:start}
-  .m-group:first-child .m-gt{margin-top:32px}
-  .m-group:nth-child(2) .m-gt{margin-top:32px}
-  .m-gtq{grid-column:1/-1}
-  .m-gtq~.m-gcard{margin-top:16px}
-  .m-feats{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .m-feat{min-height:208px;padding:24px}
+
+  .m-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .m-card{padding:20px}
+  .m-card__top{margin-bottom:24px}
   .m-foot{flex-direction:row}
   .m-foot--pair{column-gap:48px}
   /* the buttons follow the list instead of sitting a screen away from it */
@@ -666,15 +553,16 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!impo
   /* the Commerce-only menu runs the full width of the nav, not half of it */
   .mview--root .m-cols>.m-sec:only-child{grid-column:1/-1}
   /* one step up in type on a tablet: Row 20/28, Label 16/24, 56px rows */
-  .m-row,.m-link,.m-act b,.m-ghead b,.m-feat b,.m-back,.m-ai>span{font-size:20px;line-height:28px}
-  .m-label,.m-gt,.m-act small,.m-feat small,.m-ai small,.m-gdesc{font-size:16px;line-height:24px}
+  :root{--row-size:20px;--row-lh:28px;--label-size:16px;--label-lh:24px}
+  .m-row,.m-link,.m-card__t,.m-back{font-size:20px;line-height:28px}
+  .m-gt,.m-card small{font-size:var(--type-m);line-height:24px}
   .m-row,.m-link{min-height:56px}
  }
  @media (prefers-reduced-motion:reduce){.mview,.mview.is-active{transition-duration:.01ms!important}}
  .mpanel .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border:1px solid transparent;border-radius:var(--r-sm);font-size:var(--type-m);line-height:var(--lh-m);cursor:pointer;background:none;color:var(--text)}
  .mpanel .btn--primary{background:var(--surface-inverse);color:var(--text-inverse)}
  .mpanel .btn--secondary{border-color:var(--border-strong)}
- .mpanel .tag{padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--text-tertiary);font-size:var(--type-s)}
+ .mpanel .tag{padding:1px 6px;border-radius:var(--r-xs);background:var(--surface-2);color:var(--text-tertiary);font-size:var(--type-s)}
  /* the page under the navigation */
  .hero{padding:72px 0}
  .visual,.ov .visual,.h-center .visual,.h-split .visual,.h-below .visual{height:360px!important}
@@ -695,71 +583,46 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!impo
 /* button variation 4: one type size across the main and sub bars */
 /* the Commerce nav items match the sub-brand nav items at 14px in every button variation */
 .stack .commerce-bar .nav-item{font-size:var(--type-s);line-height:var(--lh-s)}
-body[data-bt="4"] .stack .bar{font-size:var(--type-s);line-height:var(--lh-s)}
+
 /* every visibility: no connectors or sub-lines, items left aligned with the mark, generous space (no divider) under each header, four equal columns sized to their content (180px to 260px) */
-body[data-sv] .menu .tile--bare{width:20px;height:24px}
+body.nav .menu .tile--bare{width:20px;height:24px}
 /* Mark: the same 24px tile as the sub-brand bar, so headers keep the shared 24px height and the dividers line up */
-body[data-sv="mark"] .menu .tile--mark{width:24px;height:24px}
-body[data-sv="mark"] .menu .tile--mark svg{width:14px;height:14px}
-body[data-sv] .product__head,body[data-sv] .menu .group__title{display:flex;align-items:center;min-height:24px;padding-bottom:10px;margin-bottom:0;border-bottom:1px solid transparent}
-body[data-sv] :is(.product__head,.menu .group__title){box-sizing:content-box}
-body[data-sv] .menu .group .list{margin-top:12px}
-body[data-sv] .menu--lg .menu__cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:48px}
-body[data-sv] .menu--lg .menu__cols>section{min-width:0}
-body[data-sv] .menu--lg .menu__cols>section{grid-column:span 2}
-body[data-sv] .menu--lg :is(.product,.group){min-width:180px;max-width:260px}
-body[data-sv] .menu--lg .product-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
-body[data-sv] .menu--lg .group-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+
+body.nav .product__head,body.nav .menu .group__title{display:flex;align-items:center;min-height:24px;padding-bottom:10px;margin-bottom:0;border-bottom:1px solid transparent}
+body.nav :is(.product__head,.menu .group__title){box-sizing:content-box}
+body.nav .menu .group .list{margin-top:12px}
+body.nav .menu--lg .menu__cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:48px}
+body.nav .menu--lg .menu__cols>section{min-width:0}
+body.nav .menu--lg .menu__cols>section{grid-column:span 2}
+body.nav .menu--lg :is(.product,.group){min-width:180px;max-width:260px}
+
+body.nav .menu--lg .group-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
 @media (prefers-reduced-motion:reduce){.menu,.menu *,.nav-item::before{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 /* second section (placeholder) */
 .more{min-height:100vh;padding:96px 0;background:#fff;color:#000}
 .more .wrap{display:flex;flex-direction:column;gap:16px}
 .more h2{font-weight:500;font-size:40px;line-height:48px}
-.more .desc{color:#344054}
+.more .desc{color:var(--text-secondary)}
 .more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
-.more-card{height:280px;border-radius:4px;background:conic-gradient(#ebebeb 25%,#fafafa 0 50%,#ebebeb 0 75%,#fafafa 0) 0 0/96px 96px}
+.more-card{height:280px;border-radius:var(--r-xs);background:conic-gradient(#ebebeb 25%,#fafafa 0 50%,#ebebeb 0 75%,#fafafa 0) 0 0/96px 96px}
 @media(max-width:820px){.more{padding:64px 0}.more-grid{grid-template-columns:1fr}}
 /* No container: no bar fill or border. The nav sits on the page and scrolls away with it, the Commerce row first, then the sub-brand row.
    A hairline separates the two rows. On dark pages the links, logo, marks and buttons invert; dropdowns stay white cards. */
-body[data-nl="none"]{--bar-line:rgba(0,0,0,.12)}
-body[data-nl="none"].dark{--bar-line:rgba(255,255,255,.2)}
-body[data-nl="none"] .stack,body[data-nl="none"] .stack.has-sub{position:relative;top:auto;background:transparent;transform:none;transition:none}
-body[data-nl="none"] .stack :is(.commerce-bar,.sub-bar),body[data-nl="none"] .stack .bar{background:transparent;border-bottom:0}
-body[data-nl="none"] .stack.has-sub .commerce-bar .bar::after{content:"";position:absolute;left:var(--bar-x);right:var(--bar-x);bottom:0;height:1px;background:var(--bar-line)}
-body[data-nl="none"] .menu{color:var(--text)}
-body[data-nl="none"].dark .stack{color:#fff}
-body[data-nl="none"].dark .stack .logo img{filter:invert(1)}
-body[data-nl="none"].dark .stack .sub-bar__label :is(.pk-ic,.bi){filter:invert(1)}
-body[data-nl="none"].dark .stack .nav-item::before{background:rgba(255,255,255,.16)}
-body[data-nl="none"].dark :is(.bar-cta,.sub-bar__right) .btn--primary{background:#fff;color:#000}
-body[data-nl="none"].dark :is(.bar-cta,.sub-bar__right) .btn--primary:hover{background:#e4e7ec}
-body[data-nl="none"].dark :is(.bar-cta,.sub-bar__right) .btn--secondary{border-color:#fff;color:#fff}
-body[data-nl="none"].dark :is(.bar-cta,.sub-bar__right) .btn--secondary:hover{background:rgba(255,255,255,.16)}
-body[data-nl="none"].dark .m-toggle{color:#fff}
-body[data-nl="none"].dark .m-toggle--global:hover{background:rgba(255,255,255,.16)}
-body[data-nl="none"].dark .m-toggle--sub{border-color:#fff}
-body[data-nl="none"].dark :is(.nav-item,.logo,.sub-bar__label,.m-toggle,.bar-cta .btn,.sub-bar__right .btn):focus-visible{outline-color:#fff}
+
 /* No container, spacing: the sub row sits as far below the hairline as the Commerce row sits above it */
-@media(min-width:1140px){
- body[data-nl="none"] .stack.has-sub .sub-bar .bar{height:calc(var(--sub-h) + 10px);padding-top:18px}
-}
+
 /* No container, scroll. The nav is not sticky; scroll position drives it directly (compositor only, so it stays smooth).
    Two rows: the Commerce row fades out while the sub-brand row slides up over it, the pair pinned for those 72px; then the
    sub-brand row dissolves and scrolls away. Commerce alone: the row dissolves at half speed, then is gone.
    Browsers without scroll-driven animations just scroll the nav away with the page. */
-body[data-nl="none"] .stack.has-sub.up{transform:none}
+
 @media(min-width:1140px) and (prefers-reduced-motion:no-preference){
  @supports (animation-timeline:scroll()){
   @keyframes nav-pin{to{transform:translateY(72px)}}
   @keyframes nav-fold{to{transform:translateY(-72px)}}
   @keyframes nav-fade{to{opacity:0}}
   @keyframes nav-dissolve{to{opacity:0;transform:translateY(28px)}}
-  body[data-nl="none"] .stack.has-sub{animation-name:nav-pin;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root);animation-range:0px 72px}
-  body[data-nl="none"] .stack.has-sub .commerce-bar{animation-name:nav-fade;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root);animation-range:0px 36px}
-  body[data-nl="none"] .stack.has-sub .sub-bar{animation-name:nav-fold;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root);animation-range:0px 72px}
-  body[data-nl="none"] .stack.has-sub .sub-bar .bar{animation-name:nav-dissolve;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root);animation-range:72px 136px}
-  body[data-nl="none"] .stack:not(.has-sub) .commerce-bar .bar{animation-name:nav-dissolve;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root);animation-range:0px 64px}
-  body[data-nl="none"] .stack.has-sub .sub-bar{will-change:transform}
+
  }
 }
 /* Get started and Log in: the dropdown language, a white rounded card with gray cards and plain links inside */
@@ -769,14 +632,13 @@ body[data-nl="none"] .stack.has-sub.up{transform:none}
 .gm-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 -24px -24px}
 .gm-cards .feat{padding:24px}
 .mod ul{list-style:none;margin:0;padding:0}
-.gm-strip{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:16px;padding:14px 20px;background:var(--surface-2);border-radius:14px;font-size:14px;line-height:19.6px;transition:background-color .45s var(--ease)}
-.gm-strip:hover{background:#e8ecf2}
-.gm-strip .strip__text{display:flex;align-items:center;gap:8px}
-.gm-strip .strip__title{font-weight:var(--w-medium);font-size:15px}
+.gm-strip{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:16px;padding:14px 20px;background:var(--surface-2);border-radius:var(--r-lg);font-size:var(--type-s);line-height:19.6px;transition:background-color .45s var(--ease)}
+.gm-strip:hover{background:var(--surface-3)}
+
 .gm-go{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .gm-go svg{width:11px;height:11px;transition:transform .5s var(--ease-out)}
 .gm-strip:hover .gm-go svg{transform:translateX(4px)}
-@media(max-width:700px){.gm-cards,.gm-grid{grid-template-columns:1fr}.mod{padding:24px}}
+@media(max-width:700px){.gm-cards{grid-template-columns:1fr}.mod{padding:24px}}
 /* dropdowns with feature cards: the columns keep their natural width and the cards sit beside them */
 .menu:not(.menu--lg) .menu__cols:has(>.feats){display:flex}
 .menu__cols>.feats{flex:0 1 480px;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -786,24 +648,20 @@ body[data-nl="none"] .stack.has-sub.up{transform:none}
 .menu:has(>.menu__main){padding:0;background:var(--surface-2)}
 .menu__main{padding:32px 28px;background:var(--surface);border-radius:var(--r-xl)}
 .menu:has(>.menu__main)>:is(.strip,.gm-strip){margin:0;padding:16px 28px 18px;background:transparent;border-radius:0}
-.menu:has(>.menu__main)>:is(.strip,.gm-strip):hover{background:#e8ecf2}
+.menu:has(>.menu__main)>:is(.strip,.gm-strip):hover{background:var(--surface-3)}
 /* Get started: brand header above each column, cards 8px apart and 8px from the container edges */
-.gm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.gm-col{display:flex;flex-direction:column;gap:16px}
+
 .gm-head{display:flex;flex-direction:column;gap:4px;padding:0 24px}
-.gm-brand{display:flex;align-items:center;gap:8px;height:24px;font-size:14px;line-height:19.6px;font-weight:var(--w-medium)}
+.gm-brand{display:flex;align-items:center;gap:8px;height:24px;font-size:var(--type-s);line-height:19.6px;font-weight:var(--w-medium)}
 .gm-brand .bi,.gm-brand .bi svg{width:18px;height:18px}
-.gm-tag{margin:0;font-size:13px;line-height:18.2px;color:var(--text-tertiary);white-space:normal!important}
-.gm-stack{display:flex;flex-direction:column;gap:8px;flex:1}
-.gm-stack .feat{position:relative;flex:1;min-height:92px;justify-content:flex-end;gap:0;padding:20px 24px}
-.gm-stack .feat__go{position:absolute;top:20px;right:24px}
+.gm-tag{margin:0;font-size:var(--type-s);line-height:18.2px;color:var(--text-tertiary);white-space:normal!important}
+
 .menu--cta .menu__main{padding:24px 8px 16px}
-.menu--cta .gm-grid{grid-template-columns:repeat(2,288px)}
-.mod .gm-grid{margin:0 -24px}
+
 /* Log in dropdown: just the two cards, 8px from the edges */
 .menu--login{padding:8px}
 .menu--login .gm-cards{margin:0;grid-template-columns:repeat(2,248px)}
-.menu:has(>.menu__main)>:is(.strip,.gm-strip) .strip__text{gap:12px}
+
 /* cards fill the space: they sit 8px from the menu's top, right and bottom edges while their text keeps the column grid */
 .menu:has(.menu__cols>:is(.card,.feats,.promo)){padding-top:32px;padding-bottom:32px}
 .menu__cols>:is(.feats,.promo){align-self:stretch;margin:-24px -20px -24px 0}
@@ -811,59 +669,52 @@ body[data-nl="none"] .stack.has-sub.up{transform:none}
 .menu__cols>.feats .feat{padding:24px}
 .menu .promo{padding:24px}
 /* a light outer border on the bars; the hover and active pill is a faint dark tint so it reads on the translucent bar over any page */
-body[data-nl] .commerce-bar,body[data-nl] .sub-bar{border-color:#e4e7ec}
+body.nav .commerce-bar,body.nav .sub-bar{border-color:var(--border-subtle)}
 .stack .nav-item::before{background:var(--surface-2)}
 /* the divider between the Commerce bar and the sub-brand bar is a 1px hairline, translucent so it reads on light and dark pages */
 .stack.has-sub:not(.sub-only) .sub-bar{border-top-color:rgba(16,24,40,.18)}
-/* Variant A: the sub-brand bar reads "Solutions / Brand" with no mark; dropdown brands get a small icon and a one-line description */
-.sub-bar__pre{color:var(--text-tertiary);font-weight:var(--w-regular)}
-body[data-sv] .menu .tile--glyph{width:20px;height:20px}
+/* the sub-brand bar reads "Solutions / Brand" with no mark; dropdown brands get a small icon and a one-line description */
+
+body.nav .menu .tile--glyph{width:20px;height:20px}
 .menu .tile--bare.tile--glyph svg{width:18px;height:18px}
 .menu .tile--bare.tile--glyph svg path{fill:none}
-.bi.bi--glyph svg path{fill:none}
+
 /* icon and name share a line; the description sits beneath, flush with the icon */
-body[data-sv] .product__head{display:grid;grid-template-columns:18px 1fr;column-gap:8px;row-gap:2px;align-items:center}
+body.nav .product__head{display:grid;grid-template-columns:18px 1fr;column-gap:8px;row-gap:2px;align-items:center}
 .product__text{display:contents}
 .product__head .tile{grid-column:1;grid-row:1}
 .product__name{grid-column:2;grid-row:1}
 .product__tag{grid-column:1 / -1;grid-row:2}
-.product__tag{display:block;white-space:nowrap;font-size:13px;line-height:18px}
+.product__tag{display:block;white-space:nowrap;font-size:var(--type-s);line-height:var(--lh-s)}
 /* More dropdown: plain links line up with the group links beside them */
 .more__plain--pad{padding-top:74px}
-body[data-sv] .menu .more__plain:not(.more__plain--pad) .list{margin-top:0}
+body.nav .menu .more__plain:not(.more__plain--pad) .list{margin-top:0}
 /* the gap between the nav and the actions is whatever space is left; More keeps it at 48px or more */
-body[data-nl="panel"] .bar__right>.nav,body[data-nl="panel"] .nav--sub{margin-right:0}
+
 /* Get started is the Commerce bar's one filled button; with a sub bar showing, the brand's black button leads and it steps back to an outline */
 /* collapsed navigation: a plain "Menu" label, no dividers, tighter items, dropdown items hug their caret, buttons full width only on small screens */
-.m-toggle--sub{height:auto;padding:8px 0;border:0;border-radius:0}
-.m-cta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
-.m-cta .btn{width:auto}
-@media(max-width:640px){.m-cta{flex-direction:column;align-items:stretch}.m-cta .btn{width:100%}}
+
 /* the collapsed menu is one full-height surface so its views can swap in place without the panel changing size */
 
-/* ===== Variant 9: hybrid from research round 1, built on A ===== */
+/* ===== sub-brand bar, dropdown cards and spacing ===== */
 /* Brand cards: a visible card with an arrow, so they read as links and not as headers (3 of 4 participants) */
-body[data-sv] .menu .product__head{display:grid;grid-template-columns:20px 1fr 14px;column-gap:10px;row-gap:4px;align-items:center;padding:14px 16px;margin-bottom:10px;border-radius:var(--r-lg);background:var(--surface-2);cursor:pointer}
-body[data-sv] .menu .product__head .product__tag{display:block;grid-column:1 / -1;grid-row:2;white-space:normal;font-size:13px;line-height:18px;color:var(--text-tertiary)}
+body.nav .menu .product__head{display:grid;grid-template-columns:20px 1fr 14px;column-gap:8px;row-gap:4px;align-items:center;padding:14px 16px;margin-bottom:10px;border-radius:var(--r-lg);background:var(--surface-2);cursor:pointer}
+body.nav .menu .product__head .product__tag{display:block;grid-column:1 / -1;grid-row:2;white-space:normal;font-size:var(--type-s);line-height:var(--lh-s);color:var(--text-tertiary)}
 .menu .product__name::after{display:none}
 .menu .product__go{grid-column:3;grid-row:1;display:grid;place-items:center;opacity:.55;transition:opacity .3s var(--ease),transform .5s var(--ease-out)}
 .menu .product__go svg{width:12px;height:11px}
-.menu .product__head:hover,.menu .product__head:focus-visible{background:#e8ecf2}
+.menu .product__head:hover,.menu .product__head:focus-visible{background:var(--surface-3)}
 .menu .product__head:hover .product__go,.menu .product__head:focus-visible .product__go{opacity:1;transform:translateX(3px)}
-body[data-sv] .menu--lg .product{min-width:270px;max-width:320px}
+body.nav .menu--lg .product{min-width:270px;max-width:320px}
 .menu .tree{padding:2px 0 0 16px}
 /* Industries and Teams leave the product columns: Teams becomes "By role" with a one-line descriptor, Industries is its own item */
-.group__desc{margin:-8px 0 16px;max-width:240px;font-size:14px;line-height:19.6px;color:var(--text-tertiary)}
-body[data-sv] .menu--lg .group-row--solo{grid-template-columns:minmax(0,1fr)}
+.group__desc{margin:-8px 0 16px;max-width:240px;font-size:var(--type-s);line-height:19.6px;color:var(--text-tertiary)}
+
 .menu .list--2{display:grid;grid-template-columns:repeat(2,minmax(150px,1fr));column-gap:40px;row-gap:12px}
 /* Sub bar stays white. Identity reads "brand mark and name, left aligned, then a thin divider and the nav */
 .sub-bar__div{display:none}
 .sub-bar__id{flex:none;align-self:stretch;display:flex;align-items:stretch;margin-right:16px;white-space:nowrap}
-.sub-bar__pre{display:flex;align-items:center;padding-right:16px;color:var(--text-tertiary);font-weight:var(--w-regular);transition:color .3s var(--ease)}
-.sub-bar__pre:hover,.sub-bar__pre:focus-visible{color:var(--text)}
-.sub-bar__sep{align-self:center;display:grid;place-items:center;padding:0 10px}
-.sub-bar__sep svg{width:5px;height:7px}
-.sub-bar__pre{padding-right:0}
+
 @media(min-width:1140px){.sub-bar__id{width:189px;margin-right:0}}
 .sub-bar__id .sub-bar__label{align-self:stretch;margin-right:0;font-weight:var(--w-regular)}
 /* Get started: one heading, two top-aligned columns split by a hairline, the trial tinted inside the BigCommerce column. No cards, no rules between items; a soft gray hover only */
@@ -873,10 +724,10 @@ body[data-sv] .menu--lg .group-row--solo{grid-template-columns:minmax(0,1fr)}
 .gm-colx{display:flex;flex-direction:column;gap:0;padding:0 0 0 12px}
 .gm-colx:first-child{padding:0 12px 0 0;border-right:1px solid rgba(0,0,0,.07)}
 .gm-pairs .gm-head{padding:0 12px 16px}
-.gm-pairs .gm-brand{height:auto;gap:10px;font-size:16px;line-height:22.4px}
+.gm-pairs .gm-brand{height:auto;gap:8px;font-size:var(--type-m);line-height:22.4px}
 .gm-mk{display:inline-flex;flex:none}
 .gm-mk svg{display:block;height:20px;width:auto}
-.gm-link{display:block;padding:6px 12px;line-height:20px;border-radius:12px;color:#000;transition:background-color .2s var(--ease)}
+.gm-link{display:block;padding:6px 12px;line-height:20px;border-radius:var(--r-lg);color:#000;transition:background-color .2s var(--ease)}
 .gm-link:hover,.gm-link:focus-visible{background:var(--surface-2)}
 .gm-lt{font-weight:var(--w-medium)}
 .mod .gm-pairs{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 0 0}
@@ -892,12 +743,12 @@ body[data-sv] .menu--lg .group-row--solo{grid-template-columns:minmax(0,1fr)}
 .sol-cols .gm-link{display:flex;align-items:center;gap:8px;font-weight:var(--w-regular)}
 .sol-cols .gm-lt{font-weight:inherit}
 .menu--lg .menu__main{padding:24px 8px 16px}
-/* ===== Variant 10: V9 with one change: the Solutions dropdown is laid out like Get started (a column per brand, plus By role), each brand column opening with an Explore link. Commerce logo is iris. ===== */
+/* ===== Solutions dropdown: a column per brand, plus By role ===== */
 .sub-bar__label svg{display:block;height:24px;width:auto}
 .sub-bar__id .sub-bar__label svg{transform:translateY(-1px)}
 /* the brand mark sits at the left edge and its nav follows it directly (no Solutions breadcrumb, no alignment to the Commerce bar's nav) */
 @media(min-width:1140px){.sub-bar__id{width:auto;margin-right:0}}
-.sub-bar__id .sub-bar__label{gap:10px;margin-right:0;font-size:var(--type-s);line-height:var(--lh-s);font-weight:var(--w-regular)}
+.sub-bar__id .sub-bar__label{gap:8px;margin-right:0;font-size:var(--type-s);line-height:var(--lh-s);font-weight:var(--w-regular)}
 /* a thin vertical line separates the brand from its nav */
 .sub-bar__div{display:block;flex:none;align-self:center;width:1px;height:24px;background:var(--border);margin:0 2px}
 .sub-bar__id .sub-bar__label{margin-right:0}
@@ -906,31 +757,29 @@ body[data-sv] .menu--lg .group-row--solo{grid-template-columns:minmax(0,1fr)}
 .menu--bsw{width:auto;min-width:224px}
 .menu--bsw .menu__main{padding:8px}
 .brsw2{display:flex;flex-direction:column;gap:2px}
-.brsw2__a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;color:#000;white-space:nowrap;transition:background-color .2s var(--ease)}
+.brsw2__a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-md);color:#000;white-space:nowrap;transition:background-color .2s var(--ease)}
 .brsw2__a:hover,.brsw2__a:focus-visible{background:var(--surface-2)}
 .brsw2__a .ck{margin-left:auto}
 .brsw2__m svg{display:block;height:24px;width:auto}
 @media(max-width:1139px){.brsw2__btn{display:none}}
 /* Solutions brand cards read as links: outlined instead of a flat gray fill, a clear black arrow, and on hover a darker outline, a tint, an underlined name and the arrow sliding right */
-body[data-sv] .menu .product__head{background:#fff;box-shadow:inset 0 0 0 1px var(--border);transition:box-shadow .25s var(--ease),background-color .25s var(--ease)}
+body.nav .menu .product__head{background:#fff;box-shadow:inset 0 0 0 1px var(--border);transition:box-shadow .25s var(--ease),background-color .25s var(--ease)}
 .menu .product__go{opacity:1;color:#000}
 .menu .product__go svg{width:14px;height:13px}
-body[data-sv] .menu .product__head:hover,body[data-sv] .menu .product__head:focus-visible{background:var(--surface-2);box-shadow:inset 0 0 0 1px #667085}
+body.nav .menu .product__head:hover,body.nav .menu .product__head:focus-visible{background:var(--surface-2);box-shadow:inset 0 0 0 1px #667085}
 .menu .product__head:hover .product__name,.menu .product__head:focus-visible .product__name{text-decoration:underline;text-underline-offset:3px}
 .menu .product__head:hover .product__go,.menu .product__head:focus-visible .product__go{opacity:1;transform:translateX(4px)}
-/* ===== Variant 12: the brand columns in Solutions are gray cards, like the Developers column in Product Features. By role stays white. ===== */
+/* ===== Solutions dropdown: the brand columns are gray cards, like the Developers column. By role stays white. ===== */
 :root{--bar-h:62px;--sub-h:49px}
 .stack .commerce-bar .bar-cta .btn{padding:8px 12px;font-size:var(--type-s);line-height:var(--lh-s)}
 .menu--lg .menu__main{padding:8px}
 .sol-cols{gap:8px;padding:0}
 .sol-cols .gm-colx,.sol-cols .gm-colx:first-child,.sol-cols .gm-colx:last-child{border-right:0}
-.sol-cols .gm-colx--card,.sol-cols .gm-colx--card:first-child{padding:24px 12px 16px;border-radius:var(--r-xl);background:var(--surface-2)}
-.sol-cols .gm-colx--card .gm-head{padding:0 12px 12px}
-.sol-cols .gm-colx--card .gm-link:hover,.sol-cols .gm-colx--card .gm-link:focus-visible{background:#e4e7ec}
+
 .sol-cols .gm-colx:not(.gm-colx--card){padding:24px 12px 16px}
 /* Solutions and Get started links use the same hover as the other dropdowns: no pill; the label goes medium, slides 4px and shows an arrow, and the other links in the column fade */
 .gm-pairs .gm-link{transition:opacity var(--focus-return-time) var(--ease-soft) var(--focus-return-delay),color .35s var(--ease)}
-.gm-pairs .gm-link:hover,.gm-pairs .gm-link:focus-visible,.sol-cols .gm-colx--card .gm-link:hover,.sol-cols .gm-colx--card .gm-link:focus-visible{background:transparent;transition:opacity var(--focus-active-time) var(--ease) 0s,color .35s var(--ease)}
+.gm-pairs .gm-link:hover,.gm-pairs .gm-link:focus-visible{background:transparent;transition:opacity var(--focus-active-time) var(--ease) 0s,color .35s var(--ease)}
 .gm-pairs .gm-link{font-weight:var(--w-regular)}
 .gm-pairs .gm-lt{font-weight:inherit;display:inline-block;transition:transform .6s var(--ease-out),font-weight .3s var(--ease)}
 .gm-pairs .gm-lt::after{content:"\2192";display:inline-block;margin-left:.45em;opacity:0;filter:blur(2px);transform:translateX(-30%);transition:opacity .4s var(--ease-soft),filter .4s var(--ease-soft),transform .6s var(--ease-out)}
@@ -952,7 +801,7 @@ body[data-sv] .menu .product__head:hover,body[data-sv] .menu .product__head:focu
 /* Dropdown labels (group titles, product names) a step above the links: 16px against 14px */
 .menu .group__title,.menu .product__name,.feat__t,.gm-pairs .gm-brand{font-size:var(--type-m);line-height:var(--lh-m);font-weight:var(--w-medium)}
 /* Promo cards get an icon on top like the feature cards: icon at the top, negative space, then the text */
-.menu .promo{justify-content:space-between;gap:28px}
+.menu .promo{justify-content:space-between;gap:24px}
 /* Solutions brand cards are feature cards: mark on top, name and description at the bottom, the whole card is the link */
 .sol-cols{align-items:stretch}
 .sol-cols>.feat{padding:24px;min-height:232px}
@@ -995,7 +844,6 @@ SVG.caret='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidd
 var esc = function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
 var slug = function(s){return s.toLowerCase().replace(/&/g,'and').replace(/™/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
 /* the host page swaps this line to pick the variant, menu marks and starting page */
-var CFG = {sv:'black',bt:1,sl:true,nl:'full',feats:true,start:''};
 var curPath = '/';
 var BRAND = {
   bc:{name:'BigCommerce',tag:'Ecommerce platform for B2C and B2B',blurb:'Open SaaS ecommerce platform for B2C and B2B brands.',base:'/bigcommerce',home:'/bigcommerce/product-overview',logo:SVG.bcLogo,mark:SVG.bcMark,cls:'dark'},
@@ -1016,7 +864,6 @@ var SOL = [
  {k:'fdx',name:'Feedonomics',desc:'Feed management for ads & agentic commerce',bg:'#cfdcff',home:'/feedonomics/product-overview',items:LB('fdx',['Product overview','AI Data Enrichment','Agentic Commerce','Ecommerce Platform Sync','Advertising','Marketplaces','Order Orchestration','Integrations'])},
 ];
 reg('/ai-labs','AI Labs','cm'); reg('/lorem-ipsum','Lorem Ipsum','cm');
-var AILABS = {k:'ai',name:'AI Labs',desc:'Experiments & early access in agentic commerce',bg:'#e3d9fb',home:'/ai-labs',items:[1,2,3,4,5,6,7,8].map(function(){ return {l:'Lorem Ipsum',p:'/lorem-ipsum'}; })};
 
 var GL = function(pre,l,o){ o=o||{}; var p='/'+pre+'/'+slug(l); reg(p,l,'cm'); var it={l:l,p:p}; for(var k in o) it[k]=o[k]; return it; };
 var gl = function(pre,arr){ return arr.map(function(x){ return typeof x==='string' ? GL(pre,x) : GL(pre,x.l,x); }); };
@@ -1171,7 +1018,7 @@ var HB_IN=['Fashion and apparel','Health and beauty','Home and garden','B2B and 
 var HB_SO=['B2B commerce','Checkout and payments','Feed management','Headless commerce'];
 var HB_GROUPS=[{g:'tp',label:'Topics',vals:HB_TOPICS,open:true},{g:'br',label:'Brand',vals:['BigCommerce','Feedonomics'],open:false},{g:'ch',label:'Channels',vals:HB_CH},{g:'in',label:'Industries',vals:HB_IN},{g:'so',label:'Solutions',vals:HB_SO}];
 var BN={cm:'Commerce',bc:'BigCommerce',fdx:'Feedonomics'};
-var HB_PRE={cm:'/learning',bc:'/bigcommerce',fdx:'/feedonomics'};
+
 /* brand, title, date, topic, channels, industry, solution (indexes, -1 = none), type (default Blog), minutes (guides, reports, webinars) */
 var HB_RAW=[
  ['cm','What agentic commerce means for merchants in 2027','2026-10-15',0,[4],-1,-1],
@@ -1273,7 +1120,7 @@ var PLAY='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidde
 
 function hbOpt(g,v){ return '<label class="hb-opt"><input type="checkbox" data-g="'+g+'" value="'+esc(v)+'"><span class="hb-ot">'+esc(v)+'</span><span class="hb-oc"></span></label>'; }
 var HB_TILES=[['blog','News, insights and how-tos.'],['guides','Playbooks, benchmarks and research.'],['webinars','Live and on-demand sessions.']];
-function hbMeta(p){ return p.type==='Blog'?CAL+'<span>'+fmtDate(p.d)+'</span>':p.type==='Webinar'?PLAY+'<span>'+p.min+' min watch</span>':BOOK+'<span>'+p.min+' min read</span>'; }
+
 function hbModules(brand){
   var scope = brand==='cm' ? POSTS : POSTS.filter(function(p){ return p.b===brand; });
   var tiles = HB_TILES.map(function(t){
@@ -1386,27 +1233,19 @@ function initHub(brand,key){
 
 /* ---------- markup builders ---------- */
 var href = function(p){ return /^https?:/.test(p||'') ? p : '#'+(p||'/'); };
-var SOLBG = {bc:'#e4e7ec',fdx:'#cfdcff'};
+
 var SHAPE = {
  bc:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M20 0V20H0Z"/></svg>',
  fdx:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 0L20 10L10 20L0 10Z"/></svg>'
 };
-/* small sub-brand icon for the current visibility setting: mark (white on black), black mark, bare shape, or nothing */
-function brandIcon(k){
-  var sv = CFG.sv, b = BRAND[k];
-  if(sv==='text' || !b || !b.mark) return '';
-  if(sv==='shape') return '<span class="bi">'+SHAPE[k]+'</span>';
-  if(sv==='black'||sv==='mark-only') return '<span class="bi">'+b.mark+'</span>';
-  return '<span class="pk-ic" style="background:#000">'+b.mark+'</span>';
-}
-/* Variant A: dropdowns show a small line icon for each brand (what it is), not its logo mark */
+/* small black brand mark beside a brand name in the bars and pickers */
+function brandIcon(k){ var b = BRAND[k]; return b && b.mark ? '<span class="bi">'+b.mark+'</span>' : ''; }
+/* dropdowns show a small line icon for each brand (what it is), not its logo mark */
 var GLYPH = {
  bc:'<path d="M3 9l1.6-5h14.8L21 9M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M5 12v8h14v-8M10 20v-4h4v4"/>',
  fdx:'<circle cx="5" cy="12" r="2"/><path d="M7 12h3c3 0 3-6 7-6h4M10 12h11M10 12c3 0 3 6 7 6h4"/>'
 };
 function glyph(k,cls){ return '<svg'+(cls?' class="'+cls+'"':'')+' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+GLYPH[k]+'</svg>'; }
-/* tile on the product heads in the Solutions menu */
-function brandTile(k){ return '<span class="tile tile--bare tile--glyph">'+glyph(k)+'</span>'; }
 var ARR = '<svg viewBox="0 0 12 11" aria-hidden="true"><path d="M11.2217 5.0166C11.4167 5.21188 11.4169 5.52845 11.2217 5.72363L6.20508 10.7402L5.85156 10.3857L5.49805 10.0322L9.66211 5.86719H0V4.86719H9.6582L5.49805 0.707031L6.20508 0L11.2217 5.0166Z" fill="currentColor"/></svg>';
 var CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function linkHTML(it){
@@ -1417,10 +1256,7 @@ function linkHTML(it){
 function textBtnHTML(it){ return '<li><a class="link link--cta" href="'+href(it.p)+'"><span class="link__label">'+esc(it.l)+'</span></a></li>'; }
 function listHTML(items,cls){ return '<ul class="list'+(cls?' '+cls:'')+'">'+items.map(function(it){ return it.cta ? textBtnHTML(it) : linkHTML(it); }).join('')+'</ul>'; }
 function groupHTML(g,d){ return '<div class="group'+(d==null?'':' reveal')+'"'+(d==null?'':' style="--d:'+d+'"')+'><p class="group__title">'+esc(g.title)+'</p>'+(g.desc?'<p class="group__desc">'+esc(g.desc)+'</p>':'')+listHTML(g.items,g.n===2?'list--2':'')+'</div>'; }
-function productHTML(g){
-  var k = g.head.k;
-  return '<div class="product"><a class="product__head" href="'+href(g.head.p)+'">'+brandTile(k)+'<span class="product__text"><span class="product__name">'+esc(g.head.l)+'</span><span class="product__tag">'+esc(BRAND[k].tag)+'</span></span><span class="product__go" aria-hidden="true">'+ARR+'</span></a><ul class="tree">'+g.items.map(linkHTML).join('')+'</ul></div>';
-}
+
 function promoHTML(c,d){
   return '<a class="promo feat reveal" style="--d:'+d+'" href="'+href(c.links[0].p)+'"><span class="feat__top"><svg class="feat__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FICON[c.icon]+'</svg><span class="feat__go" aria-hidden="true">'+ARR+'</span></span><span class="feat__b"><span class="feat__t">'+esc(c.kicker)+'</span><span class="feat__d">'+esc(c.headline)+'</span></span></a>';
 }
@@ -1446,7 +1282,7 @@ function featCols(id,m){
   return '';
 }
 function featsHTML(id){
-  var f = FEATS[id]; if(!CFG.feats || !f || MENU[id].cols.some(function(c){ return c.card; })) return '';
+  var f = FEATS[id]; if(!f || MENU[id].cols.some(function(c){ return c.card; })) return '';
   return '<div class="feats'+(f.stack?' feats--stack':'')+'">'+f.cards.map(function(c,k){
     return '<a class="feat reveal" style="--d:'+(k+3)+'" href="'+href(c.p)+'"><span class="feat__top">'+('<svg class="feat__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FICON[c.i]+'</svg>')+'<span class="feat__go" aria-hidden="true">'+ARR+'</span></span><span class="feat__b"><span class="feat__t">'+esc(c.t)+'</span><span class="feat__d">'+esc(c.d)+'</span></span></a>';
   }).join('')+'</div>';
@@ -1493,73 +1329,22 @@ function navItemHTML(n,nested){
   return '<li><a class="nav-item'+cur+'" href="'+href(n.p)+'"'+(on?' aria-current="page"':'')+'><span class="nav-item__label">'+esc(n.l)+'</span></a></li>';
 }
 var CHECK = '<svg class="ck" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#000" stroke-width="1.5"/></svg>';
-var tile = function(s){ return brandIcon(s.k); };
-var markOf = function(k){ return k==='bc'?SVG.bcMark:SVG.fdxMark; };
-var cmTile = '<span class="pk-ic cm" style="background:#dfdfff">'+SVG.commerceMark+'</span>';
-function brandsPanelHTML(brand){
-  var items = [{k:'cm',name:'Commerce',desc:'AI-driven solutions for next-generation commerce',home:'/',ic:cmTile}].concat(SOL.map(function(s){ return {k:s.k,name:s.name,desc:s.desc,home:s.home,ic:tile(s,markOf(s.k))}; }));
-  var rows = items.map(function(it){
-    var here = it.k===brand;
-    return '<a class="pk'+(here?' on':'')+'" href="'+href(it.home)+'"'+(here?' aria-current="true"':'')+'>'+it.ic+'<span class="pk-n">'+esc(it.name)+'</span>'+(here?CHECK:'')+'</a>';
-  });
-  return '<div class="panel pop fl" data-menu="brands" hidden><div class="pop-list">'+rows[0]+'</div><div class="sth-d sol-div"></div><div class="pop-list">'+rows.slice(1).join('')+'</div></div>';
-}
-function loginPanelHTML(){
-  var rows = SOL.map(function(s){
-    return '<a class="pk s" href="'+href(CTA[s.k].login)+'">'+tile(s,markOf(s.k))+'<span class="pk-n">'+esc(s.name)+'</span></a>';
-  }).join('');
-  return '<div class="panel pop r" data-menu="login" hidden><div class="sth"><div class="sth-t">Log in to</div><div class="sth-d"></div></div><div class="pop-list">'+rows+'</div></div>';
-}
-function navHTML(brand){
-  return NAV[brand].map(function(n){
-    if(n.m) return '<button class="ni" type="button" data-trigger="'+n.m+'" aria-haspopup="true" aria-expanded="false"><span>'+n.l+'</span>'+SVG.chev+'</button>';
-    return '<a class="ni" href="'+href(n.p)+'">'+n.l+'</a>';
-  }).join('');
-}
 function ctasHTML(brand){
   var c = CTA[brand];
   return '<div class="btns"><a class="btn" href="'+href(c.primary.p)+'">'+esc(c.primary.l)+'</a><a class="tl" href="'+href(c.secondary.p)+'"><span>'+esc(c.secondary.l)+'</span>'+SVG.arrowRight+'</a></div>';
 }
-function rightHTML(brand){
-  if(brand==='cm') return '<div class="hdr-r"><a class="login" href="#/contact-sales">Contact sales</a><button class="login" type="button" data-modal="login" aria-haspopup="dialog">Log in</button><button class="cta" type="button" data-modal="started" aria-haspopup="dialog">Get started</button></div>';
-  var c = CTA[brand];
-  return '<div class="hdr-r">'+'<a class="login" href="'+href(c.login)+'">Log in</a><a class="cta" href="'+href(c.primary.p)+'">'+esc(c.primary.l)+'</a></div>';
-}
-function switcherHTML(brand){
-  var b = BRAND[brand], home = brand==='cm' ? '#/' : href(b.home);
-  return '<span class="bgrp"><a class="'+(brand==='cm'?'logo':'bl')+'" href="'+home+'" aria-label="'+b.name+' home" title="'+b.name+' home">'+b.logo+'</a></span>';
-}
 
-/* ---------- parent strip ---------- */
-function stripHTML(brand){
-  var here = norm(readPath());
-  var item = function(label,path,on){ return '<a class="sl'+(on?' on':'')+'" href="'+href(path)+'"'+(on?' aria-current="'+(path.charAt(0)==='/'&&path.split('/').length>2||/^\/(customers|company|partners|contact-sales)$/.test(path)?'page':'true')+'"':'')+'><span class="slt">'+esc(label)+'</span></a>'; };
-  var left = item('Commerce','/',brand==='cm')+['bc','fdx'].map(function(k){ return item(BRAND[k].name,BRAND[k].home,k===brand); }).join('');
-  var right = [['Customers','/customers'],['Company','/company'],['Partners','/partners'],['Contact sales','/contact-sales']].map(function(x){ return item(x[0],x[1],here===x[1]); }).join('');
-  return '<div class="strip"><div class="wrap strip-in"><nav class="strip-l" aria-label="Commerce brands">'+left+'</nav><nav class="strip-r" aria-label="Commerce">'+right+'</nav></div></div>';
-}
-/* Button variations (right side of both bars). BigCommerce: demo + free trial. Feedonomics: demo.
-   1 global primary, 2 links on top and buttons below, 3 one button on the page,
-   4 one button like 3, with a smaller Get started and every nav link at the same 14px. */
+/* right side of the brand bar. BigCommerce: Log in, Get a demo, Free trial. Feedonomics: Log in, Get a demo. */
 function subRightHTML(brand){
-  var c = CTA[brand], bt = CFG.bt;
+  var c = CTA[brand];
   var A = function(cls,x){ return '<a class="'+cls+'" href="'+href(x.p)+'"><span>'+esc(x.l)+'</span></a>'; };
   var L = function(x){ return '<a class="nav-item" href="'+href(x.p)+'"><span class="nav-item__label">'+esc(x.l)+'</span></a>'; };
   var demo = brand==='bc' ? c.secondary : c.primary, trial = brand==='bc' ? c.primary : null;
-  if(bt===2) return brand==='bc' ? A('btn btn--secondary btn--sm',demo)+A('btn btn--primary btn--sm',trial) : A('btn btn--primary btn--sm',demo);
-  if(bt===3||bt===4) return L(demo)+(trial?L(trial):'');
   return L({p:c.login,l:'Log in'})+(brand==='bc' ? L(demo)+A('btn btn--secondary btn--sm',trial) : A('btn btn--secondary btn--sm',demo));
 }
-function hdrRightHTML(ctx){
-  var bt = CFG.bt;
-  var L = function(label,attrs){ return '<'+(attrs.indexOf('href')>-1?'a':'button type="button"')+' class="nav-item" '+attrs+'><span class="nav-item__label">'+label+'</span></'+(attrs.indexOf('href')>-1?'a':'button')+'>'; };
-  var contact = L('Contact sales','href="#/contact-sales"');
-  var login = L('Log in','data-menu="login" aria-controls="menu-login"');
-  var started = '<button class="btn btn--primary'+(bt===4?' btn--sm':'')+'" type="button" data-menu="started" aria-expanded="false" aria-controls="menu-started" data-cta><span>Get started</span></button>';
-  var inner;
-  if(bt===2) inner = contact+login+L('Get started','data-modal="started" aria-haspopup="dialog" data-cta');
-  else inner = started;
-  return '<div class="bar-cta">'+inner+'</div>';
+/* right side of the Commerce bar: Get started opens the panel */
+function hdrRightHTML(){
+  return '<div class="bar-cta"><button class="btn btn--primary" type="button" data-menu="started" aria-expanded="false" aria-controls="menu-started" data-cta><span>Get started</span></button></div>';
 }
 function brandChipHTML(brand){
   var b = BRAND[brand];
@@ -1573,15 +1358,6 @@ var LOGIN_DESC = {bc:'Manage your store, orders and apps.',fdx:'Open your feed d
 function modalHTML(id,title,body,wide){
   return '<div class="mod-ov" id="'+id+'-modal" hidden><div class="mod'+(wide?' wide':'')+'" role="dialog" aria-modal="true" aria-labelledby="'+id+'-t"><div class="mod-h"><h2 id="'+id+'-t">'+title+'</h2><button type="button" class="mod-x" data-close="1" aria-label="Close">'+XI+'</button></div>'+body+'</div></div>';
 }
-/* log in: one card per product, in the same style as the dropdown feature cards */
-function loginCards(){
-  return SOL.map(function(x){
-    return '<a class="feat" href="'+href(CTA[x.k].login)+'"><span class="feat__top">'+glyph(x.k,'feat__i')+'<span class="feat__go" aria-hidden="true">'+ARR+'</span></span><span class="feat__b"><span class="feat__t">'+esc(x.name)+'</span><span class="feat__d">'+esc(LOGIN_DESC[x.k]||x.desc)+'</span></span></a>';
-  }).join('');
-}
-/* on desktop the header's Log in opens this dropdown; the modal is for the collapsed navigation */
-function loginModalHTML(){ return modalHTML('login','Log in to','<div class="gm-cards">'+loginCards()+'</div>'); }
-function loginMenuHTML(){ return '<div class="menu menu--end menu--login" id="menu-login" role="region" aria-label="Log in"><div class="gm-cards">'+loginCards()+'</div></div>'; }
 /* get started: a gray card per product with its actions as plain links, then a strip for sales, like the Solutions dropdown */
 /* get started: each product's brand and description above its cards; BigCommerce has two stacked cards, Feedonomics one that fills their height */
 function gmLink(a,k){ return '<a class="gm-link reveal" style="--d:'+k+'" href="'+href(a.p)+'"><span class="gm-lt">'+esc(a.t)+'</span></a>'; }
@@ -1670,34 +1446,34 @@ var CHEV_L = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l
 function mView(pid,key,title,body){
   return '<section class="mview" id="mv-'+pid+'-'+key+'" data-view="'+key+'" aria-label="'+esc(title)+'" inert><button class="m-back" type="button" data-go="root">'+CHEV_L+'<span>'+esc(title)+'</span></button><div class="m-scroll">'+body+'</div></section>';
 }
-/* Solutions opens with a card per brand, like the desktop dropdown, on Commerce and sub-brand pages alike */
-var mCards = false;
-function mFeatHTML(g){
-  var k = g.head.k;
-  return '<a class="m-feat" href="'+href(g.head.p)+'"><span class="m-feat__top"><span class="m-feat__mark" aria-hidden="true">'+BRAND[k].mark+'</span>'+SVG.arrowRight+'</span><span class="m-feat__b"><b>'+esc(BRAND[k].name)+'</b><small>'+esc(BRAND[k].blurb)+'</small></span></a>';
+
+/* one gray card for every mobile menu: title (with an optional mark or star in front), an optional note, and an optional icon + arrow row on top */
+function mCard(o){
+  return '<a class="m-card'+(o.top?' m-card--top':'')+'" href="'+href(o.p)+'">'
+    + (o.top ? '<span class="m-card__top">'+o.top+SVG.arrowRight+'</span>' : '')
+    + '<span class="m-card__t">'+(o.lead||'')+'<span>'+esc(o.t)+'</span></span>'
+    + (o.d ? '<small>'+esc(o.d)+'</small>' : '')+'</a>';
 }
-/* promo and feature cards from the desktop dropdown (icon, title, one line) */
-function mIconFeat(c){
-  return '<a class="m-feat" href="'+href(c.p)+'"><span class="m-feat__top"><svg class="m-feat__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FICON[c.i]+'</svg>'+SVG.arrowRight+'</span><span class="m-feat__b"><b>'+esc(c.t)+'</b><small>'+esc(c.d)+'</small></span></a>';
-}
+function mBrandCard(g){ var b = BRAND[g.head.k]; return mCard({p:g.head.p,t:b.name,d:b.blurb,lead:'<span class="m-card__mark" aria-hidden="true">'+b.mark+'</span>'}); }
+function mIconCard(c){ return mCard({p:c.p,t:c.t,d:c.d,top:'<svg class="m-card__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FICON[c.i]+'</svg>'}); }
 function mMenuBody(n){
   var m = MENU[n.m], f = m.footer, gs = m.cols.filter(function(c){ return !c.card; }), feats = '', tailFeats = '';
   var cards = m.cols.filter(function(c){ return c.card; }).map(function(c){ return {i:c.icon,t:c.kicker,d:c.headline,p:c.links[0].p}; });
-  if(!cards.length && CFG.feats && FEATS[n.m]) cards = FEATS[n.m].cards;
-  if(cards.length) tailFeats = '<div class="m-feats">'+cards.map(mIconFeat).join('')+'</div>';
-  if(mCards && n.m==='solutions'){
-    feats = '<div class="m-feats">'+gs.filter(function(g){ return g.head; }).map(mFeatHTML).join('')+'</div>';
+  if(!cards.length && FEATS[n.m]) cards = FEATS[n.m].cards;
+  if(cards.length) tailFeats = '<div class="m-cards">'+cards.map(mIconCard).join('')+'</div>';
+  if(n.m==='solutions'){
+    feats = '<div class="m-cards">'+gs.filter(function(g){ return g.head; }).map(mBrandCard).join('')+'</div>';
     gs = gs.filter(function(g){ return !g.head; });
   }
   return '<div class="m-cols">'+feats+gs.map(mGroupHTML).join('')+tailFeats+'</div>'
-    + (f ? '<a class="m-ai" href="'+href(f.p)+'"><span><span class="star" aria-hidden="true">✦</span> '+esc(f.l)+'</span>'+(f.text?'<small>'+esc(f.text)+'</small>':'')+'</a>' : '');
+    + (f ? mCard({p:f.p,t:f.l,d:f.text,lead:'<span class="star" aria-hidden="true">✦</span>'}) : '');
 }
-function mActHTML(a,cls){ return '<a class="m-act'+(cls||'')+'" href="'+href(a.p)+'"><span><b>'+esc(a.t)+'</b><small>'+esc(a.d)+'</small></span>'+SVG.arrowRight+'</a>'; }
+
 /* mobile drops the desktop question and the brand taglines: each brand is a group label, like the other menus, then its plain links, then the Contact sales note */
 function mStartedBody(){
   return '<div class="m-cols">'+GS.map(function(c){
     return '<section class="m-gcard" aria-label="'+esc(c.name)+'"><p class="m-gt">'+esc(c.name)+'</p><ul class="m-rows">'+c.acts.map(function(a){ return mRow({l:a.t,p:a.p}); }).join('')+'</ul></section>';
-  }).join('')+'</div><a class="m-ai" href="'+href('/contact-sales')+'"><span>Contact sales</span><small>Not sure where to start? Talk to us about which solution fits.</small></a>';
+  }).join('')+'</div>'+mCard({p:'/contact-sales',t:'Contact sales',d:'Not sure where to start? Talk to us about which solution fits.'});
 }
 function mRow(n,cls){
     return n.m ? '<li><button class="m-row'+(cls||'')+'" type="button" data-go="'+n.m+'" aria-label="'+esc(n.l)+'"><span>'+esc(n.l)+'</span>'+CHEV_R+'</button></li>'
@@ -1707,7 +1483,7 @@ function mPanelHTML(pid,list,label,footHTML,withStarted,extra,extraLabel,tail,fo
   var rows = list.map(function(n){ return mRow(n); }).join('') + (tail||'');
   var sec1 = '<div class="m-sec"><p class="m-gt m-gt--root m-gt--first">'+esc(label)+'</p><ul class="m-rows">'+rows+'</ul></div>';
   var sec2 = extra ? '<div class="m-sec"><p class="m-gt m-gt--root">'+esc(extraLabel)+'</p><ul class="m-rows">'+extra.map(function(n){ return mRow(n); }).join('')+'</ul></div>' : '';
-  var root = '<section class="mview mview--root is-active" id="mv-'+pid+'-root" data-view="root" aria-label="'+esc(label)+'"><div class="m-scroll"><nav class="m-cols" aria-label="'+esc(label)+'">'+sec1+sec2+'</nav></div><div class="m-foot'+(footCls||'')+'">'+footHTML+'</div></section>';
+  var root = '<section class="mview mview--root is-active" id="mv-'+pid+'-root" data-view="root" aria-label="'+esc(label)+'"><div class="m-scroll"><nav class="m-cols" aria-label="'+esc(label)+'">'+sec1+sec2+'</nav></div>'+(footHTML ? '<div class="m-foot'+(footCls||'')+'">'+footHTML+'</div>' : '')+'</section>';
   var views = list.concat(extra||[]).filter(function(n){ return n.m; }).map(function(n){ return mView(pid,n.m,n.l,mMenuBody(n)); }).join('');
   if(withStarted) views += mView(pid,'started','Get started',mStartedBody());
   return '<div class="mpanel" id="mp-'+pid+'" data-for="'+pid+'" hidden>'+root+views+'</div>';
@@ -1715,13 +1491,11 @@ function mPanelHTML(pid,list,label,footHTML,withStarted,extra,extraLabel,tail,fo
 function mobilePanelsHTML(brand){
   var A = function(cls,x){ return '<a class="btn '+cls+'" href="'+href(x.p)+'"><span>'+esc(x.l)+'</span></a>'; };
   var c = CTA[brand];
-  mCards = true;
   if(brand!=='cm'){
     var pair = !c.noHeaderSecondary, nm = BRAND[brand].name;
-    return mPanelHTML('global',NAV[brand],nm,'<button class="btn btn--primary m-foot__dup" type="button" data-go="started"><span>Get started</span></button>'+A('btn--secondary',c.primary)+(pair?A('btn--secondary',c.secondary):''),true,[{l:'Home',p:'/'}].concat(NAV.cm),'Commerce','<li><a class="m-row" href="'+href(c.login)+'"><span>Log in to '+esc(nm)+'</span></a></li>',pair?' m-foot--pair':'');
+    return mPanelHTML('global',NAV[brand],nm,A('btn--secondary',c.primary)+(pair?A('btn--secondary',c.secondary):''),true,[{l:'Home',p:'/'}].concat(NAV.cm),'Commerce','<li><a class="m-row" href="'+href(c.login)+'"><span>Log in to '+esc(nm)+'</span></a></li>',pair?' m-foot--pair':'');
   }
-  var global = mPanelHTML('global',NAV.cm,'Commerce','<button class="btn btn--primary" type="button" data-go="started"><span>Get started</span></button>',true,null,null,null,' m-foot--dup');
-  return global;
+  return mPanelHTML('global',NAV.cm,'Commerce','',true);
 }
 var mOpen = null, mView_ = 'root', mFrom = null;
 /* show one view of the open panel: the menu list, one menu, or Get started */
@@ -1749,7 +1523,7 @@ function setMobile(id){
   document.body.classList.toggle('m-open', !!id);
   mView_ = 'x'; if(id) mGo('root',false); mView_ = 'root';
   var panel = id && document.getElementById('mp-'+id), stack = document.querySelector('.stack');
-  if(panel && stack) panel.style.setProperty('--mp-top', (innerWidth<=M_MAX ? Math.round(stack.getBoundingClientRect().bottom)+8 : Math.round(stack.getBoundingClientRect().bottom + (/floating|panel/.test(document.body.dataset.nl||'') ? 8 : 0)))+'px');
+  if(panel && stack) panel.style.setProperty('--mp-top', Math.round(stack.getBoundingClientRect().bottom)+(innerWidth<=M_MAX ? 12 : 0)+'px');
 }
 document.addEventListener('click',function(e){
   var t = e.target.closest ? e.target.closest('.m-toggle,[data-go]') : null; if(!t) return;
@@ -1917,7 +1691,7 @@ function route(path,keep){
   if(path==='/') html = '<main class="home">'+heroHome('cm')+'</main>';
   else html = '<main class="pg">'+pageHTML(brand, page || {label:'Page not found',type:'center'}, brand!=='cm' && path===BRAND[brand].home)+'</main>';
   if(!(page && page.hub)) html = html.replace(/<\/main>$/, MORE+'</main>');
-  document.body.dataset.sv = CFG.sv; document.body.dataset.nl = CFG.nl||'full'; document.body.dataset.bt = CFG.bt;
+  document.body.classList.add('nav');
   app.innerHTML = headerHTML(brand)+html;
   /* external links (the product log in pages) open in a new tab */
   [].forEach.call(app.querySelectorAll('a[href^="http"]'),function(a){ a.target = '_blank'; a.rel = 'noopener noreferrer'; });
@@ -1962,10 +1736,9 @@ document.addEventListener('click',function(e){
   e.preventDefault(); navigate(a.getAttribute('href').slice(1));
 });
 window.addEventListener('message',function(e){ var d=e.data; if(d && d.type==='consolidated-nav:go' && typeof d.path==='string') navigate(d.path); });
-window.addEventListener('message',function(e){ var d=e.data; if(d && d.type==='consolidated-nav:config'){ if(typeof d.sv==='string') CFG.sv=d.sv; if(typeof d.bt==='number') CFG.bt=d.bt; if(typeof d.sl==='boolean') CFG.sl=d.sl; if(typeof d.nl==='string') CFG.nl=d.nl; if(typeof d.open==='string') CFG.open=d.open; route(curPath,snapshotView()); } });
 window.addEventListener('popstate',function(){ route(readPath()); });
 window.addEventListener('hashchange',function(){ route(readPath()); });
-route(CFG.start && readPath()==='/' ? CFG.start : readPath());
+route(readPath());
 })();
 </script>
 </body>
