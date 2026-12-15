@@ -9,7 +9,7 @@ export interface Config {
   start?: string
 }
 
-// Variant 12: V10 where the Solutions brand columns are gray cards (like the Developers column in Product Features). Full-width nav, iris Commerce logo
+// Variant 12: V10 where the Solutions brand columns are gray cards, a full-width nav with a 1140px container (64/32/24 side padding), and a single-surface floating mobile menu (drill-down, no accordion and no modal)
 const DEFAULT_CFG = "var CFG = {sv:'black',bt:1,sl:true,nl:'full',feats:true,start:''};"
 
 export function buildDoc(cfg: Config) {
