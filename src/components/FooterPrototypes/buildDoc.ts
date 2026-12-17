@@ -92,7 +92,7 @@ ${boxed ? '</div>' : ''}<div class="ft-legalrow"><p class="f3-legal"><span>${esc
 </div></footer>`
 }
 
-const RENDER: Record<Variant, (s: Site) => string> = { 1: (s) => ft(s), 2: (s) => ft(s, true) }
+const RENDER: Record<Variant, (s: Site) => string> = { 1: (s) => ft(s, true), 2: (s) => ft(s) }
 
 const BASE_CSS = `
 :root{--t2:#344054;--g300:#d0d5dd;--g500:#8a94a7;--g600:#667085;--g800:#344054;--g900:#161c26;--line:#262d3a}
@@ -198,7 +198,7 @@ const BOXED_CSS = `
 @media(max-width:900px){.ft-boxed{padding:72px 16px 48px}.ft-card{padding:40px 28px 0}}
 @media(max-width:560px){.ft-card{padding:32px 20px 0}}`
 
-const CSS: Record<Variant, string> = { 1: TOPIC_CSS, 2: TOPIC_CSS + BOXED_CSS }
+const CSS: Record<Variant, string> = { 1: TOPIC_CSS + BOXED_CSS, 2: TOPIC_CSS }
 
 // Dark theme: black fading into the secondary dark surface, with two large blurred organic shapes in light purple (lavender, heliotrope) rising from the bottom edge
 const DARK_CSS = `
@@ -249,18 +249,18 @@ ${L} .ft-card{background:#f9fbff;box-shadow:0 0 0 1px rgba(40,70,140,.12)}
 
 const NOTES: Record<Variant, { title: string; bullets: string[] }> = {
   1: {
-    title: 'Footer 1: organized by topic',
+    title: 'Footer 1: organized by topic, in a container',
     bullets: [
       'Headline, sub line and button, then five columns: Company, Build, Solutions, Get found, Resources',
       'Brand names only appear in link labels; Support row (BigCommerce and Feedonomics) under the grid',
-      'No container: sits directly on the page background',
+      'Everything above the legal text sits inside one container on a soft gray background',
     ],
   },
   2: {
-    title: 'Footer 2: same footer, in a container',
+    title: 'Footer 2: same footer, no container',
     bullets: [
       'Identical content and columns to Footer 1',
-      'Everything (headline, columns, support, legal) sits inside one white container on a soft gray background',
+      'No container: sits directly on the page background',
     ],
   },
 }
@@ -272,7 +272,7 @@ export function buildDoc(variant: Variant, start: Site = 'cm') {
     (s) => `<div class="site" data-site="${s}"${s === start ? '' : ' hidden'}>${RENDER[variant](s)}</div>`,
   ).join('')
   return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Footer prototype ${variant}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">

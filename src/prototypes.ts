@@ -31,8 +31,8 @@ export const GROUPS: Group[] = [
     title: 'Footer',
     blurb: 'One footer for the consolidated Commerce site.',
     latest: [
-      { name: 'Footer 1', to: '/prototypes/footer-1', note: 'Organized by topic, no container' },
-      { name: 'Footer 2', to: '/prototypes/footer-2', note: 'Same footer in a container' },
+      { name: 'Footer 1', to: '/prototypes/footer-1', note: 'Organized by topic, in a container' },
+      { name: 'Footer 2', to: '/prototypes/footer-2', note: 'Same footer, no container' },
     ],
   },
   {
@@ -40,11 +40,12 @@ export const GROUPS: Group[] = [
     title: 'Navigation',
     blurb: 'Consolidated navigation with sub-brand switching.',
     latest: [
+      { name: 'Navigation 13', to: '/prototypes/consolidated-navigation-13' },
       { name: 'Navigation 12', to: '/prototypes/consolidated-navigation-12' },
       { name: 'Navigation 11', to: '/prototypes/consolidated-navigation-11' },
-      { name: 'Navigation 10', to: '/prototypes/consolidated-navigation-10' },
     ],
     earlier: [
+      nav('10', '/prototypes/consolidated-navigation-10'),
       nav('9', '/prototypes/consolidated-navigation-9'),
       nav('8B', '/prototypes/consolidated-navigation-8b'),
       nav('8A', '/prototypes/consolidated-navigation-8a'),

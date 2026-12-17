@@ -738,15 +738,6 @@ body .pc-picks button {
   border-radius: 20px;
 }
 
-body .fp-theme {
-  right: 60px;
-}
-
-body:has(.fp-theme) .fp-switch {
-  right: 152px;
-  max-width: calc(100vw - 168px);
-}
-
 body:has(.pc-switch, .fp-switch) .sn-float .sn-bar {
   top: 12px;
   bottom: auto;
