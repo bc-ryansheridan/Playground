@@ -77,11 +77,12 @@ function ft(site: Site, boxed = false) {
   const supFDX = ['Log in', 'FeedSupport™', 'FAQs']
   const supportRow =
     `<div class="ft-support"><h3>Support</h3><div class="ft-sg f3-col"><h4 class="ft-sub">BigCommerce</h4><ul>${links({ h: '', links: supBC })}</ul></div><div class="ft-sg f3-col"><h4 class="ft-sub">Feedonomics</h4><ul>${links({ h: '', links: supFDX })}</ul></div></div>`
-  return `<footer class="ft${boxed ? ' ft-boxed' : ''}"><div class="wrap">${boxed ? '<div class="ft-card">' : ''}
-<div class="ft-top">
+  const top = `<div class="ft-top">
 <div class="ft-hg"><h2 class="ft-head"><span>${esc(HEADLINE)}</span></h2><p class="ft-lede">${esc(STATEMENT_HEAD)}</p></div>
 <div class="ft-side"><a class="btn" href="#">${esc(CTA[site].primary)}</a></div>
-</div>
+</div>`
+  return `<footer class="ft${boxed ? ' ft-boxed' : ''}"><div class="wrap">${boxed ? top : ''}${boxed ? '<div class="ft-card">' : ''}
+${boxed ? '' : top}
 <div class="ft-grid">${topics
     .map(
       (t) => `<div class="ft-col f3-col"><h3>${esc(t.h)}</h3>${t.links.length ? `<ul>${links({ h: t.h, links: t.links })}</ul>` : ''}${(t.sub ?? []).map((g) => `<h4 class="ft-sub">${esc(g.h)}</h4><ul>${links(g)}</ul>`).join('')}</div>`,
@@ -148,7 +149,7 @@ svg{display:block}
 
 const TOPIC_CSS = `
 /* Organised by topic: one plain column per topic */
-.ft{padding:176px 0 0;overflow:hidden}
+.ft{padding:120px 0 0;overflow:hidden}
 .ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:72px}
 .ft-lede{margin-top:20px;max-width:560px;font-size:20px;line-height:1.4;color:var(--g500)}
 .ft-head{max-width:820px;font-size:51px;line-height:1.1;font-weight:400;text-wrap:balance}
@@ -176,7 +177,7 @@ const TOPIC_CSS = `
 .ft-id .soc a svg{width:18px;height:18px}
 @media(max-width:900px){.ft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}}
 @media(max-width:900px){
- .ft{padding-top:96px}
+ .ft{padding-top:72px}
  .ft-top{flex-direction:column;align-items:flex-start;padding-bottom:64px}
  .ft-head{font-size:36px}
  .ft-grid{padding-bottom:64px}
@@ -191,10 +192,11 @@ const BOXED_CSS = `
 .ft-card{background:#12161d;border-radius:12px;padding:72px 56px 0}
 .ft-boxed .ft-support{padding-bottom:72px}
 .ft-boxed .ft-grid{padding-bottom:72px}
+.ft-boxed .ft-top{padding:0 56px 56px}
 .ft-boxed .ft-support{border-bottom:0;margin-bottom:0}
 .ft-boxed .ft-id{padding:0 0 56px}
 .ft-boxed .ft-legalrow{border-top:0;padding:64px 56px 0}
-@media(max-width:900px){.ft-boxed .ft-legalrow{padding:48px 28px 0}}
+@media(max-width:900px){.ft-boxed .ft-legalrow{padding:48px 28px 0}.ft-boxed .ft-top{padding:0 28px 48px}}
 @media(max-width:900px){.ft-boxed{padding:72px 16px 48px}.ft-card{padding:40px 28px 0}}
 @media(max-width:560px){.ft-card{padding:32px 20px 0}}`
 
@@ -243,45 +245,39 @@ ${L} .f2-logo svg [fill="#ffffff"],${L} .f3-logo svg [fill="#ffffff"],${L} .ft-l
 ${L} .inv svg{filter:none}
 ${L} .f1::before,${L} .f1::after,${L} .f2::before,${L} .f2::after,${L} .f3::before,${L} .f3::after,${L} .ft::before,${L} .ft::after{display:none}
 ${L} .f1{background:#f2f4f7}
-${L} .ft-boxed{background:#f2f4f7 linear-gradient(180deg,rgba(243,254,162,0) 0%,rgba(243,254,162,0) 58%,rgba(243,254,162,.3) 80%,rgba(234,59,167,.07) 100%)}
-${L} .ft-card{background:#f9fbff;box-shadow:0 0 0 1px rgba(40,70,140,.12)}
+${L} .ft-boxed{background:#fff linear-gradient(180deg,rgba(243,254,162,0) 0%,rgba(243,254,162,0) 58%,rgba(243,254,162,.3) 80%,rgba(234,59,167,.07) 100%)}
+${L} .ft-card{background:#fff;box-shadow:0 0 0 1px rgba(22,28,38,.08)}
 `
 
-const NOTES: Record<Variant, { title: string; bullets: string[] }> = {
-  1: {
-    title: 'Footer 1: organized by topic, in a container',
-    bullets: [
-      'Headline, sub line and button, then five columns: Company, Build, Solutions, Get found, Resources',
-      'Brand names only appear in link labels; Support row (BigCommerce and Feedonomics) under the grid',
-      'Everything above the legal text sits inside one container on a soft gray background',
-    ],
-  },
-  2: {
-    title: 'Footer 2: same footer, no container',
-    bullets: [
-      'Identical content and columns to Footer 1',
-      'No container: sits directly on the page background',
-    ],
-  },
-}
-const notesHtml = (v: Variant) =>
-  `<div class="page-notes"><h2>${esc(NOTES[v].title)}</h2><ul>${NOTES[v].bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>`
+// Test-only dark CTA band above the footer
+const ctaTest = (_site: Site) =>
+  `<section class="cta-test"><div class="cta-in"><h2>Lorem ipsum dolor sit amet</h2><p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><div class="cta-row"><a class="btn" href="#">Lorem ipsum</a><a class="cta-ghost" href="#">Dolor sit amet</a></div></div></section>`
+const CTA_TEST_CSS = `
+.cta-test{background:#000;color:#fff;padding:112px 24px}
+.cta-in{width:min(1140px,100%);margin:0 auto;text-align:center}
+.cta-test h2{max-width:760px;margin:0 auto;font-size:51px;line-height:1.1;font-weight:400;text-wrap:balance;color:#fff}
+.cta-test p{margin:20px auto 0;max-width:560px;font-size:20px;line-height:1.4;color:#a3acbd}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:40px}
+.cta-ghost{display:inline-flex;align-items:center;height:47px;padding:0 22px;color:#fff;font-size:16px;border:1px solid rgba(255,255,255,.4);border-radius:2px}
+.cta-ghost:hover{border-color:#fff}
+html[data-theme=light] .cta-test .btn{background:#fff;color:#000}
+html[data-theme=light] .cta-test .btn:hover{background:#f2f4f7}
+@media(max-width:900px){.cta-test{padding:72px 16px}.cta-test h2{font-size:36px}}`
 
 export function buildDoc(variant: Variant, start: Site = 'cm') {
   const sites = SITES.map(
-    (s) => `<div class="site" data-site="${s}"${s === start ? '' : ' hidden'}>${RENDER[variant](s)}</div>`,
+    (s) => `<div class="site" data-site="${s}"${s === start ? '' : ' hidden'}>${ctaTest(s)}${RENDER[variant](s)}</div>`,
   ).join('')
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Footer prototype ${variant}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-<style>${BASE_CSS}${CSS[variant]}${DARK_CSS}${LIGHT_CSS}</style></head>
+<style>${BASE_CSS}${CSS[variant]}${DARK_CSS}${LIGHT_CSS}${CTA_TEST_CSS}</style></head>
 <body>
 ${SITES.length > 1 ? `<div class="sw" role="group" aria-label="Preview the footer on"><span class="lbl">Footer on</span>${SITES.map(
     (s) => `<button type="button" data-s="${s}" aria-pressed="${s === start}">${SITE_LABEL[s]}</button>`,
   ).join('')}</div>` : ''}
-<main class="page">${notesHtml(variant)}</main>
 ${sites}
 <script>
 (function(){
